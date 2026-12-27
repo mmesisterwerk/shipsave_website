@@ -1,0 +1,183 @@
+import { e, jsonLd } from "./html.mjs";
+import { icons } from "./icons.mjs";
+
+function languageSwitcher({ lang, langs, page }) {
+  const items = langs
+    .map((l) => {
+      const alt = page.alternates?.find((a) => a.hreflang === l.hreflang);
+      const href = alt ? new URL(alt.href).pathname : l.paths.home;
+      const current = l.code === lang.code;
+      return `<li><a href="${e(href)}" lang="${e(l.code)}" hreflang="${e(l.hreflang)}"${current ? ' aria-current="true"' : ""}>${e(l.nativeName)}</a></li>`;
+    })
+    .join("");
+  return `<nav class="lang-switch" aria-label="${e(lang.ui.languageSwitcherLabel)}"><details class="nav-dropdown lang-dropdown"><summary aria-label="${e(lang.ui.languageSwitcherLabel)}">${e(lang.code.toUpperCase())}</summary><ul>${items}</ul></details></nav>`;
+}
+
+export function renderLayout({ siteConfig, lang, langs, page, body, assetVersions, absolute }) {
+  const ui = lang.ui;
+  const displayName = lang.displayName || siteConfig.productName;
+  const canonical = absolute(page.path);
+  const title = page.title.includes(siteConfig.productShortName)
+    ? page.title
+    : `${page.title} | ${siteConfig.productShortName}`;
+  const ogImage = absolute(page.ogImage || "/assets/og-image.png");
+  const hreflangs = (page.alternates || [])
+    .map((a) => `<link rel="alternate" hreflang="${e(a.hreflang)}" href="${e(a.href)}">`)
+    .join("\n    ");
+
+  const organization = {
+    "@type": "Organization",
+    "@id": `${siteConfig.origin}/#organization`,
+    name: siteConfig.providerName,
+    url: siteConfig.origin,
+    logo: { "@type": "ImageObject", url: absolute("/assets/icons/icon-256.png"), width: 256, height: 256 },
+  };
+  const website = {
+    "@type": "WebSite",
+    "@id": `${siteConfig.origin}/#website`,
+    url: siteConfig.origin,
+    name: siteConfig.productName,
+    publisher: { "@id": organization["@id"] },
+    inLanguage: langs.map((l) => l.locale),
+  };
+  const graph = [organization, website];
+  if (page.type === "article") {
+    graph.push({
+      "@type": "Article",
+      "@id": `${canonical}#article`,
+      headline: page.title,
+      description: page.description,
+      inLanguage: lang.locale,
+      url: canonical,
+      mainEntityOfPage: canonical,
+      datePublished: page.datePublished,
+      dateModified: page.dateModified,
+      image: ogImage,
+      author: { "@id": organization["@id"] },
+      publisher: { "@id": organization["@id"] },
+    });
+  }
+  if (page.breadcrumbs?.length) {
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: page.breadcrumbs.map((b, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: b.name,
+        item: absolute(b.path),
+      })),
+    });
+  }
+  if (page.faq?.length) {
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: page.faq.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.aPlain || f.a },
+      })),
+    });
+  }
+
+  const nav = (page.nav || lang.ui.nav)
+    .map((n) => n.href === lang.paths.guides
+      ? `<li><details class="nav-dropdown guides-dropdown"><summary>${e(n.label)}</summary><ul><li><a href="${e(lang.paths.guides)}">${e(ui.allGuidesLabel)}</a></li>${lang.guides.map((g) => `<li><a href="${e(lang.paths.guides + g.slug + "/")}">${e(g.title)}</a></li>`).join("")}</ul></details></li>`
+      : `<li><a href="${e(n.href)}">${e(n.label)}</a></li>`)
+    .join("");
+
+  const checkHref = page.path === lang.paths.home ? "#check" : `${lang.paths.home}#check`;
+
+  return `<!DOCTYPE html>
+<html lang="${e(lang.code)}" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${e(title)}</title>
+    <meta name="description" content="${e(page.description)}">
+    ${page.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
+    <link rel="canonical" href="${e(canonical)}">
+    ${hreflangs}
+    <meta property="og:type" content="${page.type === "article" ? "article" : "website"}">
+    <meta property="og:site_name" content="${e(displayName)}">
+    <meta property="og:title" content="${e(title)}">
+    <meta property="og:description" content="${e(page.description)}">
+    <meta property="og:url" content="${e(canonical)}">
+    <meta property="og:image" content="${e(ogImage)}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="1200">
+    <meta property="og:image:alt" content="${e(displayName)}">
+    <meta property="og:locale" content="${e(lang.locale.replace("-", "_"))}">
+    ${langs
+      .filter((l) => l.code !== lang.code)
+      .map((l) => `<meta property="og:locale:alternate" content="${e(l.locale.replace("-", "_"))}">`)
+      .join("\n    ")}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${e(title)}">
+    <meta name="twitter:description" content="${e(page.description)}">
+    <meta name="twitter:image" content="${e(ogImage)}">
+    <meta name="theme-color" content="#1d9cc4">
+    <meta name="color-scheme" content="light">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="/assets/styles.css?v=${assetVersions["styles.css"]}">
+    <script>document.documentElement.classList.add("js");</script>
+    ${jsonLd({ "@context": "https://schema.org", "@graph": graph })}
+  </head>
+  <body data-lang="${e(lang.code)}">
+    <a class="skip-link" href="#main">${e(ui.skipToContent)}</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="${e(lang.paths.home)}" aria-label="${e(siteConfig.productShortName)}: ${e(ui.homeLinkLabel)}">
+          <img src="/assets/icons/logo-96.png" srcset="/assets/icons/logo-96.png 1x, /assets/icons/icon-192.png 2x" width="40" height="40" alt="" decoding="async">
+          <span class="brand-name"><span>Deal</span><span class="brand-colon">Duo</span></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+          <span class="visually-hidden">${e(ui.menuLabel)}</span>
+        </button>
+        <div class="header-nav" id="site-nav">
+          <nav class="site-nav" aria-label="${e(ui.mainNavLabel)}"><ul>${nav}</ul></nav>
+          <a class="button button-primary header-cta" href="${e(checkHref)}">${e(ui.headerCheck)}</a>
+          ${languageSwitcher({ lang, langs, page })}
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+${body}
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="/assets/icons/logo-96.png" width="48" height="48" alt="" loading="lazy" decoding="async">
+          <div>
+            <p class="footer-product">${e(displayName)}</p>
+            <p class="footer-tagline">${e(ui.footerTagline)}</p>
+            <p class="footer-status">${e(ui.footerStatus)}</p>
+          </div>
+        </div>
+        <nav class="footer-nav" aria-label="${e(ui.footerNavLabel)}">
+          <ul>
+            <li><a href="${e(lang.paths.home)}#check">${e(ui.ctaCheck)}</a></li>
+            <li><a href="${e(lang.paths.guides)}">${e(ui.guidesLabel)}</a></li>
+            <li><a href="${e(lang.paths.contact)}">${e(ui.contactLabel)}</a></li>
+            <li><a href="${e(lang.paths.imprint)}">${e(ui.imprintLabel)}</a></li>
+            <li><a href="${e(lang.paths.privacy)}">${e(ui.privacyLabel)}</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="container footer-legal">
+        <p>© ${new Date().getFullYear()} ${e(siteConfig.providerName)} · ${e(displayName)}. ${e(ui.footerDisclaimer)}</p>
+      </div>
+    </footer>
+    <div class="mobile-sticky-cta"><a class="button button-primary" href="${e(checkHref)}">${e(ui.stickyCheck)}</a></div>
+    <script src="/assets/main.js?v=${assetVersions["main.js"]}" defer></script>
+    ${page.includeCheck ? `<script src="/assets/check.js?v=${assetVersions["check.js"]}" defer></script>` : ""}
+  </body>
+</html>
+`;
+}
+
+export { icons };

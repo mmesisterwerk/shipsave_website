@@ -2,7 +2,9 @@
 
 [Zur Website-Übersicht](../README.md)
 
-**Empfehlung** · Ja, eine kleine öffentliche Website für Ship&Save aufsetzen. Sie kann eine konkrete Frage beantworten, bevor der Händler den App-Namen kennt. Der eingebettete Editor sitzt hinter der Shopify-Anmeldung. Eine öffentliche Seite erreicht auch Menschen, die über Google nach einem Rabatt mit kostenlosem Versand suchen. Eine gute Platzierung ist nicht garantiert.
+**Umgesetzt** · Die Website liegt zweisprachig vor. Aktuell führt die Hauptaktion zum lokalen Rechner. Die folgenden Installationshinweise und Screenshots sind für den späteren App-Start vorgesehen.
+
+**Empfehlung** · Ja, eine kleine öffentliche Website für DealDuo aufsetzen. Sie kann eine konkrete Frage beantworten, bevor der Händler den App-Namen kennt. Der eingebettete Editor sitzt hinter der Shopify-Anmeldung. Eine öffentliche Seite erreicht auch Menschen, die über Google nach einem Rabatt mit kostenlosem Versand suchen. Eine gute Platzierung ist nicht garantiert.
 
 **Reihenfolge** · Nach dem ersten funktionierenden Checkout echte Screenshots und geprüfte Ergebnisse auf der Produktseite zeigen. Während des Shopify-Reviews vorbereiten. Verlinkung zur Installation erst nach einem funktionierenden Listing aktivieren. Wenn die App noch nicht verfügbar ist, nur den echten Status zeigen. Keine Attrappe eines Installationsbuttons und kein Shop-Domain-Formular.
 
@@ -13,8 +15,8 @@ Statisch erzeugtes HTML, mobil lesbar, ohne CMS und ohne Login. Zwei inhaltlich 
 | Pfad | Aufgabe | Inhalt |
 |---|---|---|
 | `/de/` und `/en/` | Produkt verstehen und ausprobieren | Nutzen, echte Ansicht des Editors und des Checkouts, kurzes Beispiel, unterstützte Aktionen und Einschränkungen, Preis, App-Store-Link |
-| `/de/shopify-rabattcode-gratisversand/` | Die deutsche Suchfrage ausführlich beantworten | Wann zwei kombinierbare Rabatte genügen, wann der Versand nur per Code freigeschaltet werden soll, Festbetrag und Prozente, Test mit Express |
-| `/en/shopify-discount-code-free-shipping/` | Englischer Ratgeber | One code for free shipping and a fixed or percentage discount. Gleiche fachliche Beispiele mit klarer Währung. |
+| `/de/ratgeber/shopify-rabattcode-gratisversand/` | Die deutsche Suchfrage ausführlich beantworten | Wann zwei kombinierbare Rabatte genügen, wann der Versand nur per Code freigeschaltet werden soll, Festbetrag und Prozente, Test mit Express |
+| `/en/guides/shopify-discount-code-free-shipping/` | Englischer Ratgeber | One code for free shipping and a fixed or percentage discount. Gleiche fachliche Beispiele mit klarer Währung. |
 | Je Sprache eine Hilfeseite | Rückfragen und Fehlversuche abfangen | Noch keine Adresse, abweichender Tarifname, Preisgrenze, zu niedriger Warenwert, fremde Aktion, abweichende Währung |
 | Kontakt, Datenschutz und Betreiberangaben | Erreichbarkeit und Transparenz | Echte Kontaktdaten und tatsächliche Datenverarbeitung nach Betreiber- und Zielmarktprüfung. Keine Platzhalter veröffentlichen. |
 
@@ -22,7 +24,7 @@ Eine bereits vorhandene sinnvolle Domain oder Subdomain verwenden. Keine Entsche
 
 ## 2. Beispiel für den sichtbaren Startbereich
 
-**Seitentitel** · Shopify-Rabattcode mit Gratisversand | Ship&Save
+**Seitentitel** · Shopify-Rabattcode mit Gratisversand | DealDuo
 
 **Ein Code für Rabatt und Gratisversand**
 
@@ -41,7 +43,7 @@ Gib deinen Kunden 10 % oder einmalig 10 € Rabatt und verschicke ihre Bestellun
 
 Unter dem Beispiel erklären, dass hier nur Standard für kostenlosen Versand ausgewählt wurde. Teure Tarife können je nach Einstellung ebenfalls kostenlos werden. Mit 59,99 € Warenwert greift bei dieser 60-€-Schwelle keiner der beiden Vorteile.
 
-**Englischer Seitentitel** · Shopify discount code with free shipping | Ship&Save
+**Englischer Seitentitel** · Shopify discount code with free shipping | DealDuo
 
 **Englischer Einstieg** · Give customers a percentage or a fixed amount off their order, with free shipping on the rates you choose. Preview standard and express delivery before you share the code.
 
