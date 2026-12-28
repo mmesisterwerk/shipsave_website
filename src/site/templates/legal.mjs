@@ -25,6 +25,10 @@ export function renderLegal({ lang, page, siteConfig }) {
       </div>
     </section>
 `;
-  const encodedEmail = Array.from(siteConfig.contactEmail, (char) => `&#${char.codePointAt(0)};`).join("");
-  return html.replaceAll(e(siteConfig.contactEmail), encodedEmail);
+  // Encode the link target as well as its label, including the URI scheme.
+  // Browsers resolve the references natively, even without JavaScript.
+  const encode = text => Array.from(text, char => `&#${char.codePointAt(0)};`).join("");
+  const email = siteConfig.contactEmail;
+  const link = `<a href="${encode("mailto:" + email)}">${encode(email)}</a>`;
+  return html.replaceAll(e(email), link);
 }

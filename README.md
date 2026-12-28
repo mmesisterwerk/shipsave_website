@@ -1,6 +1,6 @@
 # DealDuo · Discount + Free Shipping
 
-Öffentliche Website der geplanten Shopify-App. Das Repository enthält ausschließlich die Website, ihre Bilder und den [SEO-Plan](docs/07-Website-und-SEO.md). Der Rabattrechner läuft im Browser und legt keine echten Codes an.
+Öffentliche Website der geplanten Shopify-App. Das Repository enthält ausschließlich die Website, ihre Bilder und den [SEO-Plan](docs/07-Website-und-SEO.md). Die interaktive Demo läuft im Browser. Alle Warenkörbe, Codes und CSV-Dateien darin sind Beispiele.
 
 ## Lokal starten
 
@@ -11,15 +11,17 @@ npm ci
 npm run dev
 ```
 
-Die lokale Adresse steht in der Wrangler-Ausgabe. Unter `/de/` und `/en/` liegen die Startseiten. Die Wurzel wählt die Sprache nach dem Browser-Header mit Englisch als Fallback. Der URL-Parameter für eine Kampagne bleibt erhalten. Der Sprachwechsel führt zum entsprechenden Inhalt der anderen Sprache.
+Die lokale Adresse steht in der Wrangler-Ausgabe. Unter `/de/`, `/en/`, `/nl/`, `/es/`, `/fr/`, `/pl/`, `/it/` und `/pt/` liegen die Startseiten. Die Wurzel wählt die Sprache nach dem Browser-Header mit Englisch als Fallback. Der URL-Parameter für eine Kampagne bleibt erhalten. Der Sprachwechsel führt zum entsprechenden Inhalt der gewählten Sprache.
 
 ## Pflege
 
-- `src/site/content/{de,en}` enthält Texte, zwei Ratgeber je Sprache, Kontakt und Rechtstexte. Übersetzungen derselben Ratgeber teilen sich einen Schlüssel.
-- `src/site/templates` und `src/site/assets` enthalten Layout, Styles, Navigation und Rechner. Beispielpreise sind in EUR bzw. USD angegeben.
+- `src/site/content/{de,en,nl,es,fr,pl,it,pt}` enthält Texte, 16 Ratgeber je Sprache, Kontakt und Rechtstexte. Übersetzungen derselben Ratgeber teilen sich einen Schlüssel. Die ursprünglichen Texte stehen in `guides.mjs`, aktualisierte Einstiege, Bilder, Quellen und die vier weiteren Artikel in `library.mjs`. Die zehn weiteren Einstiege stehen in `topics.mjs`, die Produkttexte in `product.mjs`. Die bisherigen Titelbilder liegen in `public/assets/guides/`, lokalisierte Ansichten der App in `public/assets/app/`.
+- `practice.mjs` und `checklists.mjs` enthalten Praxisfälle, vertiefende Beispiele, Fragen und Prüfschritte je Sprache. `fields.mjs` enthält die dafür benötigten Bezeichnungen und Hinweise aus dem Editor. Bei Änderungen der App die Texte abgleichen.
+- `src/site/content/walkthrough.mjs` führt die Ratgeber zusammen, `comparisons.mjs` enthält Tabellen und `library-nav.mjs` ordnet die Themen. Die Suche in `src/site/assets/library.js` läuft lokal im Browser. Alle Artikel bleiben ohne JavaScript über Links erreichbar.
+- `src/site/templates` und `src/site/assets` enthalten Layout, Styles, Navigation und Demo. Die beiden komprimierten App-Ansichten je Sprache in `public/assets/app` zeigen fiktive Daten.
 - Unter `brand/` liegen die drei gelieferten Originale. Nur die für die Website benötigten Größen und das Favicon werden über `public/` ausgeliefert.
 - `site.config.mjs` enthält Anbieter, Kontakt und die kanonische Domain. Bei Domainwechsel auch beide Routen in `wrangler.jsonc` anpassen.
-- `scripts/build.mjs` erzeugt statisches HTML, Sprachverweise, JSON-LD, Sitemap, robots.txt und eine zweisprachige Fehlerseite. Nur Anfragen an die Wurzel durchlaufen regulär den Worker.
+- `scripts/build.mjs` erzeugt statisches HTML, Sprachverweise, JSON-LD, Sitemap, robots.txt und eine mehrsprachige Fehlerseite. Nur Anfragen an die Wurzel durchlaufen regulär den Worker.
 
 ## Prüfung und Cloudflare
 
@@ -29,8 +31,14 @@ npm run check
 npm run deploy:dry-run
 ```
 
-Der Probelauf veröffentlicht nichts. Vor dem ersten Livegang die Domain `deal-duo.com` und ihre www-Variante im eigenen Cloudflare-Konto prüfen, die Betreiberangaben aus der Vorlage sowie die Datenschutzhinweise mit dem tatsächlichen Betrieb abgleichen und die Kontaktadresse `hi@itc-jd.de` testen.
+Der Probelauf veröffentlicht nichts. Vor dem ersten Livegang die Domain `deal-duo.com` und ihre www-Variante im eigenen Cloudflare-Konto prüfen, die Betreiberangaben aus der Vorlage sowie die Datenschutzhinweise mit dem tatsächlichen Betrieb abgleichen und die Kontaktadresse `hi@deal-duo.com` testen.
 
 Nach Freigabe mit einem für diese Zone berechtigten Cloudflare-Konto `npm run deploy` ausführen. Der Befehl erzeugt die Produktionsfassung, prüft sie und veröffentlicht den Worker `dealduo-website` samt statischen Dateien und Domainrouten. Es werden keine Shopify-Schlüssel oder externen Analyse-APIs benötigt.
 
-Nach Veröffentlichung beide Sprachen, Weiterleitung, Fehlerseite und Sitemap prüfen. Den Rechner als Hauptaktion erst bei einem verfügbaren Shopify-Listing um einen echten Installationslink ergänzen.
+Nach Veröffentlichung alle acht Sprachen, Weiterleitung, Fehlerseite und Sitemap prüfen. Zur Freischaltung der Installation die Schritte im [Launchplan](docs/07-Website-und-SEO.md) beachten.
+
+## Demo und App-Start
+
+- Die Links `/de/?demo=single#check`, `/de/?demo=combo#check` und `/de/?demo=series#check` öffnen direkt das passende Beispiel. Die Serienansicht simuliert bis zu 1.000 Codes, Suche, Einlösestatus und CSV-Download lokal.
+- `src/site/content/prices.mjs` enthält die 26 geplanten Festpreise aus der App-Spezifikation. Die Auswahl der Shopify-Rechnungswährung in der Preistabelle gilt nur für die Vorschau. Die Sprache bestimmt lediglich die Vorauswahl.
+- Solange `site.config.mjs` einen leeren Wert für `appStoreUrl` enthält, zeigt die Seite den Entwicklungsstatus. Erst nach Freigabe den echten Shopify-App-Store-Link eintragen, Preise abgleichen, neu bauen und alle Sprachen testen. Die feste mobile Leiste verwendet denselben Link wie der Kopfbereich und die Preiskarten.

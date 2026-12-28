@@ -35,16 +35,34 @@
     });
   });
 
-  var stickyCta = document.querySelector(".mobile-sticky-cta");
-  var benefits = document.querySelector(".section-benefits");
-  if (stickyCta && benefits) {
-    var updateStickyCta = function () {
-      stickyCta.hidden = benefits.getBoundingClientRect().top > window.innerHeight;
-    };
-    window.addEventListener("scroll", updateStickyCta, { passive: true });
-    window.addEventListener("resize", updateStickyCta);
-    updateStickyCta();
+  const prompt = document.getElementById("install-dialog");
+  if (prompt?.showModal) {
+    document.querySelectorAll("[data-install]").forEach(link => link.addEventListener("click", event => {
+      event.preventDefault();
+      prompt.showModal();
+    }));
+    prompt.querySelector("[data-try]").addEventListener("click", () => prompt.close());
   }
+  const zoom = document.getElementById("zoom");
+  if (zoom?.showModal) {
+    document.querySelectorAll("[data-zoom]").forEach(link => link.addEventListener("click", event => {
+      event.preventDefault();
+      const image = zoom.querySelector("img");
+      image.src = link.href;
+      image.alt = link.querySelector("img").alt;
+      zoom.setAttribute("aria-label", image.alt);
+      zoom.showModal();
+    }));
+  }
+  for (const dialog of document.querySelectorAll("dialog")) {
+    dialog.addEventListener("click", event => {
+      if(event.target === dialog) dialog.close();
+    });
+  }
+  const demo = document.querySelector("#check");
+  document.querySelectorAll("[data-try]").forEach(link => {
+    if (demo) link.addEventListener("click", () => demo.scrollIntoView());
+  });
 
   var reveals = document.querySelectorAll(".reveal");
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

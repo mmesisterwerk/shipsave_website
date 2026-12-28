@@ -1,4 +1,7 @@
+import { libraryNav } from "../content/library-nav.mjs";
 import { e, jsonLd } from "./html.mjs";
+import { install } from "./launch.mjs";
+import {prices} from "../content/prices.mjs";
 import { icons } from "./icons.mjs";
 
 function languageSwitcher({ lang, langs, page }) {
@@ -40,19 +43,57 @@ export function renderLayout({ siteConfig, lang, langs, page, body, assetVersion
     publisher: { "@id": organization["@id"] },
     inLanguage: langs.map((l) => l.locale),
   };
-  const graph = [organization, website];
+  const app = {
+    "@type": "SoftwareApplication", "@id": absolute("/#dealduo"),
+    name: siteConfig.productName, url: absolute(lang.paths.home),
+    applicationCategory: "BusinessApplication", applicationSubCategory: "Shopify",
+    softwareRequirements: "Shopify", operatingSystem: "Web",
+    creativeWorkStatus: siteConfig.appStoreUrl ? "Published" : "In development", description: lang.appDescription,
+    publisher: {"@id": organization["@id"]}, image: absolute("/assets/icons/icon-256.png"),
+  };
+  const collection = page.path === lang.paths.guides;
+  const webPage = {
+    "@type": collection ? "CollectionPage" : page.path === lang.paths.contact ? "ContactPage" : "WebPage",
+    "@id": canonical + "#page", url: canonical, name: title, description: page.description,
+    inLanguage: lang.locale, isPartOf: {"@id": website["@id"]},
+    publisher: {"@id": organization["@id"]},
+  };
+  const graph = [organization, website, webPage];
+  if (page.includeCheck || page.guide) graph.push(app);
+  if (page.includeCheck) {
+    app.featureList = lang.home.features;
+    if(siteConfig.appStoreUrl){
+      app.installUrl=siteConfig.appStoreUrl;
+      app.offers=["Free","Pro"].map((name,i)=>({"@type":"Offer",name,price:i?prices[lang.home.currency]:0,priceCurrency:lang.home.currency,url:siteConfig.appStoreUrl}));
+    }
+    app.mainEntityOfPage = {"@id": webPage["@id"]};
+    webPage.mainEntity = {"@id": app["@id"]};
+    webPage.hasPart = {"@type":"WebPageElement", "@id": canonical+"#check", name:lang.product.demoTitle, description:lang.product.sample};
+  }
+  if (collection) webPage.mainEntity = {
+    "@type":"ItemList", itemListElement: libraryNav(lang).ordered.map((g,i) => ({
+      "@type":"ListItem", position:i+1, name:g.title, url:absolute(lang.paths.guides+g.slug+"/"),
+    })),
+  };
   if (page.type === "article") {
+    webPage.mainEntity = {"@id": canonical+"#article"};
     graph.push({
       "@type": "Article",
+      isPartOf: {"@id": absolute(lang.paths.guides)+"#page"},
+      mentions: {"@id": app["@id"]},
+      articleSection: page.guide.kicker,
+      abstract: page.guide.intro,
+      citation: page.guide.sources.map(s=>s.href),
       "@id": `${canonical}#article`,
-      headline: page.title,
+      headline: page.guide.title,
+      wordCount:page.guide.wordCount,
       description: page.description,
       inLanguage: lang.locale,
       url: canonical,
-      mainEntityOfPage: canonical,
+      mainEntityOfPage: {"@id":webPage["@id"]},
       datePublished: page.datePublished,
       dateModified: page.dateModified,
-      image: ogImage,
+      image: {"@type":"ImageObject",url:ogImage,width:1200,height:630,caption:page.guide.image.alt},
       author: { "@id": organization["@id"] },
       publisher: { "@id": organization["@id"] },
     });
@@ -71,8 +112,12 @@ export function renderLayout({ siteConfig, lang, langs, page, body, assetVersion
   if (page.faq?.length) {
     graph.push({
       "@type": "FAQPage",
+      "@id": canonical + "#faq", url: canonical + "#faq",
+      name: lang.home.faq.title, inLanguage: lang.locale,
+      isPartOf: {"@id": webPage["@id"]}, about: {"@id": app["@id"]},
       mainEntity: page.faq.map((f) => ({
         "@type": "Question",
+        "@id": canonical + "#" + f.id,
         name: f.q,
         acceptedAnswer: { "@type": "Answer", text: f.aPlain || f.a },
       })),
@@ -81,14 +126,14 @@ export function renderLayout({ siteConfig, lang, langs, page, body, assetVersion
 
   const nav = (page.nav || lang.ui.nav)
     .map((n) => n.href === lang.paths.guides
-      ? `<li><details class="nav-dropdown guides-dropdown"><summary>${e(n.label)}</summary><ul><li><a href="${e(lang.paths.guides)}">${e(ui.allGuidesLabel)}</a></li>${lang.guides.map((g) => `<li><a href="${e(lang.paths.guides + g.slug + "/")}">${e(g.title)}</a></li>`).join("")}</ul></details></li>`
+      ? `<li><details class="nav-dropdown guides-dropdown"><summary>${e(n.label)}</summary><ul><li><a href="${e(lang.paths.guides)}">${e(ui.allGuidesLabel)}</a></li>${libraryNav(lang).topics.map(t=>`<li><a href="${e(lang.paths.guides+"#"+t.id)}">${e(t.name)}</a></li>`).join("")}<li><a href="${e(lang.paths.help)}">${e(lang.product.support)}</a></li></ul></details></li>`
       : `<li><a href="${e(n.href)}">${e(n.label)}</a></li>`)
     .join("");
 
-  const checkHref = page.path === lang.paths.home ? "#check" : `${lang.paths.home}#check`;
+  const t = lang.product;
 
   return `<!DOCTYPE html>
-<html lang="${e(lang.code)}" dir="ltr">
+<html lang="${e(lang.locale)}" dir="ltr">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -104,8 +149,8 @@ export function renderLayout({ siteConfig, lang, langs, page, body, assetVersion
     <meta property="og:url" content="${e(canonical)}">
     <meta property="og:image" content="${e(ogImage)}">
     <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="1200">
-    <meta property="og:image:alt" content="${e(displayName)}">
+    <meta property="og:image:height" content="${page.guide ? 630 : 1200}">
+    <meta property="og:image:alt" content="${e(page.guide?.image.alt || displayName)}">
     <meta property="og:locale" content="${e(lang.locale.replace("-", "_"))}">
     ${langs
       .filter((l) => l.code !== lang.code)
@@ -115,6 +160,10 @@ export function renderLayout({ siteConfig, lang, langs, page, body, assetVersion
     <meta name="twitter:title" content="${e(title)}">
     <meta name="twitter:description" content="${e(page.description)}">
     <meta name="twitter:image" content="${e(ogImage)}">
+    <meta name="twitter:image:alt" content="${e(page.guide?.image.alt || displayName)}">
+    ${page.guide ? `<meta name="author" content="${e(siteConfig.providerName)}">
+    <meta property="article:published_time" content="${e(page.datePublished)}">
+    <meta property="article:modified_time" content="${e(page.dateModified)}">` : ""}
     <meta name="theme-color" content="#1d9cc4">
     <meta name="color-scheme" content="light">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -140,7 +189,7 @@ export function renderLayout({ siteConfig, lang, langs, page, body, assetVersion
         </button>
         <div class="header-nav" id="site-nav">
           <nav class="site-nav" aria-label="${e(ui.mainNavLabel)}"><ul>${nav}</ul></nav>
-          <a class="button button-primary header-cta" href="${e(checkHref)}">${e(ui.headerCheck)}</a>
+          ${install({lang,siteConfig},"button-primary header-cta")}
           ${languageSwitcher({ lang, langs, page })}
         </div>
       </div>
@@ -155,13 +204,15 @@ ${body}
           <div>
             <p class="footer-product">${e(displayName)}</p>
             <p class="footer-tagline">${e(ui.footerTagline)}</p>
-            <p class="footer-status">${e(ui.footerStatus)}</p>
+            <p class="footer-status">${e(siteConfig.appStoreUrl?t.live:ui.footerStatus)}</p>
           </div>
         </div>
         <nav class="footer-nav" aria-label="${e(ui.footerNavLabel)}">
           <ul>
             <li><a href="${e(lang.paths.home)}#check">${e(ui.ctaCheck)}</a></li>
             <li><a href="${e(lang.paths.guides)}">${e(ui.guidesLabel)}</a></li>
+            <li><a href="${lang.paths.help}">${e(t.support)}</a></li>
+            <li><a href="${lang.paths.updates}">${e(t.updates)}</a></li>
             <li><a href="${e(lang.paths.contact)}">${e(ui.contactLabel)}</a></li>
             <li><a href="${e(lang.paths.imprint)}">${e(ui.imprintLabel)}</a></li>
             <li><a href="${e(lang.paths.privacy)}">${e(ui.privacyLabel)}</a></li>
@@ -172,8 +223,15 @@ ${body}
         <p>© ${new Date().getFullYear()} ${e(siteConfig.providerName)} · ${e(displayName)}. ${e(ui.footerDisclaimer)}</p>
       </div>
     </footer>
-    <div class="mobile-sticky-cta"><a class="button button-primary" href="${e(checkHref)}">${e(ui.stickyCheck)}</a></div>
+    <div class="mobile-sticky-cta">${install({lang,siteConfig})}</div>
+    ${siteConfig.appStoreUrl?"":`<dialog id="install-dialog" aria-labelledby="install-title">
+      <form method="dialog"><button class="dismiss" aria-label="${e(t.close)}">×</button></form>
+      <img src="/assets/icons/logo-96.png" width="50" height="50" alt="">
+      <h2 id="install-title">${e(t.previewInstall)}</h2><p>${e(t.launch)}</p>
+      <a data-try class="button button-primary" href="${lang.paths.home}#check">${e(t.demo)}</a>
+    </dialog>`}
     <script src="/assets/main.js?v=${assetVersions["main.js"]}" defer></script>
+    ${collection || page.guide?`<script src="/assets/library.js?v=${assetVersions["library.js"]}" defer></script>`:""}
     ${page.includeCheck ? `<script src="/assets/check.js?v=${assetVersions["check.js"]}" defer></script>` : ""}
   </body>
 </html>

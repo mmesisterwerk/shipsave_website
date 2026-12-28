@@ -133,7 +133,7 @@ export const legal = {
     meta: { title: "Kontakt", description: "Fragen zu DealDuo, Rabattcodes und Versandregeln? So erreichst du uns." },
     lead: "Du planst eine Aktion? Schreib uns, welche Versandarten du anbieten möchtest.",
     sections: [
-      { title: "E-Mail", body: [`[${siteConfig.contactEmail}](mailto:${siteConfig.contactEmail})`, "Bitte sende keine Zugangsdaten oder Kundendaten."] },
+      { title: "E-Mail", body: [siteConfig.contactEmail, "Bitte sende keine Zugangsdaten oder Kundendaten."] },
     ],
   },
 };

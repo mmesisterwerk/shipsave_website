@@ -2,52 +2,21 @@
 
 [Zur Website-Übersicht](../README.md)
 
-**Umgesetzt** · Die Website liegt zweisprachig vor. Aktuell führt die Hauptaktion zum lokalen Rechner. Die folgenden Installationshinweise und Screenshots sind für den späteren App-Start vorgesehen.
+## 1. Stand vor dem Start
 
-**Empfehlung** · Ja, eine kleine öffentliche Website für DealDuo aufsetzen. Sie kann eine konkrete Frage beantworten, bevor der Händler den App-Namen kennt. Der eingebettete Editor sitzt hinter der Shopify-Anmeldung. Eine öffentliche Seite erreicht auch Menschen, die über Google nach einem Rabatt mit kostenlosem Versand suchen. Eine gute Platzierung ist nicht garantiert.
+Die Website unter `deal-duo.com` wird als eigenständiges Cloudflare-Projekt gebaut. Jede der acht Sprachfassungen enthält eine Startseite, eine Ratgeberübersicht mit 16 Artikeln, Hilfe, Neuigkeiten, Kontakt, Impressum und Datenschutz. Der statische Build enthält 185 HTML-Seiten einschließlich der Fehlerseite. In der Sitemap stehen 168 URLs und 128 Artikelbilder.
 
-**Reihenfolge** · Nach dem ersten funktionierenden Checkout echte Screenshots und geprüfte Ergebnisse auf der Produktseite zeigen. Während des Shopify-Reviews vorbereiten. Verlinkung zur Installation erst nach einem funktionierenden Listing aktivieren. Wenn die App noch nicht verfügbar ist, nur den echten Status zeigen. Keine Attrappe eines Installationsbuttons und kein Shop-Domain-Formular.
+- Auf der Startseite lassen sich ein Kauf mit und ohne DUO10 sowie Einzelcode, Kombicode und Codeserie vergleichen. Alle Beispielwerte und Downloads entstehen im Browser. Die zwei App-Ansichten pro Sprache stammen aus dem Editor mit synthetischen Testdaten.
+- Die Startseite verlinkt direkt drei Ratgeber. Die Bibliothek gruppiert alle 16 nach Einstieg, Serien & Kampagnen, Bedingungen und Versand & Checkout. Die Suche kombiniert Begriffe mit einem Themenfilter. Die vier Gruppen sind per URL-Fragment direkt verlinkbar. Die zehn neuen Themen decken Sammelerstellung, CSV, Produkte und Kollektionen, Newsletter, Einzelkunden, Einlöselimits, Creator, Zeitplanung, Fehlerdiagnose und Kombinationen ab.
+- Die Hilfe und die Neuigkeiten sind unter `/de/hilfe/` und `/de/neuigkeiten/` erreichbar. Der Sprachwechsel führt jeweils zur entsprechenden Seite. Die bisherigen Ratgeber-URLs bleiben erhalten.
 
-## 1. Was zum Start genügt
+## 2. Freigabe von Preisen und Installation
 
-Statisch erzeugtes HTML, mobil lesbar, ohne CMS und ohne Login. Zwei inhaltlich eigenständige Seiten je Sprache sowie Hilfs- und Betreiberinformationen. Die englische Fassung beschreibt gleichwertige Inhalte in natürlichem Englisch. Keine Massenproduktion fast identischer Suchwortseiten.
-
-| Pfad | Aufgabe | Inhalt |
-|---|---|---|
-| `/de/` und `/en/` | Produkt verstehen und ausprobieren | Nutzen, echte Ansicht des Editors und des Checkouts, kurzes Beispiel, unterstützte Aktionen und Einschränkungen, Preis, App-Store-Link |
-| `/de/ratgeber/shopify-rabattcode-gratisversand/` | Die deutsche Suchfrage ausführlich beantworten | Wann zwei kombinierbare Rabatte genügen, wann der Versand nur per Code freigeschaltet werden soll, Festbetrag und Prozente, Test mit Express |
-| `/en/guides/shopify-discount-code-free-shipping/` | Englischer Ratgeber | One code for free shipping and a fixed or percentage discount. Gleiche fachliche Beispiele mit klarer Währung. |
-| Je Sprache eine Hilfeseite | Rückfragen und Fehlversuche abfangen | Noch keine Adresse, abweichender Tarifname, Preisgrenze, zu niedriger Warenwert, fremde Aktion, abweichende Währung |
-| Kontakt, Datenschutz und Betreiberangaben | Erreichbarkeit und Transparenz | Echte Kontaktdaten und tatsächliche Datenverarbeitung nach Betreiber- und Zielmarktprüfung. Keine Platzhalter veröffentlichen. |
-
-Eine bereits vorhandene sinnvolle Domain oder Subdomain verwenden. Keine Entscheidung über einen neuen Domainkauf nötig, bis Name und Verfügbarkeit geprüft sind. App und Website getrennt ausliefern, z. B. über zwei Cloudflare-Projekte. Nur die Website ist für Google vorgesehen. Für [reine statische Assets](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/) berechnet Cloudflare keine Anfragen. Domain und etwaiger zusätzlicher Worker-Verbrauch sind gesondert zu betrachten.
-
-## 2. Beispiel für den sichtbaren Startbereich
-
-**Seitentitel** · Shopify-Rabattcode mit Gratisversand | DealDuo
-
-**Ein Code für Rabatt und Gratisversand**
-
-Gib deinen Kunden 10 % oder einmalig 10 € Rabatt und verschicke ihre Bestellung kostenlos. Du bestimmst, welche Versandarten dazugehören. Vergleiche Standard und Express vor dem Start direkt in Shopify.
-
-**Primäre Aktion** · Kostenlos im Shopify App Store installieren
-
-**Zweite Aktion** · Beispiel mit 60 € Warenwert ansehen
-
-| Bei 60 € Warenwert und 10 € Bestellrabatt | Standard | Express |
-|---|---:|---:|
-| Artikel nach Rabatt | 50,00 € | 50,00 € |
-| Versand vorher | 4,90 € | 12,90 € |
-| Versand nach Rabatt | 0,00 € | 12,90 € |
-| **Der Kunde zahlt** | **50,00 €** | **62,90 €** |
-
-Unter dem Beispiel erklären, dass hier nur Standard für kostenlosen Versand ausgewählt wurde. Teure Tarife können je nach Einstellung ebenfalls kostenlos werden. Mit 59,99 € Warenwert greift bei dieser 60-€-Schwelle keiner der beiden Vorteile.
-
-**Englischer Seitentitel** · Shopify discount code with free shipping | DealDuo
-
-**Englischer Einstieg** · Give customers a percentage or a fixed amount off their order, with free shipping on the rates you choose. Preview standard and express delivery before you share the code.
-
-Die Texte sind Entwürfe für die geprüfte, veröffentlichte Version. Vor Veröffentlichung Funktion, Begrenzungen und tatsächlichen Preis abgleichen. Nur echte, anonymisierte Produktbilder verwenden.
+1. In der App und im Partnerkonto die beiden Tarife abgleichen. Free umfasst eine gleichzeitige Einzelaktion, Pro erlaubt parallele Aktionen und Codeserien. Pro kostet pro Shop und 30 Tage jeweils 4,99 in EUR, USD, GBP und CHF. Alle 26 geplanten Festpreise in `src/site/content/prices.mjs` mit der aktuellen `pricing.md` der App abgleichen.
+2. Solange `appStoreUrl` leer bleibt, erklärt „Installation & Demo“ den Entwicklungsstand. Die Preiskarten zeigen geplante Preise. Es gibt keine Buchung, Erfassung von Shopdaten oder Weiterleitung zu einer Test-App.
+3. Sobald die öffentliche Installation funktioniert, in `site.config.mjs` ausschließlich die bestätigte Listing-URL unter `https://apps.shopify.com/` als `appStoreUrl` eintragen. Das aktiviert die Installationslinks, ersetzt den Vorschauhinweis und ergänzt die strukturierten Preisdaten. Anzeigen im App Store und in der Shopify-Abrechnung getrennt prüfen.
+4. Vor der Bereitstellung `npm test`, `node scripts/check-site.mjs --strict` und `npm run deploy:dry-run` ausführen. Mobil und am Desktop von der Produktseite und einem Ratgeber bis zur echten Installation testen. Ansprechpartner und Betreiberangaben prüfen.
+5. Die Website nur nach Freigabe veröffentlichen. Bei einer Verzögerung des App-Starts lässt sich der Vorschaustand durch Leeren von `appStoreUrl` und einen neuen Build wiederherstellen.
 
 ## 3. Redaktioneller Fokus und Belege
 
@@ -61,18 +30,27 @@ Der Ratgeber sollte die Frage sofort beantworten, auch wenn der Leser am Ende ke
 4. Zum Schluss die vier Versandregeln mit zwei echten Checkout-Ergebnissen erklären. Wer ausschließlich Standard möchte, wählt den Tarif ausdrücklich. „Günstigster“ kann auch Express sein.
 5. Mit einem kurzen Test vor Kampagnenstart und dem Link zum tatsächlichen Shopify-Listing abschließen. [Shopify verlangt einen Installationsstart über seine eigenen Oberflächen](https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements).
 
+### Ratgeber pflegen
+
+Die Hilfe bietet zwölf aufklappbare Kurzantworten mit Titelbildern. Jeder Eintrag führt zum ausführlichen Ratgeber. Alle 16 Ratgeber sind zusätzlich über die Themenübersicht erreichbar. Die Artikel enthalten einen Einstieg, eine Prüfliste, einen konkreten Fall mit Tabelle, eine vergrößerbare Abbildung, vier Fragen, Quellen und zwei inhaltlich passende Folgethemen.
+
+- Direkte Verweise in `practice.mjs` verwenden den sprachunabhängigen Schlüssel, etwa `[CSV-Export](guide:csv)`. Der Build setzt die jeweilige lokale Adresse ein. Beim Ändern der Titel in `topics.mjs` vorab den bisherigen Slug sichern.
+- Messwerte in `comparisons.mjs` und den dazugehörenden Absätzen stammen aus den Testshop-Protokollen vom 28.12.2026 im separaten App-Projekt (Dokumente 10, 12 und 14). Nur nachgewiesene Fälle als Test markieren. Beispiele sind getrennt ausgewiesen. Beträge in der ursprünglichen Währung lassen und nur die Schreibweise lokalisieren. Keine Kunden-, Shop- oder Bestellkennungen übernehmen.
+- Bei redaktionellen Änderungen das Änderungsdatum in `walkthrough.mjs` für die betroffenen Artikel pflegen. Die aktuelle Überarbeitung betrifft alle 16 Themen. Bei Einzeländerungen das Datum je Schlüssel hinterlegen. Ein reiner Build verändert das Datum nicht.
+- Vor der Veröffentlichung den Sprachwechsel, beide Bilder, die Sprungmarken und den Weg von der Hilfe zur Demo prüfen. Die automatisierten Tests gleichen Bilder, Datumsangaben, Sprachverweise und Seiten mit der Sitemap ab.
+
 ## 4. Technische Abnahme
 
 - [ ] Pro Seite eigenständiger Titel, kurze Beschreibung, eine klare Hauptüberschrift und interne Links mit verständlichen Namen. Aussagekräftiger Hauptinhalt auch ohne JavaScript. Keine anmeldepflichtigen Ratgeber.
-- [ ] Direkte HTTPS-URLs, gültiger HTTP-Status, stabile Sprache je URL, sichtbarer Sprachwechsel. Jede Sprachseite hat eine eigene kanonische URL und beidseitige `hreflang`-Verweise für Deutsch und Englisch einschließlich Selbstverweis. [Google zu lokalisierten Seiten](https://developers.google.com/search/docs/specialty/international/localized-versions).
+- [ ] Direkte HTTPS-URLs, gültiger HTTP-Status, stabile Sprache je URL, sichtbarer Sprachwechsel. Jede Sprachseite hat eine eigene kanonische URL und beidseitige `hreflang`-Verweise für alle acht Sprachen einschließlich Selbstverweis. [Google zu lokalisierten Seiten](https://developers.google.com/search/docs/specialty/international/localized-versions).
 - [ ] Wurzeladresse auf eine eindeutige Startseite führen. Keine Zwangsumleitung anhand der IP. Öffentliches HTML, CSS und Bilder crawlbar lassen. Keine Editor-, Vorschau-, Webhook-, Installations- oder privaten URLs in der Sitemap.
 - [ ] Kleine, komprimierte Bilder mit Breite, Höhe und sinnvollen Alternativtexten. Zentrale Aussage auch als echter Text. Seiten auf Mobilgeräten mit langsamem Netz prüfen.
 - [ ] `robots.txt`, [XML-Sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), Canonicals und Link zum aktuellen App-Store-Eintrag prüfen. [Google-Einstieg in die Suchmaschinenoptimierung](https://developers.google.com/search/docs/fundamentals/seo-starter-guide).
-- [ ] Domain in Google Search Console verifizieren, Sitemap einreichen und beide Startseiten über die URL-Prüfung testen. Nach Sichtbarkeit des App-Listings die Installation bis zum eigenen Editor prüfen.
+- [ ] Domain in Google Search Console verifizieren, Sitemap einreichen und alle acht Startseiten über die URL-Prüfung testen. Nach Sichtbarkeit des App-Listings die Installation bis zum eigenen Editor prüfen.
 
 ## 5. Wann weiterer Ausbau sinnvoll ist
 
-Nach etwa vier Wochen ab Indexierung die tatsächlichen Suchanfragen, Impressionen, Klicks und Zielseiten in Search Console prüfen. Nach acht Wochen entscheiden, ob ein weiterer Artikel oder ein frei nutzbarer Beispielrechner sinnvoll ist. Installationen separat im Partnerkonto auswerten. Ohne eingerichtete Zuordnung lassen sich Website-Klicks und Installationen nicht eindeutig verbinden.
+Nach etwa vier Wochen ab Indexierung die tatsächlichen Suchanfragen, Impressionen, Klicks und Zielseiten in Search Console prüfen. Nach acht Wochen entscheiden, ob ein weiterer Artikel oder ein weiteres Beispiel in der Demo sinnvoll ist. Installationen separat im Partnerkonto auswerten. Ohne eingerichtete Zuordnung lassen sich Website-Klicks und Installationen nicht eindeutig verbinden.
 
 - **Kaum Impressionen** · Zuerst Indexierbarkeit, interne Verlinkung und Sprachzuordnung prüfen.
 - **Impressionen, aber wenig Klicks** · Titel und konkrete Beispielaussage überarbeiten.

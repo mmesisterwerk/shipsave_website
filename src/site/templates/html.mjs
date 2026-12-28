@@ -46,7 +46,7 @@ export function blocks(items) {
       if (item.table) {
         const head = `<thead><tr>${item.table.head.map((h) => `<th scope="col">${inline(h)}</th>`).join("")}</tr></thead>`;
         const rows = item.table.rows
-          .map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`)).join("")}</tr>`)
+          .map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td data-label="${e(item.table.head[i])}"><span>${inline(c)}</span></td>`)).join("")}</tr>`)
           .join("");
         return `<div class="table-wrap"><table>${head}<tbody>${rows}</tbody></table></div>`;
       }

@@ -1,5 +1,6 @@
 import { e, inline, blocks, slugify } from "./html.mjs";
 import { icons } from "./icons.mjs";
+import { libraryNav } from "../content/library-nav.mjs";
 
 function breadcrumbs(items, label) {
   return `<nav class="breadcrumbs" aria-label="${e(label)}"><ol>${items
@@ -11,11 +12,11 @@ function breadcrumbs(items, label) {
     .join("")}</ol></nav>`;
 }
 
-export function guideCard(guide, lang, { compact = false } = {}) {
+export function guideCard(guide, lang, { compact = false, tags = "" } = {}) {
   const href = `${lang.paths.guides}${guide.slug}/`;
-  return `<li class="guide-card${compact ? " guide-card--compact" : ""}">
+  return `<li class="guide-card${compact ? " guide-card--compact" : ""}"${tags ? ` data-tags="${e(tags)}"` : ""}>
     <a href="${e(href)}">
-      <span class="guide-card-icon" aria-hidden="true">${icons[guide.icon] || icons.chart}</span>
+      ${compact ? "" : `<img class="guide-thumb" src="${e(guide.image.src)}" width="1200" height="630" alt="" loading="lazy">`}
       <span class="guide-card-body">
         <span class="guide-card-kicker">${e(guide.kicker)}</span>
         <span class="guide-card-title">${e(guide.title)}</span>
@@ -28,6 +29,8 @@ export function guideCard(guide, lang, { compact = false } = {}) {
 
 export function renderGuideIndex({ lang }) {
   const gi = lang.guideIndex;
+  const t = lang.product;
+  const n = libraryNav(lang);
   const crumbs = [
     { name: lang.ui.homeLinkLabel, path: lang.paths.home },
     { name: lang.ui.guidesLabel, path: lang.paths.guides },
@@ -37,14 +40,29 @@ export function renderGuideIndex({ lang }) {
       <div class="container">
         ${breadcrumbs(crumbs, lang.ui.breadcrumbLabel)}
         <h1 id="guides-title">${e(gi.title)}</h1>
-        <p class="lead">${inline(gi.lead)}</p>
+        <p class="lead">${inline(gi.lead)} <a href="${lang.paths.help}">${e(n.help)}</a></p>
+        <div data-library hidden>
+          <div class="guide-search" role="search">
+            ${icons.search}<input type="search" aria-label="${e(n.search)}" placeholder="${e(n.search)}" maxlength="100" autocomplete="off">
+            <output aria-live="polite"></output>
+          </div>
+          <div class="guide-filters" role="group" aria-label="${e(lang.ui.guidesLabel)}">
+            ${[{ id: "", name: t.all }, ...n.topics].map(({ id, name }) => `<button type="button" data-topic="${id}"${id ? ` id="${id}"` : ""}>${e(name)}</button>`).join("")}
+            <button type="button" data-reset hidden>${e(n.reset)}</button>
+          </div>
+        </div>
       </div>
     </section>
     <section class="section">
       <div class="container">
-        <ul class="guide-grid">
-          ${lang.guides.map((g) => guideCard(g, lang)).join("")}
-        </ul>
+        <p id="no-results" role="status" hidden>${e(n.empty)}</p>
+        ${n.topics
+          .map(
+            ({ id, name, items }) => `<section class="library-group" data-topic="${id}"><h2>${e(name)}</h2>
+          <ul class="guide-grid">${items.map((g) => guideCard(g, lang, { tags: [name, { bulk: "1000 bulk CSV", csv: "export UTF-8", help: "DHL Paket", code: n.tags, express: "Express", link: "URL redirect", newsletter: "E-Mail Email", welcome: "number_of_orders" }[g.key] || "", ...g.sections.map((s) => s.title), ...g.questions.map((q) => q.q)].join(" ") })).join("")}</ul>
+        </section>`,
+          )
+          .join("")}
         <aside class="inline-cta reveal">
           <div>
             <h2>${e(gi.cta.title)}</h2>
@@ -57,60 +75,97 @@ export function renderGuideIndex({ lang }) {
 `;
 }
 
-export function renderGuide({ lang, guide, guidePath }) {
+export function renderGuide({ siteConfig, lang, guide, guidePath }) {
   const ui = lang.ui;
+  const n = libraryNav(lang);
+  const topic = n.topics.find((x) => x.items.includes(guide));
   const crumbs = [
     { name: ui.homeLinkLabel, path: lang.paths.home },
     { name: ui.guidesLabel, path: lang.paths.guides },
     { name: guide.title, path: guidePath },
   ];
   const sections = guide.sections.map((s) => ({ ...s, id: s.id || slugify(s.title) }));
-  const toc = sections.map((s) => `<li><a href="#${e(s.id)}">${e(s.title)}</a></li>`).join("");
-  const related = lang.guides.filter((g) => g.key !== guide.key);
+  const toc = [...sections, { id: "faq", title: lang.home.faq.title }]
+    .map((s) => `<li><a href="#${e(s.id)}">${e(s.title)}</a></li>`)
+    .join("");
+  const connections = {
+    code: ["stack", "link"],
+    help: ["express", "debug"],
+    express: ["products", "margin"],
+    margin: ["express", "code"],
+    welcome: ["newsletter", "link"],
+    link: ["welcome", "help"],
+    bulk: ["csv", "limits"],
+    csv: ["bulk", "newsletter"],
+    products: ["express", "customers"],
+    newsletter: ["bulk", "link"],
+    customers: ["limits", "products"],
+    limits: ["customers", "bulk"],
+    creator: ["schedule", "csv"],
+    schedule: ["creator", "welcome"],
+    debug: ["stack", "help"],
+    stack: ["code", "debug"],
+  };
+  const related = connections[guide.key].map((key) => lang.guides.find((g) => g.key === key));
 
   return `
-    <article class="guide">
+    <article class="guide guide-full" id="guide-top">
       <header class="page-hero page-hero--guide">
-        <div class="container container-narrow">
+        <div class="container guide-mast"><div>
           ${breadcrumbs(crumbs, ui.breadcrumbLabel)}
-          <p class="eyebrow">${e(guide.kicker)}</p>
+          <a class="eyebrow" href="${lang.paths.guides}#${topic.id}">${e(topic.name)}</a>
           <h1>${e(guide.h1 || guide.title)}</h1>
           <p class="lead">${inline(guide.intro || guide.teaser)}</p>
-          <p class="guide-meta">${icons.clock}<span>${e(ui.readingTime(guide.readingMinutes))}</span> · <span>${e(ui.updatedOn)} <time datetime="${e(guide.dateModified || guide.datePublished)}">${e(ui.formatDate(guide.dateModified || guide.datePublished))}</time></span></p>
+          <p class="guide-meta"><a rel="author" href="${e(lang.paths.imprint)}">${e(siteConfig.providerName)}</a> · ${icons.clock}<span>${e(ui.readingTime(guide.readingMinutes))}</span> · <span>${e(ui.updatedOn)} <time datetime="${e(guide.dateModified || guide.datePublished)}">${e(ui.formatDate(guide.dateModified || guide.datePublished))}</time></span></p>
         </div>
-      </header>
-
-      <div class="container container-narrow guide-body">
-        ${guide.image ? `<figure class="guide-featured-image">
-          <picture>
-            <source srcset="${e(guide.image.src)}" type="image/webp">
-            <img src="${e(guide.image.src)}" alt="${e(guide.image.alt)}" width="1200" height="800" loading="eager" decoding="async">
-          </picture>
+        ${
+          guide.image
+            ? `<figure class="guide-featured-image">
+            <img src="${e(guide.image.src)}" alt="${e(guide.image.alt)}" width="1200" height="630" fetchpriority="high" decoding="async">
           ${guide.image.caption ? `<figcaption>${e(guide.image.caption)}</figcaption>` : ""}
-        </figure>` : ""}
+        </figure>`
+            : ""
+        }
+      </div></header>
+      <div class="container reading-layout">
+      <nav class="guide-nav" aria-label="${e(ui.tocLabel)}">
+        <details open><summary>${e(ui.tocLabel)}</summary>
+          <ol>${toc}</ol>
+          <a href="${e(lang.paths.guides)}">${icons.arrow} ${e(ui.allGuidesLabel)}</a>
+        </details>
+      </nav>
+      <div class="guide-body">
         ${guide.summary ? `<aside class="summary-box"><h2>${e(ui.summaryLabel)}</h2><ul>${guide.summary.map((s) => `<li>${inline(s)}</li>`).join("")}</ul></aside>` : ""}
 
-        <nav class="toc" aria-labelledby="toc-title">
-          <p id="toc-title" class="toc-title">${e(ui.tocLabel)}</p>
-          <ol>${toc}</ol>
-        </nav>
 
         ${sections
           .map(
             (s) => `<section class="guide-section" id="${e(s.id)}" aria-labelledby="${e(s.id)}-h">
           <h2 id="${e(s.id)}-h">${e(s.title)}</h2>
-          ${s.figure ? s.figure : ""}
+          ${s.figure || ""}
+          ${
+            s.screenshot
+              ? `<figure class="walkthrough"><a data-zoom href="/assets/app/${lang.code}-${s.screenshot}.webp">
+          <img alt="${e(lang.product[s.screenshot])}" src="/assets/app/${lang.code}-${s.screenshot}.webp" width="1200" height="835" loading="lazy"></a>
+          <figcaption>${icons.search}${e(lang.product[s.screenshot])} · ${e(lang.product.sample)}</figcaption></figure>`
+              : ""
+          }
           ${blocks(s.body)}
         </section>`,
           )
           .join("\n")}
 
+        <dialog id="zoom"><form method="dialog"><button class="dismiss" aria-label="${e(lang.product.close)}">×</button></form><img alt=""></dialog>
+        <section id="faq" aria-labelledby="faq-title" class="guide-section">
+          <h2 id="faq-title">${e(lang.home.faq.title)}</h2>
+          <div class="faq-list">${guide.questions.map(({ q, a }) => `<details class="faq-item"><summary><span>${e(q)}</span><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-answer"><p>${inline(a)}</p></div></details>`).join("")}</div>
+        </section>
         <aside class="inline-cta reveal">
           <div>
             <h2>${e(guide.cta?.title || ui.guideCtaTitle)}</h2>
-            <p>${inline(guide.cta?.text || ui.guideCtaText)}</p>
+            <p>${e(lang.appDescription)}</p>
           </div>
-          <a class="button button-primary" href="${e(lang.paths.home)}#check">${e(ui.ctaCheck)}</a>
+          <a class="button button-primary" href="${e(lang.paths.home)}${guide.demo ? "?demo=" + guide.demo : ""}#check">${e(ui.ctaCheck)}</a>
         </aside>
 
         ${
@@ -123,6 +178,8 @@ export function renderGuide({ lang, guide, guidePath }) {
         }
 
         <p class="guide-disclaimer">${inline(ui.guideDisclaimer)}</p>
+        <div class="guide-return"><a href="${lang.paths.guides}">${e(ui.allGuidesLabel)}</a><a href="#guide-top">${e(n.top)} ↑</a></div>
+      </div>
       </div>
 
       <section class="section section-related" aria-labelledby="related-h">

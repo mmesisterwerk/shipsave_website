@@ -20,6 +20,12 @@ const PUBLIC = path.join(ROOT, "public");
 const CONTENT_DIR = path.join(ROOT, "src", "site", "content");
 const ASSET_SRC = path.join(ROOT, "src", "site", "assets");
 
+import {prepare,resourcePage} from "../src/site/templates/launch.mjs";
+import {extended,revised} from "../src/site/content/walkthrough.mjs";
+import {extraGuides} from "../src/site/content/topics.mjs";
+
+if (siteConfig.appStoreUrl && !/^https:\/\/apps\.shopify\.com\/[a-z\d][a-z\d-]*\/?$/.test(siteConfig.appStoreUrl)) throw Error("Expected a Shopify App Store listing");
+
 const isProduction = process.argv.includes("--production");
 
 async function loadLanguages() {
@@ -30,7 +36,13 @@ async function loadLanguages() {
     const mod = await import(pathToFileURL(file).href);
     const content = mod.default;
     if (content.code !== code) throw new Error(`Language file ${file} declares code "${content.code}"`);
-    langs.push(content);
+    const {default:product}=await import("./../src/site/content/"+code+"/product.mjs");
+    const {default:topics}=await import("./../src/site/content/"+code+"/topics.mjs");
+    const {default:fields}=await import("../src/site/content/"+code+"/fields.mjs");
+    const {default:lessons,hints}=await import("../src/site/content/"+code+"/practice.mjs");
+    const lang=prepare(content,product,extraGuides(content,product,topics),siteConfig);
+    const {default:lists}=await import("../src/site/content/"+code+"/checklists.mjs");
+    langs.push(extended(lang,content.home,fields,lessons,lists,hints));
   }
   return langs;
 }
@@ -104,11 +116,13 @@ async function main() {
         ...ctx,
         page: {
           ...lang.home.meta,
+          title: lang.appTitle,
           path: lang.paths.home,
           type: "website",
           alternates,
           includeCheck: true,
-          faq: [...lang.home.faq.items, ...lang.home.faq.technical.items].map((f) => ({
+          faq: lang.home.faq.items.map((f, index) => ({
+            id: "faq-" + (index + 1),
             q: f.q,
             a: Array.isArray(f.a) ? f.a.filter((x) => typeof x === "string").join(" ") : f.a,
           })),
@@ -137,7 +151,7 @@ async function main() {
         body: renderGuideIndex(ctx),
       });
       written.push(await writePage(lang.paths.guides, html));
-      sitemap.push({ loc: lang.paths.guides, alternates, priority: "0.8", changefreq: "monthly" });
+      sitemap.push({ loc: lang.paths.guides, lastmod:revised, alternates, priority: "0.8", changefreq: "monthly" });
     }
 
     // Guides
@@ -151,6 +165,7 @@ async function main() {
         ...ctx,
         page: {
           title: guide.metaTitle,
+          guide,
           description: guide.description,
           path: guidePath,
           type: "article",
@@ -167,7 +182,15 @@ async function main() {
         body: renderGuide({ ...ctx, guide, guidePath }),
       });
       written.push(await writePage(guidePath, html));
-      sitemap.push({ loc: guidePath, alternates, priority: "0.8", changefreq: "monthly", lastmod: guide.dateModified || guide.datePublished });
+      sitemap.push({ loc: guidePath, image: guide.image.src, alternates, priority: "0.8", changefreq: "monthly", lastmod: guide.dateModified || guide.datePublished });
+    }
+
+    for (const key of ["help","updates"]){
+      const {title,description,body}=resourcePage(lang,key);
+      const alternates=alternatesFor(langs, l=>l.paths[key]);
+      const page={title,description,path:lang.paths[key],type:"website",alternates};
+      written.push(await writePage(page.path,renderLayout({...ctx,page,body})));
+      sitemap.push({loc:page.path,lastmod:key==="help"?revised:undefined,alternates,priority:"0.5",changefreq:"monthly"});
     }
 
     // Legal pages
@@ -194,23 +217,25 @@ async function main() {
   // sitemap.xml with hreflang annotations
   {
     const xmlEscape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+    if(new Set(written).size!==written.length||new Set(sitemap.map(entry=>entry.loc)).size!==sitemap.length)throw Error("Duplicate page path");
     const urls = sitemap
       .map((u) => {
         const links = u.alternates
           .map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${xmlEscape(a.href)}"/>`)
           .join("\n");
+        const image = u.image ? `\n    <image:image><image:loc>${xmlEscape(absolute(u.image))}</image:loc></image:image>` : "";
         const lastmod = u.lastmod ? `\n    <lastmod>${u.lastmod}</lastmod>` : "";
-        return `  <url>\n    <loc>${xmlEscape(absolute(u.loc))}</loc>${lastmod}\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n${links}\n  </url>`;
+        return `  <url>\n    <loc>${xmlEscape(absolute(u.loc))}</loc>${lastmod}\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n${links}${image}\n  </url>`;
       })
       .join("\n");
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
     await writeFile(path.join(DIST, "sitemap.xml"), xml, "utf8");
   }
 
   // robots.txt
   await writeFile(
     path.join(DIST, "robots.txt"),
-    `User-agent: *\nAllow: /\n\n\nSitemap: ${absolute("/sitemap.xml")}\n`,
+    `User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nSitemap: ${absolute("/sitemap.xml")}\n`,
     "utf8",
   );
 

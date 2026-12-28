@@ -129,7 +129,7 @@ export const legal = {
     meta: { title: "Contact", description: "Get in touch with DealDuo about discount codes and shipping rules." },
     lead: "Planning a promotion? Tell us which shipping rates you want to include.",
     sections: [
-      { title: "Email", body: [`[${siteConfig.contactEmail}](mailto:${siteConfig.contactEmail})`, "Please leave out credentials and customer details."] },
+      { title: "Email", body: [siteConfig.contactEmail, "Please leave out credentials and customer details."] },
     ],
   },
 };
