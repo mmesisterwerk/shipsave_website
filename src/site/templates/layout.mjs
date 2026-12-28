@@ -13,11 +13,13 @@ function languageSwitcher({ lang, langs, page }) {
       return `<li><a href="${e(href)}" lang="${e(l.code)}" hreflang="${e(l.hreflang)}"${current ? ' aria-current="true"' : ""}>${e(l.nativeName)}</a></li>`;
     })
     .join("");
-  return `<nav class="lang-switch" aria-label="${e(lang.ui.languageSwitcherLabel)}"><details class="nav-dropdown lang-dropdown"><summary aria-label="${e(lang.ui.languageSwitcherLabel)}">${e(lang.code.toUpperCase())}</summary><ul>${items}</ul></details></nav>`;
+  return `<nav class="lang-switch" aria-label="${e(lang.ui.languageSwitcherLabel)}"><details class="nav-dropdown lang-dropdown"><summary aria-label="${e(lang.code.toUpperCase())} · ${e(lang.ui.languageSwitcherLabel)}">${e(lang.code.toUpperCase())}</summary><ul>${items}</ul></details></nav>`;
 }
 
 export function renderLayout({ siteConfig, lang, langs, page, body, assetVersions, absolute }) {
   const ui = lang.ui;
+  const resources = lang.resources ? ["hub", "tests", "about"].map(key =>
+    `<li><a href="${e(lang.paths[key])}">${e(lang.resources[key])}</a></li>`) : [];
   const displayName = lang.displayName || siteConfig.productName;
   const canonical = absolute(page.path);
   const title = page.title.includes(siteConfig.productShortName)
@@ -53,12 +55,20 @@ export function renderLayout({ siteConfig, lang, langs, page, body, assetVersion
   };
   const collection = page.path === lang.paths.guides;
   const webPage = {
-    "@type": collection ? "CollectionPage" : page.path === lang.paths.contact ? "ContactPage" : "WebPage",
+    "@type": page.key === "about" ? "AboutPage" : collection || page.key === "hub" ? "CollectionPage" : page.path === lang.paths.contact ? "ContactPage" : "WebPage",
     "@id": canonical + "#page", url: canonical, name: title, description: page.description,
     inLanguage: lang.locale, isPartOf: {"@id": website["@id"]},
     publisher: {"@id": organization["@id"]},
   };
   const graph = [organization, website, webPage];
+  const author = { "@id": absolute("/#developer") };
+  if (page.guide || page.key === "about" || page.key === "tests") {
+    graph.push({ ...author, "@type":"Person", name:siteConfig.providerOwner,
+      url:absolute(lang.paths.about), worksFor:{"@id":organization["@id"]} });
+    if (page.key === "about") webPage.mainEntity=author;
+    else webPage.author=author;
+  }
+  if(page.dateModified) webPage.dateModified=page.dateModified;
   if (page.includeCheck || page.guide) graph.push(app);
   if (page.includeCheck) {
     app.featureList = lang.home.features;
@@ -70,6 +80,14 @@ export function renderLayout({ siteConfig, lang, langs, page, body, assetVersion
     webPage.mainEntity = {"@id": app["@id"]};
     webPage.hasPart = {"@type":"WebPageElement", "@id": canonical+"#check", name:lang.product.demoTitle, description:lang.product.sample};
   }
+  if(page.key==="hub") webPage.mainEntity={
+    "@type":"ItemList",itemListElement:Object.entries(lang.paths.tools).map(([key,path],index)=>({
+      "@type":"ListItem",position:index+1,name:lang.resources.pages[key].title,url:absolute(path)
+    }))
+  };
+  if(page.key==="tests") webPage.hasPart=Object.entries(lang.resources.reportTitles).map(([key,name])=>({
+    "@type":"WebPageElement","@id":canonical+"#"+key,name,description:lang.resources.findings[key]
+  }));
   if (collection) webPage.mainEntity = {
     "@type":"ItemList", itemListElement: libraryNav(lang).ordered.map((g,i) => ({
       "@type":"ListItem", position:i+1, name:g.title, url:absolute(lang.paths.guides+g.slug+"/"),
@@ -94,7 +112,7 @@ export function renderLayout({ siteConfig, lang, langs, page, body, assetVersion
       datePublished: page.datePublished,
       dateModified: page.dateModified,
       image: {"@type":"ImageObject",url:ogImage,width:1200,height:630,caption:page.guide.image.alt},
-      author: { "@id": organization["@id"] },
+      author,
       publisher: { "@id": organization["@id"] },
     });
   }
@@ -126,7 +144,7 @@ export function renderLayout({ siteConfig, lang, langs, page, body, assetVersion
 
   const nav = (page.nav || lang.ui.nav)
     .map((n) => n.href === lang.paths.guides
-      ? `<li><details class="nav-dropdown guides-dropdown"><summary>${e(n.label)}</summary><ul><li><a href="${e(lang.paths.guides)}">${e(ui.allGuidesLabel)}</a></li>${libraryNav(lang).topics.map(t=>`<li><a href="${e(lang.paths.guides+"#"+t.id)}">${e(t.name)}</a></li>`).join("")}<li><a href="${e(lang.paths.help)}">${e(lang.product.support)}</a></li></ul></details></li>`
+      ? `<li><details class="nav-dropdown guides-dropdown"><summary>${e(n.label)}</summary><ul><li><a href="${e(lang.paths.guides)}">${e(ui.allGuidesLabel)}</a></li>${resources.slice(0,2).join("")}${libraryNav(lang).topics.map(t=>`<li><a href="${e(lang.paths.guides+"#"+t.id)}">${e(t.name)}</a></li>`).join("")}<li><a href="${e(lang.paths.help)}">${e(lang.product.support)}</a></li></ul></details></li>`
       : `<li><a href="${e(n.href)}">${e(n.label)}</a></li>`)
     .join("");
 
@@ -161,7 +179,7 @@ export function renderLayout({ siteConfig, lang, langs, page, body, assetVersion
     <meta name="twitter:description" content="${e(page.description)}">
     <meta name="twitter:image" content="${e(ogImage)}">
     <meta name="twitter:image:alt" content="${e(page.guide?.image.alt || displayName)}">
-    ${page.guide ? `<meta name="author" content="${e(siteConfig.providerName)}">
+    ${page.guide ? `<meta name="author" content="${e(siteConfig.providerOwner)}">
     <meta property="article:published_time" content="${e(page.datePublished)}">
     <meta property="article:modified_time" content="${e(page.dateModified)}">` : ""}
     <meta name="theme-color" content="#1d9cc4">
@@ -211,6 +229,7 @@ ${body}
           <ul>
             <li><a href="${e(lang.paths.home)}#check">${e(ui.ctaCheck)}</a></li>
             <li><a href="${e(lang.paths.guides)}">${e(ui.guidesLabel)}</a></li>
+            ${resources.join("")}
             <li><a href="${lang.paths.help}">${e(t.support)}</a></li>
             <li><a href="${lang.paths.updates}">${e(t.updates)}</a></li>
             <li><a href="${e(lang.paths.contact)}">${e(ui.contactLabel)}</a></li>
@@ -231,7 +250,9 @@ ${body}
       <a data-try class="button button-primary" href="${lang.paths.home}#check">${e(t.demo)}</a>
     </dialog>`}
     <script src="/assets/main.js?v=${assetVersions["main.js"]}" defer></script>
-    ${collection || page.guide?`<script src="/assets/library.js?v=${assetVersions["library.js"]}" defer></script>`:""}
+    ${page.includeCheck || ["bulk","csv"].includes(page.tool) ? `<script src="/assets/export.js?v=${assetVersions["export.js"]}" defer></script>` : ""}
+    ${page.tool ? `<script src="/assets/tools.js?v=${assetVersions["tools.js"]}" defer></script>` : ""}
+    ${collection || page.guide || page.key === "tests"?`<script src="/assets/library.js?v=${assetVersions["library.js"]}" defer></script>`:""}
     ${page.includeCheck ? `<script src="/assets/check.js?v=${assetVersions["check.js"]}" defer></script>` : ""}
   </body>
 </html>

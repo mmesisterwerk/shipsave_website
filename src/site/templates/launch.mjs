@@ -1,3 +1,4 @@
+import { illustration } from "./illustration.mjs";
 import { libraryNav } from "../content/library-nav.mjs";
 import { e } from "./html.mjs";
 import { icons } from "./icons.mjs";
@@ -72,7 +73,7 @@ export function resourcePage(lang, key) {
               ([name, keys]) =>
                 `<h2>${e(name)}</h2><div class="quick-answers">${keys.map(k=>{
               const g=guides.find(g=>g.key===k);
-              return `<details><summary><img src="${g.image.src}" width="88" height="46" alt="" loading="lazy">${e(g.title)}</summary><div>
+              return `<details><summary><img src="${g.image.src}" ${illustration(g,"(max-width:600px) 66px, 88px")} width="88" height="46" alt="" loading="lazy">${e(g.title)}</summary><div>
               <p>${e(g.intro||g.teaser)}</p><a href="${paths.guides+g.slug}/">${e(nav.read)} →</a></div></details>`
             }).join("")}</div>`,
             )

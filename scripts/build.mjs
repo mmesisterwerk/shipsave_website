@@ -8,6 +8,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { siteConfig } from "../site.config.mjs";
+import { withResources, resourcePages, renderResource } from "../src/site/templates/resources.mjs";
 import { renderLayout } from "../src/site/templates/layout.mjs";
 import { renderHome } from "../src/site/templates/home.mjs";
 import { renderGuide, renderGuideIndex } from "../src/site/templates/guide.mjs";
@@ -42,7 +43,9 @@ async function loadLanguages() {
     const {default:lessons,hints}=await import("../src/site/content/"+code+"/practice.mjs");
     const lang=prepare(content,product,extraGuides(content,product,topics),siteConfig);
     const {default:lists}=await import("../src/site/content/"+code+"/checklists.mjs");
-    langs.push(extended(lang,content.home,fields,lessons,lists,hints));
+    const {default:questions}=await import("../src/site/content/"+code+"/questions.mjs");
+    const {default:resources}=await import("../src/site/content/"+code+"/resources.mjs");
+    langs.push(withResources(extended(lang,fields,lessons,lists,hints,questions),resources));
   }
   return langs;
 }
@@ -185,6 +188,19 @@ async function main() {
       sitemap.push({ loc: guidePath, image: guide.image.src, alternates, priority: "0.8", changefreq: "monthly", lastmod: guide.dateModified || guide.datePublished });
     }
 
+    for (const entry of resourcePages(lang)) {
+      const alternates=alternatesFor(langs, l=>resourcePages(l).find(x=>x.key===entry.key).path);
+      const breadcrumbs = [
+        {name:lang.ui.homeLinkLabel, path:lang.paths.home},
+        ...(entry.tool ? [{name:lang.resources.hub,path:lang.paths.hub}] : []),
+        {name:entry.title, path:entry.path}
+      ];
+      const page={...entry,type:"website",dateModified:revised,alternates,breadcrumbs};
+      const body=renderResource({...ctx,page});
+      written.push(await writePage(page.path,renderLayout({...ctx,page,body})));
+      sitemap.push({loc:page.path,lastmod:revised,alternates,priority:"0.7",changefreq:"monthly"});
+    }
+
     for (const key of ["help","updates"]){
       const {title,description,body}=resourcePage(lang,key);
       const alternates=alternatesFor(langs, l=>l.paths[key]);
@@ -195,7 +211,10 @@ async function main() {
 
     // Legal pages
     for (const key of ["imprint", "privacy", "contact"]) {
-      const page = lang.legal[key];
+      const legal = lang.legal[key];
+      const page = key === "contact"
+        ? {...legal, h1:lang.resources.contactTitle, meta:{...legal.meta,title:lang.resources.contactTitle}}
+        : legal;
       const p = lang.paths[key];
       const alternates = alternatesFor(langs, (l) => l.paths[key]);
       const html = renderLayout({

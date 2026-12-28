@@ -16,12 +16,14 @@ Die lokale Adresse steht in der Wrangler-Ausgabe. Unter `/de/`, `/en/`, `/nl/`, 
 ## Pflege
 
 - `src/site/content/{de,en,nl,es,fr,pl,it,pt}` enthält Texte, 16 Ratgeber je Sprache, Kontakt und Rechtstexte. Übersetzungen derselben Ratgeber teilen sich einen Schlüssel. Die ursprünglichen Texte stehen in `guides.mjs`, aktualisierte Einstiege, Bilder, Quellen und die vier weiteren Artikel in `library.mjs`. Die zehn weiteren Einstiege stehen in `topics.mjs`, die Produkttexte in `product.mjs`. Die bisherigen Titelbilder liegen in `public/assets/guides/`, lokalisierte Ansichten der App in `public/assets/app/`.
-- `practice.mjs` und `checklists.mjs` enthalten Praxisfälle, vertiefende Beispiele, Fragen und Prüfschritte je Sprache. `fields.mjs` enthält die dafür benötigten Bezeichnungen und Hinweise aus dem Editor. Bei Änderungen der App die Texte abgleichen.
+- `practice.mjs`, `questions.mjs` und `checklists.mjs` enthalten Praxisfälle, vertiefende Beispiele, Fragen und Prüfschritte je Sprache. `fields.mjs` enthält die dafür benötigten Bezeichnungen und Hinweise aus dem Editor. Bei Änderungen der App die Texte abgleichen.
 - `src/site/content/walkthrough.mjs` führt die Ratgeber zusammen, `comparisons.mjs` enthält Tabellen und `library-nav.mjs` ordnet die Themen. Die Suche in `src/site/assets/library.js` läuft lokal im Browser. Alle Artikel bleiben ohne JavaScript über Links erreichbar.
+- `resources.mjs` enthält je Sprache die neun Werkzeuge, den Methodiktext und die Ergebnisse der fünf Testfälle. Die gleichnamige Vorlage legt die lokalisierten Pfade fest. Die Rechner und Downloads laufen ohne Shopzugriff in `tools.js` und `export.js`. Die Preisauswahl nutzt dieselben 26 Werte wie die Startseite.
+- `public/assets/thumbs/` enthält die WebP-Varianten für Übersichten, Hilfe und Artikel. Bei neuen Bildern die Breiten 176, 480 und 800 Pixel sowie für PNG-Originale zusätzlich 1200 Pixel vorsehen. Für App-Ansichten ist die Zwischenstufe 660 Pixel breit.
 - `src/site/templates` und `src/site/assets` enthalten Layout, Styles, Navigation und Demo. Die beiden komprimierten App-Ansichten je Sprache in `public/assets/app` zeigen fiktive Daten.
 - Unter `brand/` liegen die drei gelieferten Originale. Nur die für die Website benötigten Größen und das Favicon werden über `public/` ausgeliefert.
 - `site.config.mjs` enthält Anbieter, Kontakt und die kanonische Domain. Bei Domainwechsel auch beide Routen in `wrangler.jsonc` anpassen.
-- `scripts/build.mjs` erzeugt statisches HTML, Sprachverweise, JSON-LD, Sitemap, robots.txt und eine mehrsprachige Fehlerseite. Nur Anfragen an die Wurzel durchlaufen regulär den Worker.
+- `scripts/build.mjs` erzeugt statisches HTML, Sprachverweise, JSON-LD, Sitemap, robots.txt und eine mehrsprachige Fehlerseite. Alle Anfragen durchlaufen für die kanonische Domain zuerst den Worker. Auch Anfragen an statische Dateien zählen damit als Worker-Aufrufe. HTTP und www führen mit Status 308 zu HTTPS auf der Hauptdomain. Die Sprachwahl unter `/` bleibt temporär (302).
 
 ## Prüfung und Cloudflare
 

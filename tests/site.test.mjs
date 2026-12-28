@@ -26,7 +26,7 @@ test("Routes, assets and sitemap match this build", () => {
   assert.equal(config.routes[0].pattern,new URL(origin).hostname);
   assert.deepEqual(manifest.languages,["en","de","nl","es","fr","pl","it","pt"]);
   assert.ok(read("/robots.txt").includes(origin+"/sitemap.xml"));
-  assert.equal(pages.size,185);
+  assert.equal(pages.size,281);
   assert.ok(!existsSync("dist/brand"));
   assert.deepEqual(readFileSync("dist/favicon.ico"),readFileSync("brand/ship-save-favicon.ico"));
   for (const [path,html] of pages) {
@@ -62,8 +62,8 @@ for (const [path,html] of pages) test(path+" metadata, language pairs and links"
 
 test("Guide library, sources, images and application identity match visible content", () => {
   const sitemap = read("/sitemap.xml");
-  assert.equal(new Set(manifest.sitemapEntries).size,168);
-  assert.equal((sitemap.match(/<loc>/g)||[]).length,168);
+  assert.equal(new Set(manifest.sitemapEntries).size,264);
+  assert.equal((sitemap.match(/<loc>/g)||[]).length,264);
   assert.equal((sitemap.match(/<image:image>/g)||[]).length,128);
   const titles = new Set();
   for (const lang of manifest.languages) {
@@ -201,7 +201,7 @@ const sitemapRecords = [...read("/sitemap.xml").matchAll(/<url>([\s\S]*?)<\/url>
 const sitemapByUrl = new Map(sitemapRecords.map(record=>[record.match(/<loc>(.*?)<\/loc>/)[1], record]));
 test("Sitemap contains all eight guide collections, translations and original covers",()=>{
   assert.equal(sitemapByUrl.size,sitemapRecords.length);
-  assert.equal(sitemapByUrl.size,168);
+  assert.equal(sitemapByUrl.size,264);
   assert.equal(sitemapRecords.filter(x=>x.includes("<image:loc>")).length,128);
 });
 for (const code of siteConfig.languages) test(code+" guide navigation, examples and help remain usable without JavaScript",async()=>{
@@ -236,4 +236,69 @@ for (const code of siteConfig.languages) test(code+" guide navigation, examples 
     assert.match(html,/\?demo=(single|combo|series)#check/);
     assert.doesNotMatch(html,/\[(object Object|undefined)\]|\bundefined\b|\bNaN\b/);
   }
+});
+
+test("Redirect HTTP and www once, preserving the path and query, before serving assets",async()=>{
+  for(const entry of ["http://deal-duo.com","http://www.deal-duo.com","https://www.deal-duo.com"]){
+    for(const suffix of ["/","/de/","/pt/guias/","/assets/styles.css","/de/?utm_source=a%20b&demo=series"]){
+      const response=await worker.fetch(new Request(entry+suffix));
+      assert.equal(response.status,308);
+      assert.equal(response.headers.get("location"),origin+suffix);
+    }
+  }
+  for(const host of [origin,"http://localhost:8787"]){
+    const req=new Request(host+"/de/");
+    const response=await worker.fetch(req,{ASSETS:{fetch:request=>request}});
+    assert.equal(response,req);
+  }
+  assert.equal(JSON.parse(readFileSync("wrangler.jsonc","utf8")).assets.run_worker_first,true);
+});
+
+test("Every indexable page has its own title, headline and description",()=>{
+  for(const pattern of [/<title>(.+?)<\/title>/,/<h1[^>]*>(.+?)<\/h1>/,/<meta name="description" content="(.+?)">/]){
+    const seen=new Set();
+    for(const url of manifest.sitemapEntries){
+      const v=pages.get(url).match(pattern)?.[1]?.trim();
+      assert.ok(v && !seen.has(v),url+" "+v);
+      seen.add(v);
+    }
+  }
+});
+
+for(const code of manifest.languages) test(code+" guide questions, checkout reports and localized tools",async()=>{
+  const {default:content}=await import("../src/site/content/"+code+"/index.mjs");
+  const {default:r}=await import("../src/site/content/"+code+"/resources.mjs");
+  const {withResources,resourcePages}=await import("../src/site/templates/resources.mjs");
+  const data=withResources(content,r),paths=data.paths;
+  const questions=new Set();
+  for(const [path,html] of pages){
+    if(!path.startsWith(paths.guides)||path===paths.guides)continue;
+    assert.equal(html.match(/class="guide-cross"/g)?.length,3,path);
+    assert.ok(html.includes('rel="author" href="'+paths.about+'">'+siteConfig.providerOwner),path);
+    for(const [,q] of html.matchAll(/<details class="faq-item"><summary><span>(.*?)<\/span>/g)){
+      assert.ok(q&&!questions.has(q),path+" duplicate "+q);
+      questions.add(q);
+    }
+    for(const [,asset] of html.matchAll(/(\/assets\/thumbs\/[\w-]+\.webp) \d+w/g))assert.ok(existsSync("dist"+asset),asset);
+  }
+  assert.equal(questions.size,64);
+  const hub=pages.get(paths.hub),tests=pages.get(paths.tests),about=pages.get(paths.about);
+  assert.ok(about.includes('"@type":"AboutPage"') && about.includes(e(r.methodText)));
+  assert.doesNotMatch(about,/<a [^>]+><\/a>/);
+  assert.equal(tests.match(/<table>/g)?.length,5);
+  for(const [id,finding] of Object.entries(r.findings)) {
+    assert.ok(tests.includes('id="'+id+'"') && tests.includes("<p>"+e(finding)+"</p>"));
+  }
+  assert.equal(resourcePages(data).length,12);
+  for(const {path,tool} of resourcePages(data)){
+    assert.ok(manifest.sitemapEntries.includes(path));
+    const html=pages.get(path);
+    assert.ok(html.includes(e(tool?r.pages[tool].intro:r[path===paths.hub?"hubIntro":path===paths.tests?"testsIntro":"aboutIntro"])));
+    if(!tool)continue;
+    assert.ok(hub.includes('href="'+path+'"'),path);
+    assert.ok(html.includes('data-tool="'+tool+'"') && html.includes('/assets/tools.js?v='),path);
+    assert.ok(html.includes(e(r.pages[tool].tip)));
+  }
+  assert.match(pages.get(paths.tools.bulk),/max="1000"/);
+  for(const [currency,price] of Object.entries(prices))assert.ok(pages.get(paths.tools.plans).includes('value="'+currency+'" data-price="'+price+'"'));
 });

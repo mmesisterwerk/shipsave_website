@@ -15,44 +15,25 @@ const refs = {
   test: "https://help.shopify.com/en/manual/checkout-settings/test-orders",
 };
 const plans = {
-  code: ["editor", "combo", "minimum rates combines preview", "discount savings under", "shipping"],
-  help: ["editor", "combo", "rateName rates cheapest sample", "min cap preview", "help"],
-  express: ["editor", "combo", "rates price ratesLive sample", "noRate under savings", "help"],
-  margin: ["editor", "combo", "minimum sample price", "discount min cap", "amount"],
-  welcome: ["editor", "combo", "segments once combines", "free discount delay", "amount"],
-  link: ["editor", "combo", "code article preview", "auto collections series", "code"],
-  bulk: ["series", "series", "batch create resume export", "delay perCode free", "csv"],
-  csv: ["series", "series", "open refresh export resumePlan", "series perCode free", "manage"],
-  products: ["editor", "combo", "catalog fromSpend allEligible", "collections min discount", "shipping"],
-  newsletter: ["series", "series", "batch open export", "perCode delay free", "csv"],
-  customers: ["editor", "single", "person segments once", "min delay free", "manage"],
-  limits: ["series", "series", "once batch refresh", "perCode free discount", "amount"],
-  creator: ["series", "series", "copy catalog open export", "series free delay", "code"],
-  schedule: ["editor", "single", "copy time stop", "free delay series", "manage"],
-  debug: ["editor", "combo", "open minimum rateName combines", "delay collections preview", "help"],
-  stack: ["editor", "combo", "combines shipping extra", "free preview min", "code"],
+  code: ["editor", "combo", "minimum rates combines preview", "shipping"],
+  help: ["editor", "combo", "rateName rates cheapest sample", "help"],
+  express: ["editor", "combo", "rates price ratesLive sample", "help"],
+  margin: ["editor", "combo", "minimum sample price", "amount"],
+  welcome: ["editor", "combo", "segments once combines", "amount"],
+  link: ["editor", "combo", "code article preview", "code"],
+  bulk: ["series", "series", "batch create resume export", "csv"],
+  csv: ["series", "series", "open refresh export resumePlan", "manage"],
+  products: ["editor", "combo", "catalog fromSpend allEligible", "shipping"],
+  newsletter: ["series", "series", "batch open export", "csv"],
+  customers: ["editor", "single", "person segments once", "manage"],
+  limits: ["series", "series", "once batch refresh", "amount"],
+  creator: ["series", "series", "copy catalog open export", "code"],
+  schedule: ["editor", "single", "copy time stop", "manage"],
+  debug: ["editor", "combo", "open minimum rateName combines", "help"],
+  stack: ["editor", "combo", "combines shipping extra", "code"],
 };
 
-function editorial(lang, raw, f, hints) {
-  const { product: t } = lang;
-  const basic = raw.faq.items;
-  const faq = raw.faq.technical.items;
-  // Keep the labels of the app and the examples in the same locale.
-  const qs = {
-    discount: basic[2],
-    savings: basic[3],
-    auto: basic[5],
-    min: faq[0],
-    under: faq[2],
-    preview: faq[3],
-    cap: faq[4],
-    noRate: faq[5],
-    series: { q: f.aboutSeries, a: f.seriesHint },
-    collections: { q: f.aboutCollections, a: f.collectionDelay },
-    delay: { q: f.aboutDelay, a: f.usageDelay },
-    perCode: { q: t.seriesQ, a: t.seriesA },
-    free: { q: t.freeQ, a: t.freeA },
-  };
+function editorial(f, hints) {
   const notes = {
     code: [f.code, f.codeRequired + " " + f.codeCharacters],
     article: [f.productSelection, f.eligibilityHint],
@@ -84,16 +65,16 @@ function editorial(lang, raw, f, hints) {
     time: [f.period, f.endAfterStart + " " + hints.clock],
     stop: [hints.ending, f.endNow + ". " + f.endSet],
   };
-  return { qs, notes };
+  return notes;
 }
 
-export function extended(lang, raw, f, lessons, lists, hints) {
+export function extended(lang, f, lessons, lists, hints, questionsByKey) {
   const n = libraryNav(lang);
-  const { qs, notes } = editorial(lang, raw, f, hints);
+  const notes = editorial(f, hints);
   const guides = lang.guides.map((g) => {
-    const [screenshot, demo, advice, faqKeys, reference] = plans[g.key];
+    const [screenshot, demo, advice, reference] = plans[g.key];
     const p = lessons[g.key];
-    const questions = [{ q: p.q, a: p.answer }, ...faqKeys.split(" ").map((k) => qs[k])];
+    const questions = [{ q: p.q, a: p.answer }, ...questionsByKey[g.key]];
     const table = comparison(lang, f, g.key);
     const practice = {
       id: "case",
@@ -172,5 +153,5 @@ export function extended(lang, raw, f, lessons, lists, hints) {
       dateModified: revised,
     };
   });
-  return { ...lang, guides };
+  return { ...lang, guides, fields: f };
 }

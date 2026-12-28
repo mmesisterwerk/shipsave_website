@@ -4,11 +4,18 @@
 
 ## 1. Stand vor dem Start
 
-Die Website unter `deal-duo.com` wird als eigenständiges Cloudflare-Projekt gebaut. Jede der acht Sprachfassungen enthält eine Startseite, eine Ratgeberübersicht mit 16 Artikeln, Hilfe, Neuigkeiten, Kontakt, Impressum und Datenschutz. Der statische Build enthält 185 HTML-Seiten einschließlich der Fehlerseite. In der Sitemap stehen 168 URLs und 128 Artikelbilder.
+Die Website unter `deal-duo.com` wird als eigenständiges Cloudflare-Projekt gebaut. Jede der acht Sprachfassungen enthält eine Startseite, eine Ratgeberübersicht mit 16 Artikeln, Hilfe, Neuigkeiten, Kontakt, Impressum und Datenschutz. Hinzu kommen pro Sprache neun Landingpages mit einer gemeinsamen Übersicht, fünf Testberichte auf einer Seite und die Anbieter- und Methodikseite. Der statische Build enthält 281 HTML-Seiten einschließlich der Fehlerseite. In der Sitemap stehen 264 URLs und 128 Artikelbilder.
 
 - Auf der Startseite lassen sich ein Kauf mit und ohne DUO10 sowie Einzelcode, Kombicode und Codeserie vergleichen. Alle Beispielwerte und Downloads entstehen im Browser. Die zwei App-Ansichten pro Sprache stammen aus dem Editor mit synthetischen Testdaten.
 - Die Startseite verlinkt direkt drei Ratgeber. Die Bibliothek gruppiert alle 16 nach Einstieg, Serien & Kampagnen, Bedingungen und Versand & Checkout. Die Suche kombiniert Begriffe mit einem Themenfilter. Die vier Gruppen sind per URL-Fragment direkt verlinkbar. Die zehn neuen Themen decken Sammelerstellung, CSV, Produkte und Kollektionen, Newsletter, Einzelkunden, Einlöselimits, Creator, Zeitplanung, Fehlerdiagnose und Kombinationen ab.
 - Die Hilfe und die Neuigkeiten sind unter `/de/hilfe/` und `/de/neuigkeiten/` erreichbar. Der Sprachwechsel führt jeweils zur entsprechenden Seite. Die bisherigen Ratgeber-URLs bleiben erhalten.
+
+### Werkzeuge und Testberichte
+
+- [Werkzeuge](https://deal-duo.com/de/werkzeuge/) bündelt Einzelcode, Codeserie, CSV-Filter, Kombicode, gemischten Warenkorb, Versandgrenze, Newsletter, App-Vergleich und Tarifwahl. Ein erzeugter Code ist ein Vorschlag. Es gibt keinen Abgleich mit Shopify. Der Generator speichert keine Eingaben. Die Serienliste besteht aus einer Spalte. Die Statusdemo enthält die drei lokalisierten Spalten des App-Exports.
+- [Checkout-Tests](https://deal-duo.com/de/checkout-tests/) dokumentiert den Teststand vom 28.12.2026. Kapitel und Artikel verlinken sich über stabile Schlüssel. Messwerte, Testdatum und Einschränkungen bei Änderungen gemeinsam prüfen. Die [Methodik](https://deal-duo.com/de/ueber-uns/#method) erklärt die Rolle der simulierten Bestellungen.
+- Der [Vergleich](https://deal-duo.com/de/werkzeuge/shopify-rabatt-app-vergleich/) nennt die Quellen direkt bei den Einträgen. Aussagen zu Drittanbietern bei späteren Änderungen ihrer App-Store-Einträge prüfen. Vor Freischaltung der Preise auch den Text zur Tarifwahl in allen acht Sprachdateien prüfen.
+- HTTP und www werden einschließlich Pfad und Parametern auf die HTTPS-Hauptdomain umgeleitet. Durch `run_worker_first` laufen auch statische Anfragen durch den Worker. Das Aufrufvolumen nach dem Start in Cloudflare beobachten. Die Einreichung in der Search Console bleibt ein eigener manueller Schritt.
 
 ## 2. Freigabe von Preisen und Installation
 
@@ -32,7 +39,7 @@ Der Ratgeber sollte die Frage sofort beantworten, auch wenn der Leser am Ende ke
 
 ### Ratgeber pflegen
 
-Die Hilfe bietet zwölf aufklappbare Kurzantworten mit Titelbildern. Jeder Eintrag führt zum ausführlichen Ratgeber. Alle 16 Ratgeber sind zusätzlich über die Themenübersicht erreichbar. Die Artikel enthalten einen Einstieg, eine Prüfliste, einen konkreten Fall mit Tabelle, eine vergrößerbare Abbildung, vier Fragen, Quellen und zwei inhaltlich passende Folgethemen.
+Die Hilfe bietet zwölf aufklappbare Kurzantworten mit Titelbildern. Jeder Eintrag führt zum ausführlichen Ratgeber. Alle 16 Ratgeber sind zusätzlich über die Themenübersicht erreichbar. Die Artikel enthalten einen Einstieg, eine Prüfliste, einen konkreten Fall mit Tabelle, eine vergrößerbare Abbildung, vier individuelle Fragen, drei Verweise im Artikel, Quellen und zwei inhaltlich passende Folgethemen.
 
 - Direkte Verweise in `practice.mjs` verwenden den sprachunabhängigen Schlüssel, etwa `[CSV-Export](guide:csv)`. Der Build setzt die jeweilige lokale Adresse ein. Beim Ändern der Titel in `topics.mjs` vorab den bisherigen Slug sichern.
 - Messwerte in `comparisons.mjs` und den dazugehörenden Absätzen stammen aus den Testshop-Protokollen vom 28.12.2026 im separaten App-Projekt (Dokumente 10, 12 und 14). Nur nachgewiesene Fälle als Test markieren. Beispiele sind getrennt ausgewiesen. Beträge in der ursprünglichen Währung lassen und nur die Schreibweise lokalisieren. Keine Kunden-, Shop- oder Bestellkennungen übernehmen.

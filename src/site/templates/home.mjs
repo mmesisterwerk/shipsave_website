@@ -2,6 +2,7 @@ import { e, inline, blocks } from "./html.mjs";
 import { icons } from "./icons.mjs";
 import { guideCard } from "./guide.mjs";
 import { install } from "./launch.mjs";
+import { csvAttributes } from "./tool.mjs";
 import { prices } from "../content/prices.mjs";
 
 function checkout({ home: h, product: t }) {
@@ -25,7 +26,7 @@ function checkout({ home: h, product: t }) {
     </div></div>`;
 }
 
-function demo({ home: h, product: t, ui }) {
+function demo({ home: h, product: t, ui, resources }) {
   const c = h.calc;
   const field = (name, label, value, min = 0) =>
     `<label>${e(label)} <span ${name === "amount" ? 'id="unit"' : ""}>(${name === "amount" ? "%" : h.currency})</span><input type="number" step="0.01" min="${min}" max="${name === "amount" ? 100 : 999999}" name="${name}" required value="${value}"></label>`;
@@ -55,7 +56,7 @@ function demo({ home: h, product: t, ui }) {
         <noscript>${e(c.noscript)}</noscript>
       </div>
     </form>
-    <div id="series" data-used="${e(t.used)}" data-unused="${e(t.unused)}" hidden>
+    <div id="series" ${csvAttributes(resources,t)} data-used="${e(t.used)}" data-unused="${e(t.unused)}" hidden>
       <form class="series-tools" id="generate">
         <label>${e(t.prefix)}<input name="prefix" maxlength="10" pattern="[a-zA-Z0-9]{1,10}" required value="VIP"></label>
         <label>${e(t.quantity)}<input name="quantity" type="number" min="2" max="1000" required value="1000"></label>
@@ -102,7 +103,7 @@ function plans(ctx) {
     </article>`,
       )
       .join("")}</div>
-    <p class="pricing-note">${e(t.priceNote)}</p>
+    <p class="pricing-note">${e(t.priceNote)}${lang.resources ? ` <a href="${lang.paths.tools.plans}">${e(t.freeQ)}</a>` : ""}</p>
   </div></section>`;
 }
 
@@ -128,7 +129,7 @@ export function renderHome(ctx) {
     ${ui.anchors.benefits === "benefits" ? "" : '<span id="benefits"></span>'}
     <div class="section-head"><h2>${e(t.features)}</h2></div>
     <ul class="feature-list">${h.features.map((s, i) => `<li>${icons[["code", "layers", "users", "gear", "clock", "copy"][i]]}<span>${e(s)}</span></li>`).join("")}</ul>
-    <div class="gallery">${["editor", "series"].map((k) => `<a href="/assets/app/${lang.code}-${k}.webp" data-zoom><img src="/assets/app/${lang.code}-${k}.webp" loading="lazy" width="1200" height="835" alt="${e(t[k])}"><span>${e(t[k])} ${icons.search}</span></a>`).join("")}</div>
+    <div class="gallery">${["editor", "series"].map((k) => `<a href="/assets/app/${lang.code}-${k}.webp" data-zoom><img src="/assets/app/${lang.code}-${k}.webp" srcset="/assets/thumbs/${lang.code}-${k}-660.webp 660w, /assets/app/${lang.code}-${k}.webp 1200w" sizes="(max-width: 740px) 95vw, 540px" loading="lazy" width="1200" height="835" alt="${e(t[k])}"><span>${e(t[k])} ${icons.search}</span></a>`).join("")}</div>
     <dialog id="zoom"><form method="dialog"><button class="dismiss" aria-label="${e(t.close)}">×</button></form><img alt=""></dialog>
     <div class="comparison"><h3>${e(t.compare)}</h3><p>${e(t.one)}</p>
       <div><span>${e(t.native)}</span><b>${e(t.separate)}</b></div>
@@ -140,7 +141,7 @@ export function renderHome(ctx) {
   <section id="faq" class="section section-faq"><div class="container container-narrow">
     <div class="section-head"><h2>${e(h.faq.title)}</h2></div>
     <div class="faq-list">${h.faq.items.map((f, i) => `<details class="faq-item" name="faq" id="faq-${i + 1}"><summary><span>${e(f.q)}</span><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-answer">${blocks([f.a])}</div></details>`).join("")}</div>
-    <p class="help-links"><a href="${paths.help}">${e(t.support)}</a> · <a href="${paths.updates}">${e(t.updates)}</a></p>
+    <p class="help-links">${lang.resources ? `<a href="${paths.hub}">${e(lang.resources.hub)}</a> · ` : ""}<a href="${paths.help}">${e(t.support)}</a> · <a href="${paths.updates}">${e(t.updates)}</a></p>
   </div></section>
   <section class="section home-library"><div class="container"><div class="section-head"><h2>${e(ui.guidesLabel)}</h2></div>
     <ul class="guide-grid">${["code", "bulk", "products"].map((k) => guideCard(guide(k), lang)).join("")}</ul>

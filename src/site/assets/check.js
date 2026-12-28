@@ -121,14 +121,7 @@
   });
   id("export").addEventListener("click", () => {
     if (!matches.length) return;
-    const csv =
-      ["code,status,uses", ...matches.map((r) => [r.code, r.status, Number(r.used)].join(","))].join("\r\n") +
-      "\r\n";
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
-    link.download = "dealduo-demo.csv";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    downloadCodes(series, matches, "dealduo-demo.csv");
   });
 
   function select(index) {
