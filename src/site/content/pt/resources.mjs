@@ -37,6 +37,13 @@ export default {
   "eligible": "Artigos abrangidos",
   "paid": "Outros artigos",
   "need": "Que campanha pretende criar?",
+  "simple": "Um código para todos os clientes",
+  "advanced": "Tarifa de envio específica, limite de preço ou país de entrega",
+  "audience": "Clientes, segmentos ou mercados específicos",
+  "threshold": "Valor mínimo distinto para portes grátis",
+  "currencies": "Valor personalizado por moeda",
+  "longer": "Mais de 7 dias de utilizações ou 14 dias de encomendas",
+  "exportExisting": "Exportar uma série existente em CSV",
   "simultaneous": "Campanhas em simultâneo",
   "listOnly": "Importar códigos existentes",
   "basic": "Dois descontos separados",
@@ -92,7 +99,7 @@ export default {
       "slug": "free-ou-pro",
       "title": "DealDuo Free ou Pro para a sua loja",
       "intro": "Escolha a próxima campanha e compare os preços previstos na moeda de faturação da sua loja.",
-      "tip": "No plano Free, se uma campanha com um código terminar às 10h, a seguinte pode começar às 10h. Para campanhas em simultâneo ou lotes de códigos é necessário o Pro."
+      "tip": "O Free permite campanhas consecutivas com as funções incluídas no plano. Um limite mínimo distinto para portes grátis ou a seleção de clientes requer o Pro, mesmo para um único código. O preço depende da moeda de faturação da Shopify, independentemente da moeda no checkout."
     },
     "newsletter": {
       "slug": "codigos-desconto-newsletter",

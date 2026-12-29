@@ -23,8 +23,8 @@ export default {
     "title": "Limitar un descuento de Shopify a productos o colecciones",
     "intro": "Solo los artículos seleccionados cuentan para alcanzar el importe mínimo de la promoción.",
     "steps": [
-      "Abre la selección de productos, autoriza el acceso al catálogo si hace falta y elige los productos o las colecciones.",
-      "Si ofreces envío gratis, decide si se pierde al añadir un artículo excluido. Prueba los dos tipos de carrito."
+      "Elige productos, variantes o colecciones en el editor. Free incluye esta selección.",
+      "Con Free, todos los artículos deben estar en la selección para que el envío sea gratis. Con Pro, también puedes fijar un mínimo independiente para los artículos seleccionados."
     ],
     "sample": "Una mochila de 60 € entra en la oferta, pero una bufanda de 20 € queda fuera. El carrito de 80 € no alcanza el mínimo de 70 € en mochilas.",
     "caution": "Con la regla de envío más estricta, la mochila puede conservar el descuento aunque el cliente pague el envío."
@@ -43,7 +43,7 @@ export default {
     "title": "Crear un descuento de Shopify para un solo cliente",
     "intro": "Vincula la oferta a la ficha del cliente en Shopify para que solo pueda usarla esa persona.",
     "steps": [
-      "Abre las condiciones de cliente, concede el permiso de lectura opcional y selecciona la ficha correcta.",
+      "En Pro, abre las condiciones de cliente y selecciona la ficha correcta. Shopify solicita acceso de lectura al instalar la aplicación.",
       "Limita los usos y prueba el código en la pantalla de pago con una cuenta autorizada y otra distinta."
     ],
     "sample": "Tras una entrega tardía, ofrece 10 € de descuento en el siguiente pedido. Selecciona a ese cliente y permite un solo uso.",

@@ -29,11 +29,12 @@ Die lokale Adresse steht in der Wrangler-Ausgabe. Unter `/de/`, `/en/`, `/nl/`, 
 
 ```sh
 npm test
+npm run test:pricing
 npm run check
 npm run deploy:dry-run
 ```
 
-Der Probelauf veröffentlicht nichts. Vor dem ersten Livegang die Domain `deal-duo.com` und ihre www-Variante im eigenen Cloudflare-Konto prüfen, die Betreiberangaben aus der Vorlage sowie die Datenschutzhinweise mit dem tatsächlichen Betrieb abgleichen und die Kontaktadresse `hi@deal-duo.com` testen.
+Der Tarifcheck nutzt ein lokal installiertes Chrome. Er prüft für jede Sprache die elf Empfehlungen, die Preise in 26 Rechnungswährungen und die Darstellung mit 320, 640 und 1.280 Pixeln Breite. Alle Seiten kommen aus dem lokalen Build. Der Probelauf veröffentlicht nichts. Vor dem ersten Livegang die Domain `deal-duo.com` und ihre www-Variante im eigenen Cloudflare-Konto prüfen, die Betreiberangaben aus der Vorlage sowie die Datenschutzhinweise mit dem tatsächlichen Betrieb abgleichen und die Kontaktadresse `hi@deal-duo.com` testen.
 
 Nach Freigabe mit einem für diese Zone berechtigten Cloudflare-Konto `npm run deploy` ausführen. Der Befehl erzeugt die Produktionsfassung, prüft sie und veröffentlicht den Worker `dealduo-website` samt statischen Dateien und Domainrouten. Es werden keine Shopify-Schlüssel oder externen Analyse-APIs benötigt.
 

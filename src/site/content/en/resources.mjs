@@ -37,6 +37,13 @@ export default {
   "eligible": "Eligible items",
   "paid": "Other items",
   "need": "What are you planning?",
+  "simple": "One code for all customers",
+  "advanced": "Specific shipping rate, price limit or destination country",
+  "audience": "Specific customers, segments or markets",
+  "threshold": "Separate free shipping threshold",
+  "currencies": "Custom discount amount by currency",
+  "longer": "More than 7 days of redemptions or 14 days of orders",
+  "exportExisting": "Export an existing batch as CSV",
   "simultaneous": "Concurrent campaigns",
   "listOnly": "Import existing codes",
   "basic": "Two separate discounts",
@@ -92,7 +99,7 @@ export default {
       "slug": "free-vs-pro",
       "title": "DealDuo Free vs Pro for your store",
       "intro": "Choose your next campaign and compare planned prices in your store’s billing currency.",
-      "tip": "If one single-code promotion ends at 10 am, another can start at 10 am on Free. Overlapping promotions and code batches require Pro."
+      "tip": "Free works for back-to-back offers that use Free features. Even one code needs Pro for a separate free shipping threshold or a specific audience. Your Shopify billing currency determines your plan price, regardless of the checkout currency."
     },
     "newsletter": {
       "slug": "newsletter-discount-codes",

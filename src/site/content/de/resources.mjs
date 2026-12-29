@@ -37,6 +37,13 @@ export default {
   "eligible": "Berechtigte Artikel",
   "paid": "Übrige Artikel",
   "need": "Was planst du?",
+  "simple": "Ein Code für alle Kunden",
+  "advanced": "Bestimmter Versandtarif, Preisgrenze oder Lieferland",
+  "audience": "Einzelne Kunden, Segmente oder Märkte",
+  "threshold": "Eigener Mindestwert für Gratisversand",
+  "currencies": "Eigener Rabattbetrag je Währung",
+  "longer": "Mehr als 7 Tage Einlösungen oder 14 Tage Bestellungen",
+  "exportExisting": "Vorhandene Serie als CSV exportieren",
   "simultaneous": "Mehrere Aktionen gleichzeitig",
   "listOnly": "Vorhandene Codes importieren",
   "basic": "Zwei getrennte Rabatte",
@@ -92,7 +99,7 @@ export default {
       "slug": "free-oder-pro",
       "title": "DealDuo Free oder Pro für deinen Shop?",
       "intro": "Wähle deine nächste Aktion und vergleiche die geplanten Tarife in der Rechnungswährung deines Shops.",
-      "tip": "Endet eine Einzelaktion um 10 Uhr, kann die nächste um 10 Uhr mit Free beginnen. Für zeitliche Überschneidungen oder eine Codeserie brauchst du Pro."
+      "tip": "Für eine Aktion nach der anderen reicht Free, sofern die Regeln in Free enthalten sind. Auch bei nur einem Code brauchst du Pro für einen separaten Versandmindestwert oder eine bestimmte Zielgruppe. Die Abrechnung richtet sich nach der Shopify-Rechnung deines Shops, unabhängig von der Währung im Checkout."
     },
     "newsletter": {
       "slug": "newsletter-rabattcodes",

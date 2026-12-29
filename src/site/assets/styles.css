@@ -2515,6 +2515,8 @@ body {scroll-padding:5rem}
 .pricing-card h3,.pricing-card>p {margin:0}
 .pricing-card .pricing-features {flex:1}
 .pricing-card .button {align-self:stretch}
+.workbench[data-tool="plans"] ~ .tool-comparison td:nth-child(2) span {white-space:pre-line;line-height:1.75}
+.workbench[data-tool="plans"] select {min-width:0;max-width:100%;text-overflow:ellipsis}
 .pricing-note,.home-library,.help-links {text-align:center}
 .home-library .guide-grid {text-align:left}
 .section-cta .hero-trust {justify-content:center}

@@ -17,6 +17,8 @@ export function prepare(lang, product, guides, config) {
   const faq = [
     ...(live ? [] : [{ q: h.faq.items[0].q, a: t.launch }]),
     { q: t.freeQ, a: t.freeA },
+    { q: t.switchQ, a: t.switchA },
+    { q: t.accessQ, a: t.accessA },
     { q: t.seriesQ, a: t.seriesA },
     h.faq.items[1],
     ...h.faq.technical.items.slice(0, 2),

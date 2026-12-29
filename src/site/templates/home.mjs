@@ -3,7 +3,7 @@ import { icons } from "./icons.mjs";
 import { guideCard } from "./guide.mjs";
 import { install } from "./launch.mjs";
 import { csvAttributes } from "./tool.mjs";
-import { prices } from "../content/prices.mjs";
+import { planBenefits, prices } from "../content/prices.mjs";
 
 function checkout({ home: h, product: t }) {
   const money = (n) => new Intl.NumberFormat(h.locale, { style: "currency", currency: h.currency }).format(n);
@@ -35,7 +35,7 @@ function demo({ home: h, product: t, ui, resources }) {
   <div class="section-head"><h2>${e(t.demoTitle)}</h2><p>${e(t.sample)}</p></div>
   <div class="demo-frame">
     <div class="switch" id="demo-mode" role="group" aria-label="Demo">
-    ${[t.single, t.combo, t.batch].map((s, i) => `<button type="button" aria-pressed="${i === 1}" data-mode="${i}">${e(s)}</button>`).join("")}
+    ${[t.single, t.combo, t.batch].map((s, i) => `<button type="button" aria-pressed="${i === 1}" data-mode="${i}">${e(s)}${i === 2 ? " · Pro" : ""}</button>`).join("")}
     </div>
     <form id="calculator" data-currency="${h.currency}">
       <div class="calc-fields">
@@ -43,7 +43,7 @@ function demo({ home: h, product: t, ui, resources }) {
         ${field("amount", h.discount, 10, 0.01)}
         ${field("basket", h.cart, 80, 0.01)}
         ${field("minimum", c.minimum, 60)}
-        <label id="free-mode">${e(c.shipping)}<select name="mode">${c.modes.map((m, i) => `<option value="${i}">${e(m)}</option>`).join("")}</select></label>
+        <label id="free-mode">${e(c.shipping)}<select name="mode">${c.modes.map((m, i) => `<option value="${i}">${e(m)}${i === 0 || i === 2 ? " · Pro" : ""}</option>`).join("")}</select></label>
         <label id="cap" hidden>${e(c.cap)} (${h.currency})<input name="cap" type="number" min="0" max="999999" step=".01" required value="5" disabled></label>
         <details class="shipping-details"><summary>${e(t.settings)}</summary><div class="calc-fields">
         ${field("standard", h.standard, 4.9)}${field("express", h.express || "Express", 12.9)}</div></details>
@@ -98,7 +98,7 @@ function plans(ctx) {
         (plan, i) => `<article class="pricing-card ${i ? "pricing-card--highlight" : ""}">
       <h3>${plan}</h3><div class="pricing-price" aria-live="polite" data-plan="${plan}">${price(i ? prices[h.currency] : 0)}</div>
       <p>${e(t.billing)}</p>
-      <ul class="pricing-features">${[1, 2, 3].map((n) => `<li>${icons.check}<span>${e(t[plan.toLowerCase() + n])}</span></li>`).join("")}</ul>
+      <ul class="pricing-features">${planBenefits(t, plan).map((text) => `<li>${icons.check}<span>${e(text)}</span></li>`).join("")}</ul>
       ${i && !siteConfig.appStoreUrl ? `<a class="button button-primary" href="#check" data-batch>${e(t.batch)} · Demo ${icons.arrow}</a>` : install(ctx, i ? "button-primary" : "button-secondary")}
     </article>`,
       )

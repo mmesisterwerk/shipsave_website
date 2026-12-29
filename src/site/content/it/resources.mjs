@@ -37,6 +37,13 @@ export default {
   "eligible": "Articoli idonei",
   "paid": "Altri articoli",
   "need": "Cosa stai organizzando?",
+  "simple": "Un codice per tutti i clienti",
+  "advanced": "Tariffa di spedizione specifica, costo massimo o paese di consegna",
+  "audience": "Clienti, segmenti o mercati specifici",
+  "threshold": "Soglia separata per la spedizione gratuita",
+  "currencies": "Importo diverso per valuta",
+  "longer": "Più di 7 giorni di utilizzi o 14 giorni di ordini",
+  "exportExisting": "Esportare una serie esistente in CSV",
   "simultaneous": "Campagne simultanee",
   "listOnly": "Importare codici esistenti",
   "basic": "Due sconti separati",
@@ -92,7 +99,7 @@ export default {
       "slug": "free-o-pro",
       "title": "DealDuo Free o Pro per il tuo negozio",
       "intro": "Scegli una campagna e confronta le tariffe previste nella valuta di fatturazione del negozio.",
-      "tip": "Se una promozione con codice singolo termina alle 10, un’altra può iniziare alle 10 con Free. Campagne simultanee e serie richiedono Pro."
+      "tip": "Free è adatto a promozioni consecutive che usano le funzioni incluse. Per una soglia di spedizione separata o per selezionare i clienti serve Pro anche con un solo codice. Il prezzo dipende dalla valuta di fatturazione di Shopify, indipendentemente da quella del checkout."
     },
     "newsletter": {
       "slug": "codici-newsletter",

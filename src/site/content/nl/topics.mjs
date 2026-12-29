@@ -23,8 +23,8 @@ export default {
     "title": "Shopify-korting beperken tot producten of collecties",
     "intro": "Kies losse producten of een collectie. Alleen de geselecteerde artikelen tellen mee voor het minimumbedrag.",
     "steps": [
-      "Open de productinstellingen en geef zo nodig toegang tot je catalogus. Selecteer de artikelen of collecties.",
-      "Bepaal bij een combinatiecode of gratis verzending vervalt zodra er een ander artikel in de winkelwagen ligt. Test beide situaties."
+      "Kies producten, varianten of collecties in de editor. Dit kan al met Free.",
+      "Met Free moeten alle artikelen binnen je selectie vallen voor gratis verzending. Met Pro kun je in plaats daarvan een apart minimumbedrag voor de geselecteerde artikelen instellen."
     ],
     "sample": "Een rugzak van € 60 telt mee, een sjaal van € 20 valt erbuiten. De klant haalt de drempel van € 70 voor rugzakken dus niet.",
     "caution": "Bij de strengere verzendregel kan de korting op de rugzak wel gelden, terwijl de klant verzendkosten betaalt."
@@ -43,7 +43,7 @@ export default {
     "title": "Shopify-korting instellen voor één klant",
     "intro": "Koppel een persoonlijke tegemoetkoming aan de juiste klant in Shopify.",
     "steps": [
-      "Open de klantvoorwaarden, geef de optionele leestoegang en selecteer de klant.",
+      "Open in Pro de klantvoorwaarden en kies de juiste klant. Shopify vraagt bij de installatie al om leestoegang.",
       "Beperk het aantal keren dat de code mag worden gebruikt. Test bij het afrekenen met een geselecteerd en een ander testaccount."
     ],
     "sample": "Na een late levering krijgt één klant € 10 korting op de volgende bestelling. Je kiest die klant en staat één gebruik toe.",

@@ -37,6 +37,13 @@ export default {
   "eligible": "Articles éligibles",
   "paid": "Autres articles",
   "need": "Que préparez-vous ?",
+  "simple": "Un code pour tous les clients",
+  "advanced": "Tarif de livraison précis, plafond ou pays de destination",
+  "audience": "Clients, segments ou marchés précis",
+  "threshold": "Seuil distinct pour la livraison offerte",
+  "currencies": "Montant de réduction par devise",
+  "longer": "Plus de 7 jours d’utilisations ou de 14 jours de commandes",
+  "exportExisting": "Exporter une série existante au format CSV",
   "simultaneous": "Campagnes simultanées",
   "listOnly": "Importer des codes existants",
   "basic": "Deux remises distinctes",
@@ -92,7 +99,7 @@ export default {
       "slug": "free-ou-pro",
       "title": "DealDuo Free ou Pro pour votre boutique",
       "intro": "Choisissez votre prochaine campagne et comparez les tarifs prévus dans la devise de facturation de votre boutique.",
-      "tip": "Si une offre à code unique se termine à 10 h, une autre peut débuter à 10 h avec Free. Les campagnes simultanées et les lots exigent Pro."
+      "tip": "Free convient aux offres successives qui utilisent les fonctions incluses. Un seuil de livraison distinct ou une clientèle ciblée nécessite Pro, même pour un seul code. Le prix dépend de la devise de facturation Shopify de la boutique, quelle que soit la devise du passage en caisse."
     },
     "newsletter": {
       "slug": "codes-newsletter",

@@ -1,6 +1,6 @@
 import { e, blocks } from "./html.mjs";
 import { libraryNav } from "../content/library-nav.mjs";
-import { prices } from "../content/prices.mjs";
+import { planBenefits, prices } from "../content/prices.mjs";
 import { comparison } from "../content/comparisons.mjs";
 
 export function csvAttributes(r, t) {
@@ -113,7 +113,19 @@ export function renderTool(lang, key) {
     case "plans": {
       const format = new Intl.NumberFormat(lang.locale, { style: "currency", currency: h.currency });
       controls =
-        select("need", r.need, { single: t.single, concurrent: r.simultaneous, batch: t.batch }) +
+        select("need", r.need, {
+          single: r.simple,
+          products: t.products,
+          shipping: t.free4,
+          concurrent: r.simultaneous,
+          batch: t.batch,
+          advanced: r.advanced,
+          threshold: r.threshold,
+          audience: r.audience,
+          currencies: r.currencies,
+          longer: r.longer,
+          export: r.exportExisting,
+        }) +
         `<label>${e(t.currency)}<select name="currency">${Object.entries(prices)
           .map(
             ([code, n]) =>
@@ -126,13 +138,15 @@ export function renderTool(lang, key) {
         {
           table: {
             head: ["DealDuo", t.features, t.billing],
-            rows: [
-              ["Free", t.free1 + " · " + t.free3, format.format(0)],
-              ["Pro", t.pro2 + " · " + t.pro3, format.format(prices[h.currency])],
-            ],
+            rows: ["Free", "Pro"].map((plan, i) => [
+              plan,
+              planBenefits(t, plan).join("\n"),
+              format.format(i ? prices[h.currency] : 0),
+            ]),
           },
         },
       ]);
+      extra += blocks([{ h3: t.switchQ }, t.switchA, { h3: t.accessQ }, t.accessA]);
       break;
     }
     case "compare": {

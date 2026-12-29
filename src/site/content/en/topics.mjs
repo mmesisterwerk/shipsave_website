@@ -23,8 +23,8 @@ export default {
     "title": "Limit a Shopify discount to products or collections",
     "intro": "Choose individual products or a collection. Only eligible items count towards the minimum spend in DealDuo.",
     "steps": [
-      "Open the product settings, allow catalogue access if prompted and select the products or collections to include.",
-      "For a combo code, decide whether adding an ineligible item should cancel free shipping. Try both types of cart."
+      "Choose products, variants or collections in the editor. This selection is included in Free.",
+      "On Free, every item must match your selection for shipping to be free. With Pro, you can instead set a separate spending threshold for eligible items."
     ],
     "sample": "A $60 bag qualifies, but a $20 scarf does not. The $80 cart falls short of a $70 minimum on bags.",
     "caution": "With the stricter shipping rule, a mixed cart can still get the item discount even when shipping costs extra."
@@ -43,7 +43,7 @@ export default {
     "title": "Create a Shopify discount for one customer",
     "intro": "Tie a personal offer to a specific Shopify customer record so a forwarded code cannot be used by everyone.",
     "steps": [
-      "Open the customer settings, grant optional read access and select the correct customer.",
+      "In Pro, open the customer settings and select the right customer. Shopify requests read access at installation.",
       "Set a usage limit. Try the code at checkout with an eligible test account and a second account outside the offer."
     ],
     "sample": "After a late delivery, offer one customer $10 off their next order. Limit the code to that customer and one redemption.",

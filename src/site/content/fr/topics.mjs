@@ -23,8 +23,8 @@ export default {
     "title": "Limiter une réduction Shopify à des produits ou collections",
     "intro": "Seuls les articles sélectionnés comptent pour atteindre le montant minimum de votre offre.",
     "steps": [
-      "Ouvrez le sélecteur de produits et autorisez l’accès au catalogue si nécessaire. Choisissez des produits ou des collections.",
-      "Pour un code combiné, décidez si l’ajout d’un article exclu annule la livraison offerte. Testez les deux cas."
+      "Sélectionnez des produits, des variantes ou des collections dans l’éditeur. Ce choix est inclus dans Free.",
+      "Avec Free, tous les articles doivent faire partie de la sélection pour que la livraison soit offerte. Avec Pro, vous pouvez définir à la place un seuil distinct pour les articles concernés."
     ],
     "sample": "Un sac à 60 € est éligible, une écharpe à 20 € est exclue. Malgré un total de 80 €, le panier reste sous le seuil de 70 € en sacs.",
     "caution": "Avec la règle de livraison la plus stricte, la réduction sur le sac peut rester valable même si la livraison est payante."
@@ -43,7 +43,7 @@ export default {
     "title": "Réserver une réduction Shopify à un seul client",
     "intro": "Liez un geste commercial à la fiche du client concerné dans Shopify.",
     "steps": [
-      "Ouvrez les conditions relatives aux clients, accordez l’autorisation de lecture facultative et sélectionnez la bonne fiche.",
+      "Avec Pro, ouvrez les conditions relatives aux clients et sélectionnez la bonne fiche. Shopify demande l’accès en lecture à l’installation.",
       "Limitez les utilisations. Testez le code au paiement avec un compte éligible puis avec un autre compte."
     ],
     "sample": "Après une livraison tardive, accordez 10 € sur la prochaine commande du client. Sélectionnez ce client et autorisez une seule utilisation.",

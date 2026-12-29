@@ -78,8 +78,8 @@ export default {
   "customers": {
     "title": "De klantkeuze met twee profielen controleren",
     "text": "In de testwinkel gebruikten we twee fictieve profielen, € 60 aan artikelen en € 4,99 verzendkosten. De gekozen klant kreeg € 7 korting. Eerst kozen we profiel B, daarna een segment met alleen A en vervolgens weer B. De bedragen veranderden steeds mee. We hoefden geen bestelling af te ronden.",
-    "q": "Wat gebeurt er als ik de toegang tot klantgegevens intrek?",
-    "answer": "De opgeslagen beperking bleef in onze test bij het afrekenen gelden. Voor het opnieuw openen van de beperkte actie vroeg de editor leestoegang. Een actie voor alle klanten konden we gewoon openen."
+    "q": "Kan ik met Free een specifieke klant kiezen?",
+    "answer": "Met Free gelden de codes voor iedereen. Om een code te beperken tot klanten, segmenten of markten heb je Pro nodig. Alleen een naam in de code voorkomt niet dat anderen hem gebruiken."
   },
   "limits": {
     "title": "Eén keer per code of per persoon?",

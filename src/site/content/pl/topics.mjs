@@ -23,8 +23,8 @@ export default {
     "title": "Rabat Shopify na wybrane produkty lub kolekcje",
     "intro": "Do minimalnej wartości zakupów wliczają się tylko produkty objęte promocją.",
     "steps": [
-      "Otwórz wybór produktów i w razie potrzeby zezwól na dostęp do katalogu. Zaznacz produkty lub kolekcje.",
-      "Przy kodzie łączonym zdecyduj, czy dodanie innego produktu wyklucza darmową dostawę. Przetestuj oba warianty koszyka."
+      "W edytorze wybierz produkty, warianty lub kolekcje. Ta funkcja jest dostępna w planie Free.",
+      "W planie Free darmowa dostawa obowiązuje, gdy wszystkie artykuły spełniają warunki wyboru. W Pro możesz zamiast tego ustawić osobny próg kwotowy dla wybranych produktów."
     ],
     "sample": "Plecak za 240 zł jest objęty promocją, szalik za 80 zł nie. Mimo że koszyk ma wartość 320 zł, do progu 280 zł za plecaki brakuje 40 zł.",
     "caution": "Przy bardziej restrykcyjnej regule klient może zachować rabat na plecak, a za dostawę zapłacić."
@@ -43,7 +43,7 @@ export default {
     "title": "Jak przyznać rabat w Shopify jednej osobie",
     "intro": "Powiąż indywidualną ofertę z konkretnym profilem klienta w Shopify.",
     "steps": [
-      "Otwórz warunki dotyczące klientów, przyznaj opcjonalne uprawnienie do odczytu i wybierz właściwy profil.",
+      "W planie Pro otwórz warunki dotyczące klientów i wybierz właściwy profil. Shopify prosi o dostęp do odczytu już podczas instalacji.",
       "Ustaw limit wykorzystań. Podczas składania zamówienia sprawdź kod na koncie objętym promocją i na drugim koncie testowym."
     ],
     "sample": "W ramach rekompensaty za spóźnioną dostawę zaoferuj klientowi 40 zł rabatu na kolejne zamówienie. Wybierz tę osobę i ustaw jedno użycie.",

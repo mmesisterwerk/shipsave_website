@@ -13,11 +13,13 @@
     "dev": "npm run build && wrangler dev",
     "pretest": "npm run build",
     "test": "node --test tests/*.test.mjs",
+    "test:pricing": "npm run build && node tests/pricing.browser.mjs",
     "check": "node scripts/check-site.mjs",
     "deploy:dry-run": "npm run build && wrangler deploy --dry-run",
     "deploy": "npm run build:production && node --test tests/*.test.mjs && node scripts/check-site.mjs --strict && wrangler deploy"
   },
   "devDependencies": {
+    "playwright-core": "1.66.1",
     "wrangler": "^4.60.0"
   }
 }

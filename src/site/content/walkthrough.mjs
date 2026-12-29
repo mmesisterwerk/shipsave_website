@@ -2,7 +2,7 @@ import { libraryNav } from "./library-nav.mjs";
 import { comparison, observed } from "./comparisons.mjs";
 
 // A separate publication date for substantive article edits, independent of rebuilds.
-export const revised = "2026-12-28";
+export const revised = "2026-12-29";
 const support = "https://help.shopify.com/en/manual/discounts/";
 const refs = {
   code: support + "discount-methods/discount-codes",

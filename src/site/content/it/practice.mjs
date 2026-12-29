@@ -78,8 +78,8 @@ export default {
   "customers": {
     "title": "Provare la selezione con due profili",
     "text": "Abbiamo usato due profili fittizi, prodotti per 60 € e 4,99 € di spedizione. Il cliente selezionato riceveva 7 € di sconto. Prima abbiamo scelto B, poi un segmento con il solo profilo A e infine siamo tornati a B. I prezzi al checkout sono cambiati ogni volta in base alla selezione. Non abbiamo dovuto completare alcun ordine.",
-    "q": "Cosa succede se revoco l’accesso ai clienti?",
-    "answer": "Nel test la restrizione salvata è rimasta attiva al checkout. Per riaprire l’offerta riservata, l’editor ha chiesto l’autorizzazione alla lettura. L’offerta per tutti era ancora accessibile."
+    "q": "Posso scegliere un cliente specifico con Free?",
+    "answer": "Con Free i codici sono disponibili per tutti i clienti. Pro permette di limitarli a clienti, segmenti o mercati specifici. Inserire il nome del cliente nel codice non impedisce ad altri di usarlo."
   },
   "limits": {
     "title": "Una volta per codice o per persona?",

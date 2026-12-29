@@ -153,7 +153,7 @@
         break;
       }
       case "plans": {
-        const paid = fields.need.value !== "single";
+        const paid = !["single", "products", "shipping", "export"].includes(fields.need.value);
         const selected = fields.currency.selectedOptions[0];
         const format = new Intl.NumberFormat(locale, { currency: selected.value, style: "currency" });
         const price = Number(selected.dataset.price);

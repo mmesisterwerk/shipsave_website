@@ -78,8 +78,8 @@ export default {
   "customers": {
     "title": "Vérifier la sélection avec deux profils",
     "text": "Nous avons utilisé deux profils fictifs, un panier de 60 € et 4,99 € de livraison. Le client sélectionné bénéficiait de 7 € de réduction. Nous avons choisi le profil B, puis un segment contenant uniquement A, avant de revenir à B. Les prix affichés ont suivi la sélection à chaque changement. Aucune commande n’a dû être finalisée.",
-    "q": "Que se passe-t-il si je retire ensuite l’accès aux clients ?",
-    "answer": "Pendant notre test, la restriction enregistrée est restée en vigueur au paiement. L’éditeur demandait l’autorisation pour rouvrir cette offre. L’offre destinée à tous restait accessible."
+    "q": "Puis-je réserver un code à un client avec Free ?",
+    "answer": "Les codes Free sont ouverts à tous. Pro permet de cibler des clients, des segments ou des marchés. Le nom du client dans le code ne suffit pas à en réserver l’usage."
   },
   "limits": {
     "title": "Une utilisation par code ou par personne ?",

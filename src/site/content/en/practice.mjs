@@ -78,8 +78,8 @@ export default {
   "customers": {
     "title": "Verify customer selection with two profiles",
     "text": "In the test store we used two synthetic profiles, €60 of goods and €4.99 shipping. The selected customer received €7 off. We first chose profile B, switched to a segment containing only A and finally switched back to B. The totals followed the selected profile each time. We did not have to complete an order.",
-    "q": "What if I later revoke customer access?",
-    "answer": "The saved restriction continued to apply at checkout in our test. The editor asked for read access to reopen the restricted offer. We could still open a promotion for everyone."
+    "q": "Can I select a specific customer on Free?",
+    "answer": "Free codes are open to everyone. Choose Pro to limit a code to customers, segments or markets. Putting a name in a code won’t stop others from using it."
   },
   "limits": {
     "title": "Once per code or once per person?",

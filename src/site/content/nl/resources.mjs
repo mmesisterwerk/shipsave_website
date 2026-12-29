@@ -37,6 +37,13 @@ export default {
   "eligible": "Geldige artikelen",
   "paid": "Overige artikelen",
   "need": "Wat wil je doen?",
+  "simple": "Eén code voor alle klanten",
+  "advanced": "Specifiek verzendtarief, maximale verzendkosten of bezorgland",
+  "audience": "Bepaalde klanten, segmenten of markten",
+  "threshold": "Aparte drempel voor gratis verzending",
+  "currencies": "Eigen kortingsbedrag per valuta",
+  "longer": "Meer dan 7 dagen codegebruik of 14 dagen bestellingen",
+  "exportExisting": "Een bestaande reeks als CSV exporteren",
   "simultaneous": "Gelijktijdige acties",
   "listOnly": "Bestaande codes importeren",
   "basic": "Twee losse kortingen",
@@ -92,7 +99,7 @@ export default {
       "slug": "free-of-pro",
       "title": "DealDuo Free of Pro voor jouw winkel",
       "intro": "Kies je volgende actie en vergelijk de geplande tarieven in de factureringsvaluta van je winkel.",
-      "tip": "Als een losse actie om 10 uur afloopt, kan de volgende om 10 uur beginnen met Free. Voor overlap en codereeksen heb je Pro nodig."
+      "tip": "Free volstaat voor opeenvolgende acties met de inbegrepen functies. Voor een aparte verzenddrempel of een specifieke doelgroep heb je ook bij één code Pro nodig. De factuurvaluta van Shopify bepaalt de prijs, ongeacht de valuta bij het afrekenen."
     },
     "newsletter": {
       "slug": "nieuwsbrief-kortingscodes",

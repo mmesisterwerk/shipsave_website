@@ -78,8 +78,8 @@ export default {
   "customers": {
     "title": "Testar a seleção com dois perfis",
     "text": "Usámos dois perfis fictícios, produtos no valor de 60 € e 4,99 € de portes. O cliente selecionado recebia 7 € de desconto. Primeiro escolhemos o perfil B, depois um segmento apenas com A e por fim voltámos a B. Os preços acompanharam a seleção em cada alteração. Não foi necessário finalizar nenhuma encomenda.",
-    "q": "O que acontece se retirar o acesso aos clientes?",
-    "answer": "No teste, a restrição guardada manteve-se no final da compra. Para reabrir a oferta restrita, o editor pediu autorização de leitura. Continuámos a poder abrir a promoção para todos."
+    "q": "Posso escolher um cliente específico com o Free?",
+    "answer": "Com o Free, os códigos estão disponíveis para todos. Para restringir a utilização a clientes, segmentos ou mercados, precisa do Pro. Incluir o nome do cliente no código não impede que outras pessoas o utilizem."
   },
   "limits": {
     "title": "Uma utilização por código ou por pessoa?",

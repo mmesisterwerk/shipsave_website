@@ -23,8 +23,8 @@ export default {
     "title": "Limitare uno sconto Shopify a prodotti o collezioni",
     "intro": "Solo gli articoli selezionati concorrono a raggiungere la soglia minima di spesa.",
     "steps": [
-      "Apri la selezione dei prodotti, autorizza l’accesso al catalogo se richiesto e scegli i prodotti o le collezioni.",
-      "Per un codice combinato, decidi se la presenza di un articolo escluso fa perdere la spedizione gratuita. Prova entrambi i carrelli."
+      "Scegli prodotti, varianti o collezioni nell’editor. Questa selezione è inclusa in Free.",
+      "Con Free, tutti gli articoli devono rientrare nella selezione per ottenere la spedizione gratuita. Con Pro puoi invece fissare una soglia separata per gli articoli selezionati."
     ],
     "sample": "Uno zaino da 60 € rientra nella promozione, una sciarpa da 20 € resta esclusa. Il carrello da 80 € non raggiunge la soglia di 70 € in zaini.",
     "caution": "Con la regola più restrittiva, lo sconto sullo zaino può restare valido anche se la spedizione è a pagamento."
@@ -43,7 +43,7 @@ export default {
     "title": "Riservare uno sconto Shopify a un solo cliente",
     "intro": "Collega un’offerta personale alla scheda del cliente in Shopify.",
     "steps": [
-      "Apri le condizioni per i clienti, concedi il permesso di lettura facoltativo e seleziona la scheda corretta.",
+      "In Pro, apri le condizioni per i clienti e scegli la scheda corretta. Shopify richiede l’accesso in lettura all’installazione.",
       "Imposta un limite di utilizzo. Prova il codice al checkout con un account ammesso e con un altro account di prova."
     ],
     "sample": "Per una consegna in ritardo offri 10 € sul prossimo ordine. Seleziona il cliente interessato e consenti un solo utilizzo.",

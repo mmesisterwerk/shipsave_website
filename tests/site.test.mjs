@@ -102,9 +102,9 @@ for (const lang of manifest.languages) test(lang+" visible FAQ and application m
   assert.equal(faq.about["@id"],app["@id"]);
   assert.equal(faq["@id"],origin+path+"#faq");
   assert.equal(faq.inLanguage.split("-")[0],lang);
-  assert.equal(faq.mainEntity.length,live?5:6);
-  assert.equal(new Set(faq.mainEntity.map(q=>q.name)).size,live?5:6);
-  assert.equal((html.match(/<details class="faq-item"/g)||[]).length,live?5:6);
+  assert.equal(faq.mainEntity.length,live?7:8);
+  assert.equal(new Set(faq.mainEntity.map(q=>q.name)).size,live?7:8);
+  assert.equal((html.match(/<details class="faq-item"/g)||[]).length,live?7:8);
   for (const q of faq.mainEntity) {
     const id = new URL(q["@id"]).hash.slice(1);
     const block=html.split('id="'+id+'"')[1]?.split('</details>')[0];
@@ -302,6 +302,30 @@ for(const code of manifest.languages) test(code+" guide questions, checkout repo
   }
   assert.match(pages.get(paths.tools.bulk),/max="1000"/);
   for(const [currency,price] of Object.entries(prices))assert.ok(pages.get(paths.tools.plans).includes('value="'+currency+'" data-price="'+price+'"'));
+});
+
+for (const code of siteConfig.languages) test(code+" pricing shows the same limits on both pages", async () => {
+  const {default:content} = await import("../src/site/content/"+code+"/index.mjs");
+  const {default:t} = await import("../src/site/content/"+code+"/product.mjs");
+  const {default:r} = await import("../src/site/content/"+code+"/resources.mjs");
+  const {withResources} = await import("../src/site/templates/resources.mjs");
+  const {paths} = withResources(content, r);
+  const home = pages.get(paths.home);
+  const plans = pages.get(paths.tools.plans);
+  for (const html of [home,plans]) {
+    for (const tier of ["free","pro"]) {
+      for (let n=1;n<=5;n++) assert.ok(t[tier+n] && html.includes(e(t[tier+n])),tier+n);
+    }
+    for (const copy of [t.switchA,t.accessA]) assert.ok(html.includes(e(copy)));
+    assert.match(t.free5,/\b7\b.*\b14\b/);
+    assert.match(t.pro5,/\b90\b/);
+    assert.match(t.pro2.replace(/[.\s,]/g,""),/1000/);
+    assert.match(t.switchA,/CSV/);
+    assert.match(t.accessA,/Free.*Pro/);
+  }
+  for (const need of ["single","products","shipping","concurrent","batch","advanced","threshold","audience","currencies","longer","export"])
+    assert.ok(plans.includes('value="'+need+'"'), need);
+  assert.ok(home.includes(e(t.freeA)));
 });
 
 test("Linked app documents preserve version, provider details and in-app acceptance", () => {

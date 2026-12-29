@@ -1,3 +1,8 @@
+// Shared by the home page and the plan finder, including their static HTML.
+export function planBenefits(product, plan) {
+  return [1, 2, 3, 4, 5].map((n) => product[plan.toLowerCase() + n]);
+}
+
 // Fixed launch prices by Shopify billing currency, from pricing.md in the app repository.
 export const prices = {
   "EUR": 4.99,

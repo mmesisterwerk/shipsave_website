@@ -78,8 +78,8 @@ export default {
   "customers": {
     "title": "Sprawdzenie wyboru klienta na dwóch profilach",
     "text": "W sklepie testowym użyliśmy dwóch fikcyjnych profili, produktów za 60 € i dostawy za 4,99 €. Wybrany klient otrzymywał 7 € rabatu. Najpierw wybraliśmy profil B, potem segment zawierający tylko A, a na końcu ponownie B. Ceny zmieniały się wraz z wyborem. Nie trzeba było kończyć zamówienia.",
-    "q": "Co się stanie po odebraniu dostępu do danych klientów?",
-    "answer": "W teście zapisane ograniczenie nadal działało przy składaniu zamówienia. Przy próbie otwarcia tej promocji edytor prosił o uprawnienie do odczytu. Promocję dla wszystkich można było nadal otworzyć."
+    "q": "Czy w planie Free mogę wybrać konkretnego klienta?",
+    "answer": "Kody w planie Free są dostępne dla wszystkich. Aby ograniczyć kod do klientów, segmentów lub rynków, wybierz Pro. Samo imię w kodzie nie wyklucza użycia go przez inne osoby."
   },
   "limits": {
     "title": "Raz na kod czy raz na osobę?",

@@ -37,6 +37,13 @@ export default {
   "eligible": "Produkty objęte promocją",
   "paid": "Pozostałe produkty",
   "need": "Co planujesz?",
+  "simple": "Jeden kod dla wszystkich klientów",
+  "advanced": "Konkretna stawka, limit kosztów wysyłki lub kraj dostawy",
+  "audience": "Wybrani klienci, segmenty lub rynki",
+  "threshold": "Osobny próg darmowej dostawy",
+  "currencies": "Osobna kwota rabatu dla każdej waluty",
+  "longer": "Ponad 7 dni historii użyć kodów lub 14 dni zamówień",
+  "exportExisting": "Eksport istniejącej serii do CSV",
   "simultaneous": "Równoległe kampanie",
   "listOnly": "Import istniejących kodów",
   "basic": "Dwa oddzielne rabaty",
@@ -92,7 +99,7 @@ export default {
       "slug": "free-czy-pro",
       "title": "DealDuo Free czy Pro dla Twojego sklepu",
       "intro": "Wybierz kolejną kampanię i porównaj planowane ceny w walucie rozliczeniowej sklepu.",
-      "tip": "W planie Free kolejna promocja z jednym kodem może zacząć się o 10.00, jeśli poprzednia kończy się o 10.00. Równoległe promocje i serie kodów wymagają Pro."
+      "tip": "Free wystarczy do kolejnych promocji korzystających z funkcji tego planu. Osobny próg darmowej dostawy lub wybór grupy klientów wymaga Pro nawet przy jednym kodzie. Cena zależy od waluty rozliczeniowej Shopify, niezależnie od waluty płatności w sklepie."
     },
     "newsletter": {
       "slug": "kody-rabatowe-do-newslettera",

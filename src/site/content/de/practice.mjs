@@ -78,8 +78,8 @@ export default {
   "customers": {
     "title": "Die Kundenauswahl mit zwei Profilen überprüfen",
     "text": "Im Testshop verwendeten wir zwei künstliche Profile und denselben Warenkorb mit 60 € Warenwert und 4,99 € Versand. Der Code gab der ausgewählten Person 7 € Nachlass. Zunächst war Profil B ausgewählt. Anschließend ersetzten wir die Auswahl durch ein Segment, das nur Profil A enthielt. Zuletzt wechselten wir wieder zu B. Die Preise wechselten jeweils mit. Dafür mussten wir keine Bestellung abschließen.",
-    "q": "Was passiert, wenn ich der App später den Kundenzugriff entziehe?",
-    "answer": "Im Test blieb die gespeicherte Einschränkung im Checkout bestehen. Zum erneuten Öffnen der eingeschränkten Aktion verlangte der Editor den Lesezugriff. Eine Aktion für alle Kunden ließ sich weiterhin öffnen."
+    "q": "Kann ich auch in Free gezielt einen Kunden auswählen?",
+    "answer": "Free gilt für alle Kunden. Für einzelne Kunden, Segmente oder Märkte brauchst du Pro. Ein personalisierter Code allein verhindert die Weitergabe nicht."
   },
   "limits": {
     "title": "Einmal pro Code oder einmal pro Person?",

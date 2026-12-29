@@ -23,8 +23,8 @@ export default {
     "title": "Limitar um desconto da Shopify a produtos ou coleções",
     "intro": "Só os artigos selecionados contam para atingir o valor mínimo da promoção.",
     "steps": [
-      "Abra a seleção de produtos e autorize o acesso ao catálogo, se necessário. Escolha os produtos ou as coleções.",
-      "Num código combinado, decida se acrescentar um artigo excluído anula os portes grátis. Teste os dois tipos de carrinho."
+      "Escolha produtos, variantes ou coleções no editor. Esta opção está incluída no Free.",
+      "Com o Free, todos os artigos têm de pertencer à seleção para que os portes sejam grátis. Com o Pro, pode definir em alternativa um valor mínimo separado para os artigos selecionados."
     ],
     "sample": "Uma mochila de 60 € está abrangida, mas um cachecol de 20 € fica de fora. Apesar do total de 80 €, faltam 10 € para atingir o mínimo de 70 € em mochilas.",
     "caution": "Com a regra mais restritiva, o desconto na mochila pode manter-se mesmo que o cliente pague os portes."
@@ -43,7 +43,7 @@ export default {
     "title": "Reservar um desconto da Shopify para um cliente",
     "intro": "Associe uma oferta pessoal à ficha do cliente na Shopify.",
     "steps": [
-      "Abra as condições relativas aos clientes, conceda a permissão de leitura opcional e selecione a ficha correta.",
+      "No Pro, abra as condições relativas aos clientes e escolha o perfil correto. A Shopify pede o acesso de leitura durante a instalação.",
       "Limite as utilizações. Teste o código ao finalizar a compra com uma conta abrangida e com outra conta de teste."
     ],
     "sample": "Para compensar um atraso na entrega, ofereça 10 € de desconto na encomenda seguinte. Selecione esse cliente e permita uma única utilização.",

@@ -23,8 +23,8 @@ export default {
     "title": "Shopify-Rabatt auf Produkte oder Kollektionen begrenzen",
     "intro": "Wähle Produkte einzeln aus oder nutze eine Kollektion. Nur passende Artikel zählen für den Mindestwert der Aktion.",
     "steps": [
-      "Öffne im Editor die Produktauswahl und erlaube bei Bedarf den Katalogzugriff. Wähle die gewünschten Artikel oder Kollektionen.",
-      "Entscheide beim Kombicode, ob weitere Artikel im Warenkorb den Gratisversand ausschließen. Teste beide Fälle."
+      "Wähle im Editor Produkte, Varianten oder Kollektionen aus. Diese Auswahl ist in Free enthalten.",
+      "Mit Free ist der Versand bei dieser Auswahl nur gratis, wenn alle Artikel dazugehören. In Pro kannst du stattdessen einen eigenen Mindestwert für die passenden Artikel festlegen."
     ],
     "sample": "Ein Rucksack für 60 € zählt, ein Schal für 20 € nicht. Bei 70 € Mindestwert reicht dieser Warenkorb trotz 80 € Gesamtwert nicht aus.",
     "caution": "Bei der strengen Versandregel kann der Warenrabatt auch dann gelten, wenn ein zusätzlicher Artikel den Gratisversand ausschließt."
@@ -43,7 +43,7 @@ export default {
     "title": "Shopify-Rabatt für einzelne Kunden einrichten",
     "intro": "Für eine persönliche Kulanzaktion kannst du den Code an ein bestimmtes Shopify-Kundenkonto binden.",
     "steps": [
-      "Öffne die Kundenbedingung. Erlaube den optionalen Lesezugriff und wähle den passenden Kundeneintrag aus.",
+      "Öffne in Pro die Kundenbedingungen und wähle den richtigen Eintrag aus. Den Lesezugriff fragt Shopify schon bei der Installation ab.",
       "Begrenze die Einlösungen und prüfe den Code mit einem berechtigten und einem anderen Testkonto im Checkout."
     ],
     "sample": "Nach einer verspäteten Lieferung erhält eine Kundin 10 € Rabatt auf die nächste Bestellung. Nur ihr Konto ist ausgewählt.",
