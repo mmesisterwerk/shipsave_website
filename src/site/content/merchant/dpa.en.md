@@ -1,16 +1,26 @@
-# Data processing agreement
+# Terms of use and data processing agreement
 
-This agreement under Article 28 GDPR governs how DealDuo processes personal data for your Shopify store. It covers both Free and Pro.
+These terms cover DealDuo Free and Pro and include the data processing agreement (DPA) and Annexes A to D.
 
-## Parties and acceptance
+## Terms of use for DealDuo
 
-The **controller** is the merchant identified in the confirmation. The **processor** is Jonas Dierenbach, trading as boncici ecom, Mareschstr. 12, 12055 Berlin, Germany. Contact hi@deal-duo.com for agreements, instructions and data protection incidents.
+**Parties.** Jonas Dierenbach, trading as boncici ecom, Mareschstr. 12, 12055 Berlin, Germany, provides DealDuo to businesses using Shopify. The merchant operating the store shown in the app is the other party. You can find our contact details in the DPA below.
 
-**Before first using personal data**, the merchant sends an email with the subject “DealDuo DPA 1.0”. Include the legal business name, legal form and address, the relevant myshopify.com domains, the name and role of the authorised representative and the email address for instructions and incident notices. Please do not include customer data.
+**Service.** DealDuo lets you create, manage and analyse Shopify discounts. You decide which rules and audiences apply. Check discounts, shipping and dates before activation and keep a copy of the codes you distribute. You are responsible for making sure that staff use the app within their authority.
 
-**Merchant declaration** · “I am authorised to represent the named merchant and request that we enter into the DealDuo data processing agreement, version 1.0, including Annexes A to D, for the listed stores.”
+**Fees and duration.** Accepting these terms does not incur a charge. Free costs nothing. Pro requires separate approval of the displayed price and billing period through Shopify. You can cancel Pro in DealDuo. Free limits apply at the end of the paid period. The preview shows which promotions this affects. Uninstalling the app ends use for this store. Outstanding payments and obligations to return and delete data remain in effect.
 
-The processor verifies the representative’s authority and the stores involved. The agreement takes effect when the merchant receives the processor’s express confirmation by email. Viewing this page or installing the app alone does not conclude the agreement. The confirmation identifies the merchant, stores, version, date and contacts. Both parties retain the correspondence and the agreed version. Agencies acting as processors themselves require a separate agreement in advance.
+## Electronic acceptance for your store
+
+The provider offers these terms, including the DPA below and Annexes A to D, for the store shown. When you first open the app in Shopify, review the documents and save a copy using your browser’s print feature if you wish. The German version governs.
+
+Only a person authorised to represent the merchant and using the Shopify store owner account may accept. They confirm their authority and agreement to the terms, including the DPA, by selecting the checkbox and then choosing “Accept and start”. The agreement takes effect when the provider receives that declaration. The app displays the saved record. Installation, opening the app or a confirmation expressly marked as a test does not form a contract. No email is required.
+
+Acceptance applies to this store and this version. Other authorised staff can then use the app. A new version of the terms or a new installation requires fresh acceptance. Until then, discount management and analytics remain unavailable. You can leave the app or uninstall it through Shopify. An agency acting as a processor must arrange a separate agreement with us before use.
+
+## Data processing agreement under Article 28 GDPR
+
+The **controller** is the merchant identified above. The **processor** is the provider identified above. Contact hi@deal-duo.com for instructions and data protection incidents. The DPA and Annexes A to D form part of the terms of use. For processing on the merchant’s behalf, this DPA takes precedence in case of conflict.
 
 ## 1. Subject matter, duration and scope
 
@@ -58,7 +68,7 @@ The processor makes available all information necessary to demonstrate complianc
 
 ## Annex A · Processing instructions
 
-**Purpose and scope.** For the confirmed stores, the processor sets up individual discounts and batches as selected by the merchant, manages conditions and redemptions, analyses orders and assists with troubleshooting and privacy requests. Processing occurs for enabled features on user input and orders, and periodically for statistics and subscription checks.
+**Purpose and scope.** For the store confirmed in the app, the processor sets up individual discounts and batches as selected by the merchant, manages conditions and redemptions, analyses orders and assists with troubleshooting and privacy requests. Processing occurs for enabled features on user input and orders, and periodically for statistics and subscription checks.
 
 **Operations.** Retrieval, search, display, matching, calculation, transfer to Shopify, storage, export, correction, restriction and deletion.
 
@@ -82,6 +92,6 @@ Shopify is the platform contracted by the merchant. Data is returned to the stor
 
 ## Annex D · Instructions and return
 
-The people named in the confirmation may issue instructions and receive data on behalf of the merchant. Changes must be verified through an authenticated channel. Contact the processor at the address above. Mark incidents as urgent in the subject line.
+The merchant and its verified authorised representatives may issue instructions and receive data on its behalf. Changes must be verified through an authenticated channel. Contact the processor at the address above. Mark incidents as urgent in the subject line.
 
 The controller communicates its choice under section 7 in good time. For a return, the parties first confirm the recipient, a machine-readable format such as CSV or JSON and an encrypted transfer channel. They document delivery, deletion and any statutory exceptions. Changes require a documented agreement. The German version governs.

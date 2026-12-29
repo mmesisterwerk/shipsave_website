@@ -1,16 +1,26 @@
-# Vereinbarung zur Auftragsverarbeitung
+# Nutzungsbedingungen und Auftragsverarbeitung
 
-Diese Vereinbarung nach Art. 28 DSGVO regelt, wie DealDuo personenbezogene Daten für deinen Shopify-Shop verarbeitet. Sie gilt für Free und Pro.
+Hier findest du die Bedingungen für DealDuo und die Vereinbarung zur Auftragsverarbeitung (AVV) mit den Anlagen A bis D. Sie gelten für Free und Pro.
 
-## Parteien und Abschluss
+## Nutzungsbedingungen für DealDuo
 
-**Auftraggeber** ist der in der Abschlussbestätigung bezeichnete Händler als Verantwortlicher. **Auftragnehmer** ist Jonas Dierenbach, handelnd unter boncici ecom, Mareschstr. 12, 12055 Berlin, Deutschland. Kontakt für Abschluss, Weisungen und Datenschutzvorfälle ist hi@deal-duo.com.
+**Vertragspartner.** Jonas Dierenbach, handelnd unter boncici ecom, Mareschstr. 12, 12055 Berlin, Deutschland, bietet DealDuo für gewerbliche Shopify-Händler an. Vertragspartner ist der Händler, der den in der App angezeigten Shop betreibt. Die Kontaktadresse steht unten in der AVV.
 
-**Vor dem ersten Einsatz mit personenbezogenen Daten** sendet der Händler eine E-Mail mit Betreff „DealDuo AVV 1.0“. Bitte die vollständige Firma mit Rechtsform und Anschrift, die betroffenen myshopify.com-Domains, Namen und Funktion der vertretungsberechtigten Person sowie die E-Mail-Adresse für Weisungen und Vorfälle angeben. Bitte keine Kundendaten mitsenden.
+**Leistung.** Mit DealDuo kannst du Rabattaktionen in Shopify erstellen, verwalten und auswerten. Du legst die Regeln und Zielgruppen fest. Prüfe Rabatt, Versand und Laufzeit vor der Freigabe und sichere ausgegebene Codes. Du bist dafür verantwortlich, dass deine Mitarbeitenden die App nur im Rahmen ihrer Befugnisse nutzen.
 
-**Erklärung des Händlers** · „Ich bin für den angegebenen Händler vertretungsberechtigt und beantrage für die genannten Shops den Abschluss der DealDuo-Vereinbarung zur Auftragsverarbeitung, Version 1.0, einschließlich der Anlagen A bis D.“
+**Preis und Laufzeit.** Die Bestätigung dieser Bedingungen löst keine Zahlung aus. Free ist kostenlos. Pro setzt eine separate Freigabe des angezeigten Preises und Abrechnungszeitraums über Shopify voraus. Du kannst Pro in DealDuo kündigen. Nach Ablauf der bezahlten Zeit gelten die Grenzen von Free. Die Vorschau zeigt dir, welche Aktionen betroffen sind. Mit der Deinstallation beendest du die Nutzung dieses Shops. Bereits entstandene Zahlungsansprüche und die Pflichten zur Rückgabe und Löschung bleiben bestehen.
 
-Der Auftragnehmer prüft die Vertretungsberechtigung und Shopzuordnung. Die Vereinbarung kommt mit Zugang seiner ausdrücklichen Bestätigung per E-Mail zustande. Das Aufrufen dieser Seite oder die Installation allein genügt dafür nicht. Die Bestätigung bezeichnet Händler, Shops, Fassung, Datum und Kontaktpersonen. Beide Parteien bewahren den Nachrichtenaustausch und die vereinbarte Fassung auf. Für Agenturen, die selbst als Auftragsverarbeiter handeln, ist vorab eine gesonderte Vereinbarung erforderlich.
+## Elektronischer Abschluss für deinen Shop
+
+Der Anbieter bietet diese Bedingungen einschließlich der folgenden AVV und der Anlagen A bis D für den angezeigten Shop an. Öffne beim ersten Start in Shopify die Dokumente und speichere bei Bedarf eine Kopie über die Druckfunktion deines Browsers. Die deutsche Fassung ist maßgeblich.
+
+Nur die für den Händler vertretungsberechtigte Person mit dem Shopify-Inhaberkonto darf die Erklärung abgeben. Sie bestätigt ihre Berechtigung und die Zustimmung zu diesen Bedingungen einschließlich AVV durch das Auswahlfeld und den anschließenden Klick auf „Zustimmen und starten“. Die Vereinbarung kommt zustande, wenn die Erklärung beim Anbieter eingeht. Die App zeigt den gespeicherten Stand an. Installation, bloßes Öffnen oder eine ausdrücklich als Test gekennzeichnete Bestätigung schließen keinen Vertrag. Eine E-Mail ist dafür nicht erforderlich.
+
+Die Bestätigung gilt für diesen Shop und diese Fassung. Andere berechtigte Teammitglieder können die App danach nutzen. Mit einer neuen Vertragsfassung oder nach einer Neuinstallation ist eine erneute Bestätigung erforderlich. Ohne Bestätigung bleiben Rabattverwaltung und Auswertung gesperrt. Du kannst die App verlassen oder über Shopify deinstallieren. Ist eine Agentur selbst Auftragsverarbeiter, kläre die erforderliche gesonderte Vereinbarung vor dem Einsatz mit uns.
+
+## Vereinbarung zur Auftragsverarbeitung nach Art. 28 DSGVO
+
+**Auftraggeber** ist der oben bezeichnete Händler als Verantwortlicher. **Auftragnehmer** ist der oben bezeichnete Anbieter. Kontakt für Weisungen und Datenschutzvorfälle ist hi@deal-duo.com. Diese AVV einschließlich der Anlagen A bis D ist Bestandteil der Nutzungsbedingungen. Bei Widersprüchen zur Verarbeitung im Auftrag geht sie vor.
 
 ## 1. Gegenstand, Dauer und Abgrenzung
 
@@ -58,7 +68,7 @@ Der Auftragnehmer stellt dem Auftraggeber alle für den Nachweis der Einhaltung 
 
 ## Anlage A · Weisungsrahmen
 
-**Zweck und Umfang.** Für die bestätigten Shops richtet der Auftragnehmer nach Auswahl des Händlers Einzelrabatte und Serien ein, verwaltet Bedingungen und Einlösungen, wertet Bestellungen aus und unterstützt bei Fehlern und Datenschutzanfragen. Das gilt für die jeweils aktivierten Funktionen, bei Eingaben und Bestellvorgängen sowie regelmäßig für Statistik und Tarifabgleich.
+**Zweck und Umfang.** Für den in der App bestätigten Shop richtet der Auftragnehmer nach Auswahl des Händlers Einzelrabatte und Serien ein, verwaltet Bedingungen und Einlösungen, wertet Bestellungen aus und unterstützt bei Fehlern und Datenschutzanfragen. Das gilt für die jeweils aktivierten Funktionen, bei Eingaben und Bestellvorgängen sowie regelmäßig für Statistik und Tarifabgleich.
 
 **Vorgänge.** Daten werden abgerufen, durchsucht, angezeigt, zugeordnet, berechnet, an Shopify übertragen, gespeichert, exportiert, berichtigt, eingeschränkt und gelöscht.
 
@@ -82,6 +92,6 @@ Shopify ist die vom Händler beauftragte Plattform. Die Rückübertragung von Da
 
 ## Anlage D · Weisungen und Rückgabe
 
-Die in der Bestätigung genannten Personen dürfen für den Händler Weisungen erteilen und Daten entgegennehmen. Änderungen müssen über einen verifizierten Kanal bestätigt werden. Der Auftragnehmer ist über den oben genannten Kontakt erreichbar. Vorfälle sind im Betreff als dringend zu kennzeichnen.
+Der Händler und die von ihm nachweislich bevollmächtigten Personen dürfen Weisungen erteilen und Daten entgegennehmen. Änderungen müssen über einen verifizierten Kanal bestätigt werden. Der Auftragnehmer ist über den oben genannten Kontakt erreichbar. Vorfälle sind im Betreff als dringend zu kennzeichnen.
 
 Der Händler teilt seine Wahl nach Ziffer 7 rechtzeitig mit. Für eine Rückgabe werden Empfänger, maschinenlesbares Format wie CSV oder JSON und ein verschlüsselter Übertragungsweg vorab bestätigt. Die Parteien dokumentieren Übergabe, Löschung und etwaige gesetzliche Ausnahmen. Bei Widersprüchen zu anderen Abreden über die Verarbeitung hat diese Vereinbarung Vorrang. Änderungen bedürfen einer dokumentierten Vereinbarung. Die deutsche Fassung ist maßgeblich.

@@ -7,8 +7,8 @@ export const merchantPaths = {
 };
 
 const labels = {
-  de: ["App-Datenschutz", "Auftragsverarbeitung"],
-  en: ["App privacy", "Data processing agreement"],
+  de: ["App-Datenschutz", "Nutzungsbedingungen & AVV"],
+  en: ["App privacy", "Terms & DPA"],
   es: ["Privacidad de la app", "Acuerdo de tratamiento de datos"],
   it: ["Privacy dell’app", "Accordo sul trattamento dei dati"],
   fr: ["Confidentialité de l’application", "Accord de traitement des données"],
@@ -49,23 +49,13 @@ export async function merchantDocument(code, key) {
       ),
     };
   });
-  const declaration =
-    key === "dpa"
-      ? sections[0].body
-          .find((p) => typeof p === "string" && /^\*\*[^*]+\*\* · [„“]/.test(p))
-          ?.split(" · ")[1]
-          ?.slice(1, -1)
-      : null;
-  if (key === "dpa" && !declaration?.includes("1.0"))
-    throw Error("Missing agreement declaration");
   return {
     meta: { title: heading.slice(2), description: lead },
     lead,
     sections,
-    declaration,
     noindex: true,
     lastUpdated: "2026-12-29",
     merchant: key,
-    version: "1.0",
+    version: "1.1",
   };
 }

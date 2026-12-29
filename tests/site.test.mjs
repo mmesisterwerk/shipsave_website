@@ -304,7 +304,7 @@ for(const code of manifest.languages) test(code+" guide questions, checkout repo
   for(const [currency,price] of Object.entries(prices))assert.ok(pages.get(paths.tools.plans).includes('value="'+currency+'" data-price="'+price+'"'));
 });
 
-test("Linked app documents preserve version, provider details and manual acceptance", () => {
+test("Linked app documents preserve version, provider details and in-app acceptance", () => {
   for (const [path,html] of pages) {
     if (path === "/404.html") continue;
     const links = [...merchantPages].filter(p=>p.startsWith(path.startsWith("/de/")?"/de/":"/en/"));
@@ -312,19 +312,18 @@ test("Linked app documents preserve version, provider details and manual accepta
     for(const url of links) assert.ok(footer.includes('href="'+url+'"'),path);
     assert.ok(!html.includes("Cloudflare Germany GmbH"));
     if(!merchantPages.has(path)) continue;
-    assert.ok(html.includes('Version 1.0'));
+    assert.ok(html.includes('Version 1.1'));
     assert.ok(html.includes('datetime="2026-12-29"'));
     assert.doesNotMatch(html,/Arbeitsentwurf|Offen vor Veröffentlichung|Before publication|Draft for review|\bTODO\b/);
     const decoded = html.replace(/&#(\d+);/g, (_,n)=>String.fromCodePoint(Number(n)));
     const email = decoded.match(/href="(mailto:[^"]+\?subject=[^"]+)"/);
+    assert.equal(email,null);
+    assert.doesNotMatch(decoded, /DealDuo (?:AVV|DPA) 1[.]0|Prepare email|E-Mail vorbereiten/);
     if(path.endsWith("datenschutz/") || path.endsWith("privacy/")) {
-      assert.equal(email,null);
+      assert.match(decoded,/Vertragsnachweis|Record of acceptance/);
     } else {
-      const uri=new URL(email[1]);
-      assert.equal(uri.pathname,siteConfig.contactEmail);
-      assert.match(uri.searchParams.get("subject"),/^DealDuo (?:AVV|DPA) 1\.0$/);
-      assert.match(uri.searchParams.get("body"),/1\.0[\s\S]+myshopify\.com/);
-      assert.equal(uri.searchParams.size,2);
+      assert.match(decoded,/Zustimmen und starten|Accept and start/);
+      assert.match(decoded,/keinen Vertrag|does not form a contract/);
       assert.equal(html.match(/<h2 [^>]+>(Anlage|Annex) [A-D]/g).length,4);
     }
   }
