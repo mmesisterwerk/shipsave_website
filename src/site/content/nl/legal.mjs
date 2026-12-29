@@ -28,7 +28,7 @@ export const { legal, notFound } = localize({
     "delivery": "**Cloudflare** verzorgt de hosting en beveiliging.",
     "local": "De rekentool verwerkt alle invoer lokaal in je browser.",
     "hosting": "3. Hosting via Cloudflare",
-    "cloudflare": "Deze site draait op Cloudflare Workers van @host (voor EU-klanten Cloudflare Germany GmbH). Om de site te tonen en tegen aanvallen te beschermen verwerkt Cloudflare technisch noodzakelijke gegevens zoals IP-adres, datum en tijd, opgevraagde URL, verwijzende pagina, browsertype en besturingssysteem.",
+    "cloudflare": "Deze site draait op Cloudflare Workers van @host. Om de site te tonen en tegen aanvallen te beschermen verwerkt Cloudflare technisch noodzakelijke gegevens zoals IP-adres, datum en tijd, opgevraagde URL, verwijzende pagina, browsertype en besturingssysteem.",
     "basis": "De grondslag is ons gerechtvaardigd belang bij een veilige en snelle website (art. 6 lid 1 onder f AVG). Cloudflare kan gegevens in de VS verwerken. We hebben een [verwerkersovereenkomst](@dpa) met Cloudflare. Bij doorgifte aan derde landen gelden waar van toepassing de EU-standaardcontractbepalingen en het EU-U.S. Data Privacy Framework.",
     "cloudPolicy": "Privacybeleid van Cloudflare",
     "enquiries": "4. Contact",

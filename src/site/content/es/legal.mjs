@@ -28,7 +28,7 @@ export const { legal, notFound } = localize({
     "delivery": "**Cloudflare** aloja y protege la web.",
     "local": "La calculadora procesa todos los datos localmente en tu navegador.",
     "hosting": "3. Alojamiento y distribución a través de Cloudflare",
-    "cloudflare": "Esta web utiliza Cloudflare Workers de @host (Cloudflare Germany GmbH para clientes de la UE). Para mostrar la web y protegerla de ataques, Cloudflare trata datos técnicos necesarios como la dirección IP, la fecha y hora, la URL solicitada, la página de procedencia, el tipo de navegador y el sistema operativo.",
+    "cloudflare": "Esta web utiliza Cloudflare Workers de @host. Para mostrar la web y protegerla de ataques, Cloudflare trata datos técnicos necesarios como la dirección IP, la fecha y hora, la URL solicitada, la página de procedencia, el tipo de navegador y el sistema operativo.",
     "basis": "La base jurídica es nuestro interés legítimo en ofrecer un servicio seguro y rápido (art. 6.1.f del RGPD). Cloudflare puede tratar datos en EE. UU. Hemos firmado un [contrato de encargo del tratamiento](@dpa) con Cloudflare. Para las transferencias a terceros países se aplican, cuando procede, las cláusulas contractuales tipo de la UE y el Marco de Privacidad de Datos UE-EE. UU.",
     "cloudPolicy": "Política de privacidad de Cloudflare",
     "enquiries": "4. Contacto",

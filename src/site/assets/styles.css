@@ -2743,3 +2743,42 @@ body:has(.tool-fields :is(input,select):focus) .mobile-sticky-cta { display: non
 .tool-example { margin: 1.15rem 0 0; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .tool-example strong { color: var(--text); }
 .tool-comparison .chosen a { color: #075975; }
+
+.document-nav {
+  margin-top: 1.4rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: .9rem;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: .96rem;
+  overflow-wrap: anywhere;
+}
+.document-nav p { margin: 0; }
+.document-nav summary { cursor: pointer; font-weight: 650; color: var(--text); }
+.document-nav details { margin-block: .6rem; }
+.document-nav a, .legal-body a { text-decoration: underline; text-underline-offset: .18em; }
+.legal-section h2 { scroll-margin-top: 7rem; }
+@media print {
+  body:has(.document-nav) :is(header, footer, .breadcrumbs, .document-nav details, dialog, .skip-link) { display:none !important; }
+  body:has(.document-nav) :is(.section,.page-hero,.container) { padding:0; margin:0; width:auto; max-width:none; }
+  .legal-section h2 { break-after:avoid; }
+  .legal-section p { orphans:3; widows:3; }
+}
+.agreement-request { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; }
+.agreement-request small { flex:1 1 16rem; color:var(--text-muted); }
+.agreement-request .button { text-decoration:none; white-space:normal; }
+@media print {
+  .agreement-request, .document-nav p:last-child { display:none; }
+  body:has(.document-nav) { background:white; color:#111; font-size:10.5pt; line-height:1.42; padding:0; }
+  body:has(.document-nav) .page-hero h1 { font-size:22pt; }
+  body:has(.document-nav) .lead { font-size:11pt; }
+  .document-nav { margin:0; border:0; padding:0; }
+  .legal-body h2 { font-size:13pt; margin-top:1.25rem; }
+  .legal-body a { color:inherit; }
+}
+@media print {
+  body:has(.document-nav) .legal-section p { margin-bottom:.68em; }
+  body:has(.document-nav) .legal-section h2 { margin-top:1em; margin-bottom:.4em; }
+  body:has(.agreement-request) .legal-section:last-child { break-inside:avoid; }
+}

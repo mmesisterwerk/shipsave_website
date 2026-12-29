@@ -28,7 +28,7 @@ export const { legal, notFound } = localize({
     "delivery": "A **Cloudflare** assegura o alojamento e a proteção do site.",
     "local": "O simulador processa os dados localmente no seu navegador.",
     "hosting": "3. Alojamento e distribuição através da Cloudflare",
-    "cloudflare": "Este site utiliza o serviço Cloudflare Workers da @host (Cloudflare Germany GmbH para clientes da UE). Para apresentar o site e protegê-lo de ataques, a Cloudflare trata dados técnicos necessários, como o endereço IP, a data e a hora, o URL solicitado, a página de origem, o tipo de navegador e o sistema operativo.",
+    "cloudflare": "Este site utiliza o serviço Cloudflare Workers da @host. Para apresentar o site e protegê-lo de ataques, a Cloudflare trata dados técnicos necessários, como o endereço IP, a data e a hora, o URL solicitado, a página de origem, o tipo de navegador e o sistema operativo.",
     "basis": "A base jurídica é o nosso interesse legítimo em garantir um serviço seguro e eficiente (artigo 6.º, n.º 1, alínea f), do RGPD). A Cloudflare pode tratar dados nos EUA. Celebrámos um [acordo de tratamento de dados](@dpa) com a Cloudflare. Quando aplicável, as transferências para países terceiros estão sujeitas às cláusulas contratuais-tipo da UE e ao Quadro de Privacidade dos Dados UE-EUA.",
     "cloudPolicy": "Política de privacidade da Cloudflare",
     "enquiries": "4. Contacto",

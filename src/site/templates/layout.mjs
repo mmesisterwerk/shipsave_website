@@ -1,3 +1,4 @@
+import { merchantLinks } from "./merchant.mjs";
 import { libraryNav } from "../content/library-nav.mjs";
 import { e, jsonLd } from "./html.mjs";
 import { install } from "./launch.mjs";
@@ -235,6 +236,7 @@ ${body}
             <li><a href="${e(lang.paths.contact)}">${e(ui.contactLabel)}</a></li>
             <li><a href="${e(lang.paths.imprint)}">${e(ui.imprintLabel)}</a></li>
             <li><a href="${e(lang.paths.privacy)}">${e(ui.privacyLabel)}</a></li>
+            ${merchantLinks(lang.code,true)}
           </ul>
         </nav>
       </div>

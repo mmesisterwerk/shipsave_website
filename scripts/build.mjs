@@ -12,6 +12,7 @@ import { withResources, resourcePages, renderResource } from "../src/site/templa
 import { renderLayout } from "../src/site/templates/layout.mjs";
 import { renderHome } from "../src/site/templates/home.mjs";
 import { renderGuide, renderGuideIndex } from "../src/site/templates/guide.mjs";
+import { merchantDocument, merchantPaths } from "../src/site/templates/merchant.mjs";
 import { renderLegal } from "../src/site/templates/legal.mjs";
 import { renderNotFound } from "../src/site/templates/not-found.mjs";
 
@@ -210,17 +211,20 @@ async function main() {
     }
 
     // Legal pages
-    for (const key of ["imprint", "privacy", "contact"]) {
-      const legal = lang.legal[key];
+    for (const key of ["imprint", "privacy", "contact", ...Object.keys(merchantPaths[lang.code] || {})]) {
+      const merchant = merchantPaths[lang.code]?.[key];
+      const legal = merchant ? await merchantDocument(lang.code, key) : lang.legal[key];
       const page = key === "contact"
         ? {...legal, h1:lang.resources.contactTitle, meta:{...legal.meta,title:lang.resources.contactTitle}}
-        : legal;
-      const p = lang.paths[key];
-      const alternates = alternatesFor(langs, (l) => l.paths[key]);
+        : key === "privacy" ? { ...legal, lastUpdated:"2026-12-29" } : legal;
+      const p = merchant || lang.paths[key];
+      const available = merchant ? langs.filter(l => merchantPaths[l.code]) : langs;
+      const alternates = alternatesFor(available, l => merchant ? merchantPaths[l.code][key] : l.paths[key]);
       const html = renderLayout({
         ...ctx,
+        langs: available,
         page: { ...page.meta, path: p, type: "website", alternates, noindex: page.noindex === true },
-        body: renderLegal({ ...ctx, page }),
+        body: renderLegal({ ...ctx, page, key }),
       });
       written.push(await writePage(p, html));
       if (!page.noindex) sitemap.push({ loc: p, alternates, priority: "0.3", changefreq: "yearly" });

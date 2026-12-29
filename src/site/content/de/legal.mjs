@@ -99,7 +99,7 @@ export const legal = {
       {
         title: "3. Hosting und Auslieferung über Cloudflare",
         body: [
-          "Diese Website wird über Cloudflare Workers der Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA (bzw. Cloudflare Germany GmbH für Kunden in der EU) bereitgestellt. Beim Aufruf verarbeitet Cloudflare technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit, aufgerufene URL, Referrer, Browsertyp und Betriebssystem, um die Seite auszuliefern und vor Angriffen zu schützen.",
+          "Diese Website wird über Cloudflare Workers der Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA bereitgestellt. Beim Aufruf verarbeitet Cloudflare technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit, aufgerufene URL, Referrer, Browsertyp und Betriebssystem, um die Seite auszuliefern und vor Angriffen zu schützen.",
           "Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und performanten Bereitstellung (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare kann Daten in den USA verarbeiten. Mit Cloudflare besteht ein [Auftragsverarbeitungsvertrag](https://www.cloudflare.com/cloudflare-customer-dpa/). Für Drittlandübermittlungen gelten EU-Standardvertragsklauseln und das EU-U.S. Data Privacy Framework, soweit jeweils anwendbar.",
           "Weitere Informationen: [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/).",
         ],

@@ -9,6 +9,7 @@ import {prices} from "../src/site/content/prices.mjs";
 const live = Boolean(siteConfig.appStoreUrl);
 const read = path => readFileSync("dist" + path, "utf8");
 const manifest = JSON.parse(read("/build-manifest.json"));
+const merchantPages = new Set(["/de/app-datenschutz/", "/de/auftragsverarbeitung/", "/en/app-privacy/", "/en/data-processing-agreement/"]);
 const pages = new Map(manifest.pages.map(p => [p.replace(/index\.html$/, ""), read(p)]));
 const {origin} = siteConfig;
 
@@ -26,7 +27,7 @@ test("Routes, assets and sitemap match this build", () => {
   assert.equal(config.routes[0].pattern,new URL(origin).hostname);
   assert.deepEqual(manifest.languages,["en","de","nl","es","fr","pl","it","pt"]);
   assert.ok(read("/robots.txt").includes(origin+"/sitemap.xml"));
-  assert.equal(pages.size,281);
+  assert.equal(pages.size,285);
   assert.ok(!existsSync("dist/brand"));
   assert.deepEqual(readFileSync("dist/favicon.ico"),readFileSync("brand/ship-save-favicon.ico"));
   for (const [path,html] of pages) {
@@ -46,7 +47,7 @@ for (const [path,html] of pages) test(path+" metadata, language pairs and links"
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     assert.ok(graph["@graph"].some(item=>item["@type"]==="WebSite"));
     const pairs = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
-    assert.deepEqual(pairs.map(m=>m[1]),["en","de","nl","es","fr","pl","it","pt","x-default"]);
+    assert.deepEqual(pairs.map(m=>m[1]),merchantPages.has(path) ? ["en","de","x-default"] : ["en","de","nl","es","fr","pl","it","pt","x-default"]);
     for (const [,lang,url] of pairs) {
       assert.ok(url.startsWith(origin+"/"+(lang==="x-default"?"en":lang)+"/"));
       assert.ok(pages.get(new URL(url).pathname).includes('hreflang="'+path.slice(1,3)+'" href="'+origin+path+'"'));
@@ -116,7 +117,7 @@ for (const lang of manifest.languages) test(lang+" visible FAQ and application m
 });
 
 test("Every contact, imprint and privacy page has one encoded, usable email link", async () => {
-  const expected = new Set();
+  const expected = new Set(merchantPages);
   for (const code of manifest.languages) {
     const { default: {paths} } = await import("../src/site/content/"+code+"/index.mjs");
     for (const key of ["contact","imprint","privacy"]) expected.add(paths[key]);
@@ -127,7 +128,7 @@ test("Every contact, imprint and privacy page has one encoded, usable email link
     assert.ok(!html.includes("mailto:"),path);
     const decoded = html.replace(/&#(\d+);/g, (_,n)=>String.fromCodePoint(Number(n)));
     const email = siteConfig.contactEmail;
-    assert.equal(decoded.split('href="mailto:').length-1, expected.has(path)?1:0,path);
+    assert.equal(decoded.split('href="mailto:'+email+'"').length-1, expected.has(path)?1:0,path);
     if (expected.has(path)) assert.ok(decoded.includes('<a href="mailto:'+email+'">'+email+'</a>'),path);
   }
 });
@@ -301,4 +302,30 @@ for(const code of manifest.languages) test(code+" guide questions, checkout repo
   }
   assert.match(pages.get(paths.tools.bulk),/max="1000"/);
   for(const [currency,price] of Object.entries(prices))assert.ok(pages.get(paths.tools.plans).includes('value="'+currency+'" data-price="'+price+'"'));
+});
+
+test("Linked app documents preserve version, provider details and manual acceptance", () => {
+  for (const [path,html] of pages) {
+    if (path === "/404.html") continue;
+    const links = [...merchantPages].filter(p=>p.startsWith(path.startsWith("/de/")?"/de/":"/en/"));
+    const footer=html.split('<footer class="site-footer">')[1];
+    for(const url of links) assert.ok(footer.includes('href="'+url+'"'),path);
+    assert.ok(!html.includes("Cloudflare Germany GmbH"));
+    if(!merchantPages.has(path)) continue;
+    assert.ok(html.includes('Version 1.0'));
+    assert.ok(html.includes('datetime="2026-12-29"'));
+    assert.doesNotMatch(html,/Arbeitsentwurf|Offen vor Veröffentlichung|Before publication|Draft for review|\bTODO\b/);
+    const decoded = html.replace(/&#(\d+);/g, (_,n)=>String.fromCodePoint(Number(n)));
+    const email = decoded.match(/href="(mailto:[^"]+\?subject=[^"]+)"/);
+    if(path.endsWith("datenschutz/") || path.endsWith("privacy/")) {
+      assert.equal(email,null);
+    } else {
+      const uri=new URL(email[1]);
+      assert.equal(uri.pathname,siteConfig.contactEmail);
+      assert.match(uri.searchParams.get("subject"),/^DealDuo (?:AVV|DPA) 1\.0$/);
+      assert.match(uri.searchParams.get("body"),/1\.0[\s\S]+myshopify\.com/);
+      assert.equal(uri.searchParams.size,2);
+      assert.equal(html.match(/<h2 [^>]+>(Anlage|Annex) [A-D]/g).length,4);
+    }
+  }
 });

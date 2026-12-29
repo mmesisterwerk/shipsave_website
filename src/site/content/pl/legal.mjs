@@ -28,7 +28,7 @@ export const { legal, notFound } = localize({
     "delivery": "**Cloudflare** zapewnia hosting i ochronę strony.",
     "local": "Kalkulator przetwarza wszystkie dane lokalnie w przeglądarce.",
     "hosting": "3. Hosting i udostępnianie strony przez Cloudflare",
-    "cloudflare": "Strona korzysta z Cloudflare Workers firmy @host (dla klientów z UE – Cloudflare Germany GmbH). Aby wyświetlać stronę i chronić ją przed atakami, Cloudflare przetwarza niezbędne dane techniczne, takie jak adres IP, data i godzina, żądany adres URL, strona odsyłająca, typ przeglądarki i system operacyjny.",
+    "cloudflare": "Strona korzysta z Cloudflare Workers firmy @host. Aby wyświetlać stronę i chronić ją przed atakami, Cloudflare przetwarza niezbędne dane techniczne, takie jak adres IP, data i godzina, żądany adres URL, strona odsyłająca, typ przeglądarki i system operacyjny.",
     "basis": "Podstawą prawną jest nasz prawnie uzasadniony interes w zapewnieniu bezpiecznego i sprawnego działania strony (art. 6 ust. 1 lit. f RODO). Cloudflare może przetwarzać dane w USA. Zawarliśmy z Cloudflare [umowę powierzenia przetwarzania danych](@dpa). Przy przekazywaniu danych do państw trzecich stosuje się w odpowiednich przypadkach standardowe klauzule umowne UE i ramy ochrony danych UE–USA.",
     "cloudPolicy": "Polityka prywatności Cloudflare",
     "enquiries": "4. Kontakt",

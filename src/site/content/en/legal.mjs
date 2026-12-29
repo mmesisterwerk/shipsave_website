@@ -95,7 +95,7 @@ export const legal = {
       {
         title: "3. Hosting and delivery via Cloudflare",
         body: [
-          "This website is served via Cloudflare Workers by Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA (or Cloudflare Germany GmbH for EU customers). When you visit, Cloudflare processes technically necessary data such as IP address, date and time, requested URL, referrer, browser type and operating system in order to deliver the site and protect it from attacks.",
+          "This website is served via Cloudflare Workers by Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA. When you visit, Cloudflare processes technically necessary data such as IP address, date and time, requested URL, referrer, browser type and operating system in order to deliver the site and protect it from attacks.",
           "The legal basis is our legitimate interest in secure and performant delivery (Art. 6(1)(f) GDPR). Cloudflare may process data in the USA. We have a [data processing agreement](https://www.cloudflare.com/cloudflare-customer-dpa/) with Cloudflare. EU standard contractual clauses and the EU-U.S. Data Privacy Framework apply to transfers to third countries where applicable.",
           "More information: [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/).",
         ],
