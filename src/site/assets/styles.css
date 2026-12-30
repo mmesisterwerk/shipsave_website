@@ -2542,37 +2542,16 @@ body {scroll-padding:5rem}
 .price-picker {justify-content:center;flex-direction:row;margin:1.15rem auto}
 .price-picker select {width:auto;min-width:6.25rem}
 @media (min-width:760px) {
-  /* Align the title, prices, five benefits and action across both plans. */
+  /* Align the title, price, period, five benefits and action across both plans. */
   .pricing-grid .pricing-features {grid-row:span 5;grid-template-rows:subgrid}
   .pricing-grid .pricing-card {
     display:grid;
-    grid-row:span 8;
+    grid-row:span 9;
     grid-template-rows:subgrid;
     grid-template-columns:minmax(0,1fr);
   }
 }
-.pricing-options {
-  display:flex;
-  align-items:baseline;
-  flex-wrap:wrap;
-  gap:.45rem 1.4rem;
-}
-.pricing-options > div {min-width:0}
-.pricing-price {
-  display:block;
-  font-size:clamp(1.65rem,4vw,2.1rem);
-  line-height:3rem;
-  overflow-wrap:anywhere;
-}
-.pricing-price[data-yearly-price] {
-  font-size:clamp(1.3rem,3vw,1.6rem);
-  font-weight:700;
-}
-@media (max-width:380px) {
-  .pricing-options {column-gap:.8rem;font-size:.875rem}
-  .pricing-price {font-size:1.45rem;line-height:2.5rem}
-  .pricing-price[data-yearly-price] {font-size:1.18rem}
-}
+.pricing-price {font-size:clamp(1.7rem,4vw,2.1rem)}
 .pricing-card h3,.pricing-card>p {margin:0}
 .pricing-card .pricing-features {flex:1}
 .pricing-card .button {align-self:stretch}

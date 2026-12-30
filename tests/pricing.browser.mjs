@@ -32,6 +32,7 @@ try {
     const { paths, locale } = withResources(content, resources);
     for (const path of [paths.home, paths.tools.plans]) {
       await page.goto(base + path);
+      assert.equal(await page.locator("[data-yearly], [data-yearly-price], [data-value=yearly]").count(), 0);
       for (const width of [320, 640, 760, 1280]) {
         await page.setViewportSize({ width, height: 800 });
         if (path === paths.home) {
@@ -39,14 +40,7 @@ try {
             await document.fonts.ready;
             await Promise.all(document.querySelector(".pricing-grid").getAnimations({ subtree: true }).map(a => a.finished));
           });
-          const [monthly, annual] = await page.locator(".pricing-card--highlight .pricing-price").evaluateAll(
-            els => els.map(el => {
-              const { x, y } = el.getBoundingClientRect();
-              return { x, y, size: parseFloat(getComputedStyle(el).fontSize) };
-            })
-          );
-          assert.ok(annual.size < monthly.size);
-          assert.ok(annual.x > monthly.x && Math.abs(annual.y - monthly.y) < 6, path + width + JSON.stringify([monthly, annual]));
+          assert.equal(await page.locator(".pricing-card--highlight .pricing-price").count(), 1);
         }
         const overflow = await page.evaluate(() => {
           const issues = [...document.querySelectorAll(".pricing-card, .pricing-price, .switch button, .tool-result dd")]
@@ -69,9 +63,7 @@ try {
         const values = await page.locator(home ? "[data-plan]" : ".tool-comparison tbody td:nth-child(3) span").allTextContents();
         const fmt = new Intl.NumberFormat(locale, { style: "currency", currency });
         assert.deepEqual(values, [fmt.format(0), fmt.format(price)], path + currency);
-        const year = fmt.format(price * 10);
         if (home) {
-          assert.equal(await page.textContent("[data-yearly-price]"), year);
           const tops = await page.locator(".pricing-features li .icon").evaluateAll(
             icons => icons.map(icon => icon.getBoundingClientRect().top)
           );
@@ -80,8 +72,6 @@ try {
         }
         else {
           assert.equal(await page.textContent("[data-value=price]"), values[1]);
-          assert.equal(await page.textContent("[data-value=yearly]"), year);
-          assert.deepEqual(await page.locator(".tool-comparison tbody td:last-child span").allTextContents(), [fmt.format(0),year]);
         }
       }
     }

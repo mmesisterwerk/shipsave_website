@@ -157,14 +157,11 @@
         const selected = fields.currency.selectedOptions[0];
         const format = new Intl.NumberFormat(locale, { currency: selected.value, style: "currency" });
         const price = Number(selected.dataset.price);
-        const annual = Number(selected.dataset.yearly);
-        set("yearly", format.format(paid ? annual : 0));
         set("plan", paid ? "Pro" : "Free");
         set("price", format.format(paid ? price : 0));
         [...table.rows].forEach((row, i) => {
           row.classList.toggle("chosen", i === Number(paid));
           row.cells[2].querySelector("span").textContent = format.format(i ? price : 0);
-          row.cells[3].querySelector("span").textContent = format.format(i ? annual : 0);
         });
       }
     }

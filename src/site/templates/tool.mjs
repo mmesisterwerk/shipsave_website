@@ -1,6 +1,6 @@
 import { e, blocks } from "./html.mjs";
 import { libraryNav } from "../content/library-nav.mjs";
-import { planBenefits, prices, yearlyPrice } from "../content/prices.mjs";
+import { planBenefits, prices } from "../content/prices.mjs";
 import { comparison } from "../content/comparisons.mjs";
 
 export function csvAttributes(r, t) {
@@ -129,20 +129,19 @@ export function renderTool(lang, key) {
         `<label>${e(t.currency)}<select name="currency">${Object.entries(prices)
           .map(
             ([code, n]) =>
-              `<option value="${code}" data-price="${n}" data-yearly="${yearlyPrice(n)}"${h.currency === code ? " selected" : ""}>${code}</option>`,
+              `<option value="${code}" data-price="${n}"${h.currency === code ? " selected" : ""}>${code}</option>`,
           )
           .join("")}</select></label>`;
-      results = line("plan", "DealDuo") + line("price", t.billing) + line("yearly", t.yearly);
+      results = line("plan", "DealDuo") + line("price", t.billing);
       note = t.priceNote;
       extra = blocks([
         {
           table: {
-            head: ["DealDuo", t.features, t.billing, t.yearly],
+            head: ["DealDuo", t.features, t.billing],
             rows: ["Free", "Pro"].map((plan, i) => [
               plan,
               planBenefits(t, plan).join("\n"),
               format.format(i ? prices[h.currency] : 0),
-              format.format(i ? yearlyPrice(prices[h.currency]) : 0),
             ]),
           },
         },

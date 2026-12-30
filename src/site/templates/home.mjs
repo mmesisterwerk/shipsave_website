@@ -3,7 +3,7 @@ import { icons } from "./icons.mjs";
 import { guideCard } from "./guide.mjs";
 import { install } from "./launch.mjs";
 import { csvAttributes } from "./tool.mjs";
-import { planBenefits, prices, yearlyPrice } from "../content/prices.mjs";
+import { planBenefits, prices } from "../content/prices.mjs";
 
 function checkout({ home: h, product: t }) {
   const money = (n) => new Intl.NumberFormat(h.locale, { style: "currency", currency: h.currency }).format(n);
@@ -88,7 +88,7 @@ function plans(ctx) {
         <select id="currency">${Object.entries(prices)
           .map(
             ([code, n]) =>
-              `<option value="${code}" data-price="${n}" data-yearly="${yearlyPrice(n)}" ${code === h.currency ? "selected" : ""}>${code}</option>`,
+              `<option value="${code}" data-price="${n}" ${code === h.currency ? "selected" : ""}>${code}</option>`,
           )
           .join("")}</select>
       </label>
@@ -96,11 +96,8 @@ function plans(ctx) {
     <div class="pricing-grid">${["Free", "Pro"]
       .map(
         (plan, i) => `<article class="pricing-card ${i ? "pricing-card--highlight" : ""}">
-      <h3>${plan}</h3>
-      <div class="pricing-options" aria-live="polite">
-        <div><span class="pricing-price" data-plan="${plan}">${price(i ? prices[h.currency] : 0)}</span>${e(t.billing)}</div>
-        ${i ? `<div><span class="pricing-price" data-yearly-price>${price(yearlyPrice(prices[h.currency]))}</span>${e(t.yearly)}</div>` : ""}
-      </div>
+      <h3>${plan}</h3><div class="pricing-price" aria-live="polite" data-plan="${plan}">${price(i ? prices[h.currency] : 0)}</div>
+      <p>${e(t.billing)}</p>
       <ul class="pricing-features">${planBenefits(t, plan).map((text) => `<li>${icons.check}<span>${e(text)}</span></li>`).join("")}</ul>
       ${i && !siteConfig.appStoreUrl ? `<a class="button button-primary" href="#check" data-batch>${e(t.batch)} · Demo ${icons.arrow}</a>` : install(ctx, i ? "button-primary" : "button-secondary")}
     </article>`,
