@@ -191,7 +191,7 @@ test("Changing only the listing URL activates the install path and published pri
         assert.ok(html.includes("data-batch"));
       }else{
         assert.equal(app.installUrl,appStoreUrl);
-        assert.deepEqual(app.offers.map(o=>o.price),[0,prices[lang.home.currency]]);
+        assert.deepEqual(app.offers.map(o=>o.price),[0,prices[lang.home.currency],Number((prices[lang.home.currency]*10).toFixed(2))]);
         assert.ok(!html.includes(e(lang.product.launch)));
         assert.ok(!html.includes("install-dialog"));
         assert.ok(html.includes(e(lang.product.install)));

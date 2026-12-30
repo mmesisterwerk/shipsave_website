@@ -2,7 +2,7 @@ import { merchantLinks } from "./merchant.mjs";
 import { libraryNav } from "../content/library-nav.mjs";
 import { e, jsonLd } from "./html.mjs";
 import { install } from "./launch.mjs";
-import {prices} from "../content/prices.mjs";
+import {prices, yearlyPrice} from "../content/prices.mjs";
 import { icons } from "./icons.mjs";
 
 function languageSwitcher({ lang, langs, page }) {
@@ -75,7 +75,10 @@ export function renderLayout({ siteConfig, lang, langs, page, body, assetVersion
     app.featureList = lang.home.features;
     if(siteConfig.appStoreUrl){
       app.installUrl=siteConfig.appStoreUrl;
-      app.offers=["Free","Pro"].map((name,i)=>({"@type":"Offer",name,price:i?prices[lang.home.currency]:0,priceCurrency:lang.home.currency,url:siteConfig.appStoreUrl}));
+      app.offers=[0,prices[lang.home.currency],yearlyPrice(prices[lang.home.currency])].map((price,i)=>({
+        "@type":"Offer",name:i?"Pro":"Free",price,priceCurrency:lang.home.currency,url:siteConfig.appStoreUrl,
+        ...(i ? {priceSpecification:{"@type":"UnitPriceSpecification",price,priceCurrency:lang.home.currency,billingDuration:i===2?"P1Y":"P30D"}} : {})
+      }));
     }
     app.mainEntityOfPage = {"@id": webPage["@id"]};
     webPage.mainEntity = {"@id": app["@id"]};

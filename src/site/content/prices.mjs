@@ -32,3 +32,7 @@ export const prices = {
   "THB": 144.99,
   "TWD": 140.99
 };
+
+export function yearlyPrice(monthly) {
+  return Math.round(monthly * 100) / 10;
+}

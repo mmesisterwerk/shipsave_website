@@ -52,10 +52,16 @@ try {
       }
       for (const [currency, price] of Object.entries(prices)) {
         await page.selectOption(home ? "#currency" : "[name=currency]", currency);
-        const values = await page.locator(home ? "[data-plan]" : ".tool-comparison tbody td:last-child span").allTextContents();
+        const values = await page.locator(home ? "[data-plan]" : ".tool-comparison tbody td:nth-child(3) span").allTextContents();
         const fmt = new Intl.NumberFormat(locale, { style: "currency", currency });
         assert.deepEqual(values, [fmt.format(0), fmt.format(price)], path + currency);
-        if (!home) assert.equal(await page.textContent("[data-value=price]"), values[1]);
+        const year = fmt.format(price * 10);
+        if (home) assert.equal(await page.textContent("[data-yearly-price]"), year);
+        else {
+          assert.equal(await page.textContent("[data-value=price]"), values[1]);
+          assert.equal(await page.textContent("[data-value=yearly]"), year);
+          assert.deepEqual(await page.locator(".tool-comparison tbody td:last-child span").allTextContents(), [fmt.format(0),year]);
+        }
       }
     }
     console.log(lang, "11 plan choices, 26 currencies on both pages, 3 widths passed");

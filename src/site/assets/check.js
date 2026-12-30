@@ -164,6 +164,7 @@
   const picker = id("currency");
   function setPrice() {
     const format = new Intl.NumberFormat(locale, { style: "currency", currency: picker.value });
+    document.querySelector("[data-yearly-price]").textContent = format.format(Number(picker.selectedOptions[0].dataset.yearly));
     document.querySelector("[data-plan=Free]").textContent = format.format(0);
     document.querySelector("[data-plan=Pro]").textContent = format.format(
       Number(picker.selectedOptions[0].dataset.price),
