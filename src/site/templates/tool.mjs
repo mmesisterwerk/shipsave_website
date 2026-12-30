@@ -133,7 +133,7 @@ export function renderTool(lang, key) {
           )
           .join("")}</select></label>`;
       results = line("plan", "DealDuo") + line("price", t.billing) + line("yearly", t.yearly);
-      note = t.saving + " " + t.priceNote;
+      note = t.priceNote;
       extra = blocks([
         {
           table: {

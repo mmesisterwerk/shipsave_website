@@ -96,9 +96,11 @@ function plans(ctx) {
     <div class="pricing-grid">${["Free", "Pro"]
       .map(
         (plan, i) => `<article class="pricing-card ${i ? "pricing-card--highlight" : ""}">
-      <h3>${plan}</h3><div class="pricing-price" aria-live="polite" data-plan="${plan}">${price(i ? prices[h.currency] : 0)}</div>
-      <p>${e(t.billing)}</p>
-      ${i ? `<p class="annual-offer"><strong aria-live="polite" data-yearly-price>${price(yearlyPrice(prices[h.currency]))}</strong> ${e(t.yearly)}<br>${e(t.saving)}</p>` : ""}
+      <h3>${plan}</h3>
+      <div class="pricing-options" aria-live="polite">
+        <div><span class="pricing-price" data-plan="${plan}">${price(i ? prices[h.currency] : 0)}</span>${e(t.billing)}</div>
+        ${i ? `<div><span class="pricing-price" data-yearly-price>${price(yearlyPrice(prices[h.currency]))}</span>${e(t.yearly)}</div>` : ""}
+      </div>
       <ul class="pricing-features">${planBenefits(t, plan).map((text) => `<li>${icons.check}<span>${e(text)}</span></li>`).join("")}</ul>
       ${i && !siteConfig.appStoreUrl ? `<a class="button button-primary" href="#check" data-batch>${e(t.batch)} · Demo ${icons.arrow}</a>` : install(ctx, i ? "button-primary" : "button-secondary")}
     </article>`,
