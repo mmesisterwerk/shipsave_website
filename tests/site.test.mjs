@@ -135,8 +135,11 @@ test("Every contact, imprint and privacy page has one encoded, usable email link
 
 test("Demo, gallery, prices and installation are consistent in every locale", () => {
   assert.equal(Object.keys(prices).length,26);
-  for (const currency of ["EUR","USD","CHF","GBP"]) assert.equal(prices[currency],4.99);
-  assert.equal(prices.CAD,7.99);
+  for (const currency of ["EUR","USD","CHF","GBP"]) assert.equal(prices[currency],3.99);
+  assert.equal(prices.CAD,5.99);
+  assert.equal(prices.PLN,17.99);
+  assert.equal(prices.JPY,699);
+  assert.equal(prices.KRW,5699);
   for (const code of manifest.languages) {
     const home = pages.get("/"+code+"/");
     for (const id of ["demo-mode","calculator","series","currency","export","filter","before-after"]) {
