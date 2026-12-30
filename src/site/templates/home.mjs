@@ -143,14 +143,14 @@ export function renderHome(ctx) {
     <div class="faq-list">${h.faq.items.map((f, i) => `<details class="faq-item" name="faq" id="faq-${i + 1}"><summary><span>${e(f.q)}</span><span class="faq-chevron" aria-hidden="true"></span></summary><div class="faq-answer">${blocks([f.a])}</div></details>`).join("")}</div>
     <p class="help-links">${lang.resources ? `<a href="${paths.hub}">${e(lang.resources.hub)}</a> · ` : ""}<a href="${paths.help}">${e(t.support)}</a> · <a href="${paths.updates}">${e(t.updates)}</a></p>
   </div></section>
-  <section class="section home-library"><div class="container"><div class="section-head"><h2>${e(ui.guidesLabel)}</h2></div>
-    <ul class="guide-grid">${["code", "bulk", "products"].map((k) => guideCard(guide(k), lang)).join("")}</ul>
-    <a class="all-guides" href="${paths.guides}">${e(ui.allGuidesLabel)} ${icons.arrow}</a></div>
-  </section>
   <section id="installation" class="section section-cta"><div class="container">
     <div class="cta-card"><h2>${e(t.go)}</h2><p>${e(siteConfig.appStoreUrl ? t.live : t.launch)}</p>
       <div class="cta-actions">${siteConfig.appStoreUrl ? install(ctx, "button-light button-lg") : `<a class="button button-light button-lg" href="#check">${e(t.demo)}</a>`}</div>
     </div>
     <ul class="hero-trust">${[t.trust1, t.trust2, t.trust3].map((v) => `<li>${icons.check}${e(v)}</li>`).join("")}</ul>
-  </div></section>`;
+  </div></section>
+  <section class="section home-library"><div class="container"><div class="section-head"><h2>${e(ui.guidesLabel)}</h2></div>
+    <ul class="guide-grid">${["code", "bulk", "products"].map((k) => guideCard(guide(k), lang)).join("")}</ul>
+    <a class="all-guides" href="${paths.guides}">${e(ui.allGuidesLabel)} ${icons.arrow}</a></div>
+  </section>`;
 }
