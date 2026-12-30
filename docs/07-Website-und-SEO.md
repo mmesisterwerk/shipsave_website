@@ -4,10 +4,10 @@
 
 ## 1. Stand vor dem Start
 
-Die Website unter `deal-duo.com` wird als eigenständiges Cloudflare-Projekt gebaut. Jede der acht Sprachfassungen enthält eine Startseite, eine Ratgeberübersicht mit 16 Artikeln, Hilfe, Neuigkeiten, Kontakt, Impressum und Datenschutz. Hinzu kommen pro Sprache neun Landingpages mit einer gemeinsamen Übersicht, fünf Testberichte auf einer Seite und die Anbieter- und Methodikseite. Der statische Build enthält 281 HTML-Seiten einschließlich der Fehlerseite. In der Sitemap stehen 264 URLs und 128 Artikelbilder.
+Die Website unter `deal-duo.com` wird als eigenständiges Cloudflare-Projekt gebaut. Jede der acht Sprachfassungen enthält eine Startseite, eine Ratgeberübersicht mit 17 Artikeln, Hilfe, Neuigkeiten, Kontakt, Impressum und Datenschutz. Hinzu kommen pro Sprache neun Landingpages mit einer gemeinsamen Übersicht, fünf Testberichte auf einer Seite und die Anbieter- und Methodikseite. Der statische Build enthält 293 HTML-Seiten einschließlich der Fehlerseite. In der Sitemap stehen 272 URLs und 136 Artikelbilder.
 
 - Auf der Startseite lassen sich ein Kauf mit und ohne DUO10 sowie Einzelcode, Kombicode und Codeserie vergleichen. Alle Beispielwerte und Downloads entstehen im Browser. Die zwei App-Ansichten pro Sprache stammen aus dem Editor mit synthetischen Testdaten.
-- Die Startseite verlinkt direkt drei Ratgeber. Die Bibliothek gruppiert alle 16 nach Einstieg, Serien & Kampagnen, Bedingungen und Versand & Checkout. Die Suche kombiniert Begriffe mit einem Themenfilter. Die vier Gruppen sind per URL-Fragment direkt verlinkbar. Die zehn neuen Themen decken Sammelerstellung, CSV, Produkte und Kollektionen, Newsletter, Einzelkunden, Einlöselimits, Creator, Zeitplanung, Fehlerdiagnose und Kombinationen ab.
+- Die Startseite verlinkt direkt drei Ratgeber. Die Bibliothek gruppiert alle 17 nach Einstieg, Serien & Kampagnen, Bedingungen und Versand & Checkout. Die Suche kombiniert Begriffe mit einem Themenfilter. Die vier Gruppen sind per URL-Fragment direkt verlinkbar. Die Kampagnenartikel verknüpfen die Erstellung, den Newsletter-Versand und die Auswertung. Der Einlösequoten-Rechner verarbeitet Eingaben ausschließlich im Browser. Der CSV-Download enthält feste Beispieldaten. Die weiteren Themen decken Sammelerstellung, CSV, Produkte und Kollektionen, Newsletter, Einzelkunden, Einlöselimits, Creator, Zeitplanung, Fehlerdiagnose und Kombinationen ab.
 - Die Hilfe und die Neuigkeiten sind unter `/de/hilfe/` und `/de/neuigkeiten/` erreichbar. Der Sprachwechsel führt jeweils zur entsprechenden Seite. Die bisherigen Ratgeber-URLs bleiben erhalten.
 
 ### Werkzeuge und Testberichte
@@ -39,11 +39,11 @@ Der Ratgeber sollte die Frage sofort beantworten, auch wenn der Leser am Ende ke
 
 ### Ratgeber pflegen
 
-Die Hilfe bietet zwölf aufklappbare Kurzantworten mit Titelbildern. Jeder Eintrag führt zum ausführlichen Ratgeber. Alle 16 Ratgeber sind zusätzlich über die Themenübersicht erreichbar. Die Artikel enthalten einen Einstieg, eine Prüfliste, einen konkreten Fall mit Tabelle, eine vergrößerbare Abbildung, vier individuelle Fragen, drei Verweise im Artikel, Quellen und zwei inhaltlich passende Folgethemen.
+Die Hilfe bietet zwölf aufklappbare Kurzantworten mit Titelbildern. Jeder Eintrag führt zum ausführlichen Ratgeber. Alle 17 Ratgeber sind zusätzlich über die Themenübersicht erreichbar. Die Artikel enthalten einen Einstieg, eine Prüfliste, einen konkreten Fall mit Tabelle, vier individuelle Fragen, drei Verweise im Artikel, Quellen und zwei inhaltlich passende Folgethemen.
 
 - Direkte Verweise in `practice.mjs` verwenden den sprachunabhängigen Schlüssel, etwa `[CSV-Export](guide:csv)`. Der Build setzt die jeweilige lokale Adresse ein. Beim Ändern der Titel in `topics.mjs` vorab den bisherigen Slug sichern.
 - Messwerte in `comparisons.mjs` und den dazugehörenden Absätzen stammen aus den Testshop-Protokollen vom 28.12.2026 im separaten App-Projekt (Dokumente 10, 12 und 14). Nur nachgewiesene Fälle als Test markieren. Beispiele sind getrennt ausgewiesen. Beträge in der ursprünglichen Währung lassen und nur die Schreibweise lokalisieren. Keine Kunden-, Shop- oder Bestellkennungen übernehmen.
-- Bei redaktionellen Änderungen das Änderungsdatum in `walkthrough.mjs` für die betroffenen Artikel pflegen. Die aktuelle Überarbeitung betrifft alle 16 Themen. Bei Einzeländerungen das Datum je Schlüssel hinterlegen. Ein reiner Build verändert das Datum nicht.
+- Bei redaktionellen Änderungen das Änderungsdatum in `walkthrough.mjs` für die betroffenen Artikel pflegen. Für die drei Kampagnenartikel gilt das eigene Änderungsdatum in `content/campaigns.mjs`. Bei Einzeländerungen das Datum je Schlüssel hinterlegen. Ein reiner Build verändert das Datum nicht.
 - Vor der Veröffentlichung den Sprachwechsel, beide Bilder, die Sprungmarken und den Weg von der Hilfe zur Demo prüfen. Die automatisierten Tests gleichen Bilder, Datumsangaben, Sprachverweise und Seiten mit der Sitemap ab.
 
 ## 4. Technische Abnahme

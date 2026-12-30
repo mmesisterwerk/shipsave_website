@@ -1646,6 +1646,36 @@ code {
   text-align: right;
 }
 
+/* Optional redemption calculator in the discount reporting guides. */
+.redemption {
+  margin-block: 1.5rem;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--bg-alt);
+}
+.guide-body .redemption h3 { margin-top: 0 }
+.redemption-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 1rem;
+  margin-block: 1.2rem;
+}
+.redemption-grid label { display: grid; align-content: space-between; gap: .4rem; font-size: .94rem }
+.redemption-grid input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: .6rem;
+  background: var(--surface);
+  color: var(--text);
+  padding: .65rem;
+  font: inherit;
+  font-size: 1rem;
+}
+.redemption-grid output { color: var(--deep-3); font-size: 1.3rem; font-weight: 700 }
+.redemption [role=alert] { color: #962e20; font-size: .94rem }
+
 .guide-body h2 {
   font-size: clamp(1.45rem, 1.1rem + 1.2vw, 1.9rem);
   margin-top: 2.5rem;

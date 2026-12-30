@@ -27,7 +27,7 @@ test("Routes, assets and sitemap match this build", () => {
   assert.equal(config.routes[0].pattern,new URL(origin).hostname);
   assert.deepEqual(manifest.languages,["en","de","nl","es","fr","pl","it","pt"]);
   assert.ok(read("/robots.txt").includes(origin+"/sitemap.xml"));
-  assert.equal(pages.size,285);
+  assert.equal(pages.size,293);
   assert.ok(!existsSync("dist/brand"));
   assert.deepEqual(readFileSync("dist/favicon.ico"),readFileSync("brand/ship-save-favicon.ico"));
   for (const [path,html] of pages) {
@@ -63,9 +63,9 @@ for (const [path,html] of pages) test(path+" metadata, language pairs and links"
 
 test("Guide library, sources, images and application identity match visible content", () => {
   const sitemap = read("/sitemap.xml");
-  assert.equal(new Set(manifest.sitemapEntries).size,264);
-  assert.equal((sitemap.match(/<loc>/g)||[]).length,264);
-  assert.equal((sitemap.match(/<image:image>/g)||[]).length,128);
+  assert.equal(new Set(manifest.sitemapEntries).size,272);
+  assert.equal((sitemap.match(/<loc>/g)||[]).length,272);
+  assert.equal((sitemap.match(/<image:image>/g)||[]).length,136);
   const titles = new Set();
   for (const lang of manifest.languages) {
     const articles = [];
@@ -88,8 +88,8 @@ test("Guide library, sources, images and application identity match visible cont
       assert.ok(sitemap.includes("<image:loc>"+article.image.url+"</image:loc>"));
       articles.push(article.image.url);
     }
-    assert.equal(articles.length,16);
-    assert.equal(new Set(articles).size,16);
+    assert.equal(articles.length,17);
+    assert.equal(new Set(articles).size,17);
   }
 });
 
@@ -202,8 +202,8 @@ const sitemapRecords = [...read("/sitemap.xml").matchAll(/<url>([\s\S]*?)<\/url>
 const sitemapByUrl = new Map(sitemapRecords.map(record=>[record.match(/<loc>(.*?)<\/loc>/)[1], record]));
 test("Sitemap contains all eight guide collections, translations and original covers",()=>{
   assert.equal(sitemapByUrl.size,sitemapRecords.length);
-  assert.equal(sitemapByUrl.size,264);
-  assert.equal(sitemapRecords.filter(x=>x.includes("<image:loc>")).length,128);
+  assert.equal(sitemapByUrl.size,272);
+  assert.equal(sitemapRecords.filter(x=>x.includes("<image:loc>")).length,136);
 });
 for (const code of siteConfig.languages) test(code+" guide navigation, examples and help remain usable without JavaScript",async()=>{
   const {default:lang}=await import("../src/site/content/"+code+"/index.mjs");
@@ -212,10 +212,10 @@ for (const code of siteConfig.languages) test(code+" guide navigation, examples 
   const index=pages.get(root);
   const help=pages.get(lang.paths.home+t.helpPath+"/");
   assert.equal(index.match(/class="library-group"/g)?.length,4);
-  assert.equal(index.match(/class="guide-card"/g)?.length,16);
+  assert.equal(index.match(/class="guide-card"/g)?.length,17);
   assert.equal(help.match(/<details><summary><img/g)?.length,12);
   const articles=[...pages.entries()].filter(([url])=>url.startsWith(root)&&url!==root);
-  assert.equal(articles.length,16);
+  assert.equal(articles.length,17);
   for (const [url,html] of articles) {
     const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
     const article=graph.find(x=>x["@type"]==="Article");
@@ -227,7 +227,11 @@ for (const code of siteConfig.languages) test(code+" guide navigation, examples 
     const cover='src="'+new URL(article.image.url).pathname+'"';
     assert.ok(html.includes(cover)&&index.includes(cover),url);
     assert.ok(index.includes('href="'+url+'"'),url);
-    assert.match(html,new RegExp('class="walkthrough"><a data-zoom href="/assets/app/'+code+'-(editor|series).webp"'));
+    if (/\/(bulk|newsletter|report)\.webp$/.test(article.image.url)) {
+      assert.doesNotMatch(html, /class="walkthrough"|\/assets\/app\/|\(guide:\w+\)/, url);
+    } else {
+      assert.match(html,new RegExp('class="walkthrough"><a data-zoom href="/assets/app/'+code+'-(editor|series).webp"'));
+    }
     assert.equal(html.match(/<details class="faq-item">/g)?.length,4,url);
     assert.ok(html.includes('<td data-label=')&&html.includes('<th scope="row">'),url);
     for(const id of ["case","editor","checklist","faq"]) {
@@ -282,7 +286,7 @@ for(const code of manifest.languages) test(code+" guide questions, checkout repo
     }
     for(const [,asset] of html.matchAll(/(\/assets\/thumbs\/[\w-]+\.webp) \d+w/g))assert.ok(existsSync("dist"+asset),asset);
   }
-  assert.equal(questions.size,64);
+  assert.equal(questions.size,68);
   const hub=pages.get(paths.hub),tests=pages.get(paths.tests),about=pages.get(paths.about);
   assert.ok(about.includes('"@type":"AboutPage"') && about.includes(e(r.methodText)));
   assert.doesNotMatch(about,/<a [^>]+><\/a>/);
@@ -349,6 +353,58 @@ test("Linked app documents preserve version, provider details and in-app accepta
       assert.match(decoded,/Zustimmen und starten|Accept and start/);
       assert.match(decoded,/keinen Vertrag|does not form a contract/);
       assert.equal(html.match(/<h2 [^>]+>(Anlage|Annex) [A-D]/g).length,4);
+    }
+  }
+});
+
+test("German campaign guides preserve existing URLs and link to each other", () => {
+  const root = "/de/ratgeber/";
+  const paths = [
+    "1000-individuelle-shopify-rabattcodes-erstellen",
+    "individuelle-shopify-codes-fur-den-newsletter",
+    "shopify-rabattcodes-auswerten",
+  ].map((slug) => root + slug + "/");
+  for (const path of paths) {
+    const body = pages.get(path).split('class="guide-body"')[1].split('id="faq"')[0];
+    for (const other of paths) {
+      if (other !== path) assert.ok(body.includes('href="' + other + '"'), path + " -> " + other);
+    }
+  }
+  assert.ok(pages.get(paths[0]).includes("Shopify Bulk Codes"));
+  assert.ok(pages.get(paths[1]).includes("45 ÷ 450 = 10 %"));
+  assert.ok(pages.get(paths[2]).includes("240 € ÷ 3 = 80 €"));
+});
+
+for (const code of manifest.languages) test(code + " full campaign guides and daily sample", async () => {
+  const {default: lang} = await import("../src/site/content/" + code + "/index.mjs");
+  const {default: articles} = await import("../src/site/content/" + code + "/campaigns.mjs");
+  const guides = [...pages].filter(([url, html]) =>
+    url.startsWith(lang.paths.guides) && /property="og:image" content="[^"]+\/guides\/(report|newsletter|bulk)\.webp"/.test(html)
+  );
+  assert.equal(guides.length, 3);
+  for (const [url, html] of guides) {
+    const key = html.match(/property="og:image" content="[^"]+\/guides\/(\w+)\.webp"/)[1];
+    const body = html.split('class="guide-body"')[1].split('id="faq"')[0];
+    assert.ok(html.includes("<h1>" + e(articles[key].title) + "</h1>"), url);
+    for (const [other] of guides) {
+      if (url !== other) assert.ok(body.includes('href="' + other + '"'), url + " -> " + other);
+    }
+    assert.ok(body.includes('id="' + {bulk:"followup", newsletter:"measure", report:"rates"}[key] + '"'));
+    assert.equal(body.includes("data-redemption"), key === "report");
+    if (key === "report") {
+      const file = "/assets/discount-report-" + code + ".csv";
+      assert.ok(body.includes('download href="' + file + '"'));
+      assert.ok(html.includes('src="/assets/redemption.js?v='));
+      const [header, ...rows] = read(file).trim().split(/\r?\n/);
+      assert.ok(articles.report.calculator.columns.every((name) => header.includes(name)));
+      assert.equal(rows.length, 2);
+      const totals = [0, 0, 0, 0, 0];
+      for (const row of rows) {
+        row.replaceAll('"', '').split(",").slice(1).forEach((value, i) => {
+          totals[i] += Math.round(Number(value) * (i === 0 ? 1 : 100));
+        });
+      }
+      assert.deepEqual(totals, [3, 24000, 3000, 1470, 3000]);
     }
   }
 });

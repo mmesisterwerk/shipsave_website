@@ -1,3 +1,4 @@
+import { campaignGuides } from "./campaigns.mjs";
 import { slugify } from "../templates/html.mjs";
 
 const labels = {
@@ -37,7 +38,7 @@ const topics = [
 export function extraGuides(lang, product, articles) {
   if (Object.keys(articles).length !== topics.length) throw Error("Incomplete guide set for " + lang.code);
   const [steps, example, tip] = labels[lang.code];
-  return topics.map(([key, label, source, demo]) => {
+  const guides = topics.map(([key, label, source, demo]) => {
     const {
       title,
       intro,
@@ -70,4 +71,5 @@ export function extraGuides(lang, product, articles) {
       sources: [{ label: "Shopify · " + kicker, href: refs[source] }],
     };
   });
+  return campaignGuides(lang, product, guides);
 }

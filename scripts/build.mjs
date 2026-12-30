@@ -155,11 +155,22 @@ async function main() {
         body: renderGuideIndex(ctx),
       });
       written.push(await writePage(lang.paths.guides, html));
-      sitemap.push({ loc: lang.paths.guides, lastmod:revised, alternates, priority: "0.8", changefreq: "monthly" });
+      sitemap.push({ loc: lang.paths.guides, lastmod: lang.guides.map((g) => g.dateModified || g.datePublished).sort().at(-1), alternates, priority: "0.8", changefreq: "monthly" });
     }
 
     // Guides
     for (const guide of lang.guides) {
+      if (guide.calculator) {
+        // Synthetic example from the article, grouped by the original order date.
+        const header = guide.calculator.columns.map((name, i) => i < 2 ? name : name + " (EUR)");
+        const rows = [
+          header,
+          ["2026-12-18", "2", "132.00", "18.00", "9.80", "30.00"],
+          ["2026-12-19", "1", "108.00", "12.00", "4.90", "0.00"],
+        ];
+        const csv = rows.map((row) => row.map((field) => '"' + field.replaceAll('"', '""') + '"').join(",")).join("\r\n");
+        await writeFile(path.join(DIST, "assets", "discount-report-" + lang.code + ".csv"), "\ufeff" + csv + "\r\n");
+      }
       const guidePath = `${lang.paths.guides}${guide.slug}/`;
       const alternates = alternatesFor(langs, (l) => {
         const g = l.guides.find((x) => x.key === guide.key);

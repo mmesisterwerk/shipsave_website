@@ -60,7 +60,7 @@ export function renderGuideIndex({ lang }) {
         ${n.topics
           .map(
             ({ id, name, items }) => `<section class="library-group" data-topic="${id}"><h2>${e(name)}</h2>
-          <ul class="guide-grid">${items.map((g) => guideCard(g, lang, { priority:g.key==="code", tags: [name, { bulk: "1000 bulk CSV", csv: "export UTF-8", help: "DHL Paket", code: n.tags, express: "Express", link: "URL redirect", newsletter: "E-Mail Email", welcome: "number_of_orders" }[g.key] || "", ...g.sections.map((s) => s.title), ...g.questions.map((q) => q.q)].join(" ") })).join("")}</ul>
+          <ul class="guide-grid">${items.map((g) => guideCard(g, lang, { priority:g.key==="code", tags: [name, { bulk: "1000 bulk CSV", report: "analytics report tracking refund", csv: "export UTF-8", help: "DHL Paket", code: n.tags, express: "Express", link: "URL redirect", newsletter: "E-Mail Email", welcome: "number_of_orders" }[g.key] || "", ...g.sections.map((s) => s.title), ...g.questions.map((q) => q.q)].join(" ") })).join("")}</ul>
         </section>`,
           )
           .join("")}
@@ -74,6 +74,25 @@ export function renderGuideIndex({ lang }) {
       </div>
     </section>
 `;
+}
+
+function redemptionCalculator(t) {
+  const ids = ["created", "issued", "redeemed"];
+  return `<div class="redemption" data-redemption hidden>
+    <h3>${e(t.title)}</h3>
+    <div class="redemption-grid">
+      ${t.labels.map((label, i) => `<label>${e(label)}
+        <input id="${ids[i]}" type="number" inputmode="numeric" min="0" step="1" value="${[10, 6, 3][i]}">
+      </label>`).join("")}
+    </div>
+    <p role="alert" hidden>${e(t.error)}</p>
+    <div class="redemption-grid">
+      ${t.results.map((label, i) => `<label>${e(label)}
+        <output for="${["created redeemed", "issued redeemed", "created issued"][i]}"></output>
+      </label>`).join("")}
+    </div>
+    <button class="button button-secondary" type="button">${e(t.reset)}</button>
+  </div>`;
 }
 
 export function renderGuide({ siteConfig, lang, guide, guidePath }) {
@@ -96,10 +115,11 @@ export function renderGuide({ siteConfig, lang, guide, guidePath }) {
     margin: ["express", "code"],
     welcome: ["newsletter", "link"],
     link: ["welcome", "help"],
-    bulk: ["csv", "limits"],
+    bulk: ["csv", "report"],
     csv: ["bulk", "newsletter"],
     products: ["express", "customers"],
-    newsletter: ["bulk", "link"],
+    newsletter: ["report", "bulk"],
+    report: ["newsletter", "bulk"],
     customers: ["limits", "products"],
     limits: ["customers", "bulk"],
     creator: ["schedule", "csv"],
@@ -111,7 +131,7 @@ export function renderGuide({ siteConfig, lang, guide, guidePath }) {
 
   const r = lang.resources;
   const tools = {code:"combo",help:"combo",express:"combo",margin:"shipping",welcome:"generator",
-    link:"generator",bulk:"bulk",csv:"csv",products:"products",newsletter:"newsletter",customers:"products",
+    link:"generator",bulk:"bulk",csv:"csv",products:"products",newsletter:"newsletter",report:"plans",customers:"products",
     limits:"plans",creator:"bulk",schedule:"plans",debug:"compare",stack:"compare"};
   const reports = {code:"shipping",help:"shipping",express:"shipping",margin:"shipping",bulk:"bulk",
     csv:"bulk",products:"products",newsletter:"bulk",customers:"stack",limits:"limits",creator:"bulk",
@@ -168,6 +188,8 @@ export function renderGuide({ siteConfig, lang, guide, guidePath }) {
               : ""
           }
           ${blocks(s.body)}
+          ${guide.calculator && s.id === "rates" ? redemptionCalculator(guide.calculator) : ""}
+          ${guide.calculator && s.id === "editor" ? `<p><a download href="/assets/discount-report-${lang.code}.csv">${e(guide.calculator.download)}</a></p>` : ""}
           ${crossLinks[s.id] ? contextLink(crossLinks[s.id]) : ""}
         </section>`,
           )

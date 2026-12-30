@@ -68,10 +68,33 @@ function editorial(f, hints) {
   return notes;
 }
 
+function finalizeGuide(g, sections, sources, questions, demo) {
+  const wordCount = JSON.stringify([
+    g.intro,
+    g.summary,
+    sections.map((s) => [s.title, s.body]),
+    questions.map((x) => [x.q, x.a]),
+  ])
+    .replace(/\]\([^)]+\)/g, "")
+    .replace(/"(table|head|rows|h3|ol|ul|note)":/g, "")
+    .match(/[\p{L}\p{N}]+(?:[-.,’'][\p{L}\p{N}]+)*/gu)?.length;
+  return {
+    ...g,
+    sections,
+    sources,
+    questions,
+    demo,
+    wordCount,
+    readingMinutes: Math.max(1, Math.ceil(wordCount / 210)),
+    dateModified: g.dateModified || revised,
+  };
+}
+
 export function extended(lang, f, lessons, lists, hints, questionsByKey) {
   const n = libraryNav(lang);
   const notes = editorial(f, hints);
   const guides = lang.guides.map((g) => {
+    if (g.questions) return finalizeGuide(g, g.sections, g.sources, g.questions, g.demo);
     const [screenshot, demo, advice, reference] = plans[g.key];
     const p = lessons[g.key];
     const questions = [{ q: p.q, a: p.answer }, ...questionsByKey[g.key]];
@@ -133,25 +156,7 @@ export function extended(lang, f, lessons, lists, hints, questionsByKey) {
             manage: f.overview,
           }[reference],
       });
-    const wordCount = JSON.stringify([
-      g.intro,
-      g.summary,
-      sections.map((s) => [s.title, s.body]),
-      questions.map((x) => [x.q, x.a]),
-    ])
-      .replace(/\]\([^)]+\)/g, "")
-      .replace(/"(table|head|rows|h3|ol|ul|note)":/g, "")
-      .match(/[\p{L}\p{N}]+(?:[-.,’'][\p{L}\p{N}]+)*/gu)?.length;
-    return {
-      ...g,
-      sections,
-      sources,
-      questions,
-      demo,
-      wordCount,
-      readingMinutes: Math.max(1, Math.ceil(wordCount / 210)),
-      dateModified: revised,
-    };
+    return finalizeGuide(g, sections, sources, questions, demo);
   });
   return { ...lang, guides, fields: f };
 }

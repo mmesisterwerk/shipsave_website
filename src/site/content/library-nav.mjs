@@ -1,7 +1,7 @@
 // The same taxonomy drives navigation, the help index and structured data.
 export const groups = [
   ["start", ["code", "welcome", "link", "margin"]],
-  ["campaigns", ["bulk", "csv", "newsletter", "creator"]],
+  ["campaigns", ["bulk", "csv", "newsletter", "report", "creator"]],
   ["rules", ["products", "customers", "limits", "schedule"]],
   ["checkout", ["debug", "stack", "express", "help"]],
 ];

@@ -253,6 +253,7 @@ ${body}
     </dialog>`}
     <script src="/assets/main.js?v=${assetVersions["main.js"]}" defer></script>
     ${page.includeCheck || ["bulk","csv"].includes(page.tool) ? `<script src="/assets/export.js?v=${assetVersions["export.js"]}" defer></script>` : ""}
+    ${page.guide?.calculator ? `<script src="/assets/redemption.js?v=${assetVersions["redemption.js"]}" defer></script>` : ""}
     ${page.tool ? `<script src="/assets/tools.js?v=${assetVersions["tools.js"]}" defer></script>` : ""}
     ${collection || page.guide || page.key === "tests"?`<script src="/assets/library.js?v=${assetVersions["library.js"]}" defer></script>`:""}
     ${page.includeCheck ? `<script src="/assets/check.js?v=${assetVersions["check.js"]}" defer></script>` : ""}
