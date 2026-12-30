@@ -1,6 +1,6 @@
 # Terms of use and data processing agreement
 
-These terms cover DealDuo Free and Pro and include the data processing agreement (DPA) and Annexes A to D.
+By installing or using DealDuo, you accept these terms of use for your store, including the data processing agreement (DPA) and Annexes A to D.
 
 ## Terms of use for DealDuo
 
@@ -8,15 +8,19 @@ These terms cover DealDuo Free and Pro and include the data processing agreement
 
 **Service.** DealDuo lets you create, manage and analyse Shopify discounts. You decide which rules and audiences apply. Check discounts, shipping and dates before activation and keep a copy of the codes you distribute. You are responsible for making sure that staff use the app within their authority.
 
-**Fees and duration.** Accepting these terms does not incur a charge. Free costs nothing. Pro requires separate approval of the displayed price and billing period through Shopify. You can cancel Pro in DealDuo. Free limits apply at the end of the paid period. The preview shows which promotions this affects. Uninstalling the app ends use for this store. Outstanding payments and obligations to return and delete data remain in effect.
+**Fees and duration.** Free costs nothing. Pro requires separate approval of the displayed price and billing period through Shopify. You can cancel Pro in DealDuo. Free limits apply at the end of the paid period. The preview shows which promotions this affects. Uninstalling the app ends use for this store. Outstanding payments and obligations to return and delete data remain in effect.
 
-## Electronic acceptance for your store
+**Responsibility for the app.** We alone provide DealDuo and are responsible for its development, operation, marketing, distribution and support. We are solely responsible for any liability arising from access to or use of the app, including our access to, use, disclosure and storage of merchant data. Shopify is not liable for app faults or harm resulting from installation or use. Unless Shopify expressly states otherwise, Shopify cannot assist with installing or using DealDuo.
 
-The provider offers these terms, including the DPA below and Annexes A to D, for the store shown. When you first open the app in Shopify, review the documents and save a copy using your browser’s print feature if you wish. The German version governs.
+## How the agreement takes effect for your store
 
-Only a person authorised to represent the merchant and using the Shopify store owner account may accept. They confirm their authority and agreement to the terms, including the DPA, by selecting the checkbox and then choosing “Accept and start”. The agreement takes effect when the provider receives that declaration. The app displays the saved record. Installation, opening the app or a confirmation expressly marked as a test does not form a contract. No email is required.
+We offer these terms to the merchant operating the Shopify store. Read the terms and the DPA before installing or using DealDuo. You can save the complete document as a PDF using your browser’s print feature. The German version governs.
 
-Acceptance applies to this store and this version. Other authorised staff can then use the app. A new version of the terms or a new installation requires fresh acceptance. Until then, discount management and analytics remain unavailable. You can leave the app or uninstall it through Shopify. An agency acting as a processor must arrange a separate agreement with us before use.
+When you install or use DealDuo on behalf of the merchant, you accept these terms, including the DPA, as the merchant’s authorised representative. The agreement takes effect on installation or first deliberate use, provided the terms were available to you beforehand. No separate in-app confirmation is required. An automatic page load alone does not constitute acceptance.
+
+Only install or use DealDuo if you have authority to represent the merchant and agree to the terms. Otherwise, cancel installation or stop using the app and uninstall it through Shopify. Agencies acting as processors must arrange a separate agreement with us before use.
+
+These terms apply to the individual store. Existing agreements remain in effect until a new version is validly agreed. If you reinstall, the version made available before reinstallation applies.
 
 ## Data processing agreement under Article 28 GDPR
 
@@ -68,7 +72,7 @@ The processor makes available all information necessary to demonstrate complianc
 
 ## Annex A · Processing instructions
 
-**Purpose and scope.** For the store confirmed in the app, the processor sets up individual discounts and batches as selected by the merchant, manages conditions and redemptions, analyses orders and assists with troubleshooting and privacy requests. Processing occurs for enabled features on user input and orders, and periodically for statistics and subscription checks.
+**Purpose and scope.** For the relevant store, the processor sets up individual discounts and batches as selected by the merchant, manages conditions and redemptions, analyses orders and assists with troubleshooting and privacy requests. Processing occurs for enabled features on user input and orders, and periodically for statistics and subscription checks.
 
 **Operations.** Retrieval, search, display, matching, calculation, transfer to Shopify, storage, export, correction, restriction and deletion.
 
@@ -82,6 +86,7 @@ The processor makes available all information necessary to demonstrate complianc
 - Monitor availability and cleanup. Regularly check recovery and access controls and repeat after material changes. Document results and track remediation. Contain incidents, establish scope and impact and notify under section 6.
 - Process individual orders only for the duration of a report. Limit statistics to two sets of counters and up to 90 daily totals. Remove plan drafts 28 days after the last save, temporary plan change checks after one day and recovery data after no more than 90 days. Clear access logs within 29 days.
 - Remove encrypted case content on closure or within 28 days, reduced to 26 days for delayed store erasure notices. Remove support copies once no longer needed. Subject to section 7, earlier deletion obligations prevail for all data and copies. Delete within 30 days of uninstallation, the end of the purpose or a binding erasure request, whichever occurs first. Block normal access to backups and reapply deletions before reuse.
+- Encrypt temporary CSV files for large batches and schedule cleanup after 24 hours.
 
 ## Annex C · Providers and transfers
 

@@ -1,6 +1,7 @@
 import { e, inline, blocks } from "./html.mjs";
 import { icons } from "./icons.mjs";
 import { guideCard } from "./guide.mjs";
+import { installTerms } from "./merchant.mjs";
 import { install } from "./launch.mjs";
 import { csvAttributes } from "./tool.mjs";
 import { planBenefits, prices } from "../content/prices.mjs";
@@ -119,7 +120,7 @@ export function renderHome(ctx) {
         <p class="hero-headline">${inline(h.hero.title)}</p>
         <p class="lead">${e(lang.appDescription)}</p>
         <div class="hero-actions">${install(ctx, "button-primary button-lg")}<a class="button button-ghost button-lg" href="#check">${e(t.demo)}</a></div>
-        <p class="hero-status">${e(siteConfig.appStoreUrl ? t.live : ui.footerStatus)}</p>
+        ${siteConfig.appStoreUrl ? installTerms(lang.code) : `<p class="hero-status">${e(ui.footerStatus)}</p>`}
       </div>
       <div class="hero-visual" id="${ui.anchors.example}">${ui.anchors.example === "example" ? "" : '<span id="example"></span>'}${checkout(lang)}</div>
     </div>
@@ -145,6 +146,7 @@ export function renderHome(ctx) {
   </div></section>
   <section id="installation" class="section section-cta"><div class="container">
     <div class="cta-card"><h2>${e(t.go)}</h2><p>${e(siteConfig.appStoreUrl ? t.live : t.launch)}</p>
+      ${siteConfig.appStoreUrl ? installTerms(lang.code) : ""}
       <div class="cta-actions">${siteConfig.appStoreUrl ? install(ctx, "button-light button-lg") : `<a class="button button-light button-lg" href="#check">${e(t.demo)}</a>`}</div>
     </div>
     <ul class="hero-trust">${[t.trust1, t.trust2, t.trust3].map((v) => `<li>${icons.check}${e(v)}</li>`).join("")}</ul>

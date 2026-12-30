@@ -2824,3 +2824,6 @@ body:has(.tool-fields :is(input,select):focus) .mobile-sticky-cta { display: non
   body:has(.document-nav) .legal-section h2 { margin-top:1em; margin-bottom:.4em; }
   body:has(.agreement-request) .legal-section:last-child { break-inside:avoid; }
 }
+.install-terms, .cta-card .install-terms, #install-dialog .install-terms {font-size:.875rem;line-height:1.55;max-width:65ch;margin-block:.8rem}
+.install-terms a {color:inherit;text-decoration:underline;text-underline-offset:.18em}
+.cta-card .install-terms {margin-inline:auto}

@@ -199,6 +199,7 @@ test("Changing only the listing URL activates the install path and published pri
         assert.deepEqual(app.offers.map(o=>o.price),[0,prices[lang.home.currency]]);
         assert.ok(!html.includes(e(lang.product.launch)));
         assert.ok(!html.includes("install-dialog"));
+        assert.match(html,/class="install-terms"[^>]*>[^<]+<a href="\/(de\/auftragsverarbeitung|en\/data-processing-agreement)\//);
         assert.ok(html.includes(e(lang.product.install)));
         assert.equal(html.split('data-install href="'+appStoreUrl+'"').length-1,6);
       }
@@ -340,7 +341,7 @@ for (const code of siteConfig.languages) test(code+" pricing shows the same limi
   assert.ok(home.includes(e(t.freeA)));
 });
 
-test("Linked app documents preserve version, provider details and in-app acceptance", () => {
+test("Linked app documents preserve version, provider details and installation terms", () => {
   for (const [path,html] of pages) {
     if (path === "/404.html") continue;
     const links = [...merchantPages].filter(p=>p.startsWith(path.startsWith("/de/")?"/de/":"/en/"));
@@ -348,18 +349,19 @@ test("Linked app documents preserve version, provider details and in-app accepta
     for(const url of links) assert.ok(footer.includes('href="'+url+'"'),path);
     assert.ok(!html.includes("Cloudflare Germany GmbH"));
     if(!merchantPages.has(path)) continue;
-    assert.ok(html.includes('Version 1.1'));
-    assert.ok(html.includes('datetime="2026-12-29"'));
+    assert.ok(html.includes('Version 1.2'));
+    assert.ok(html.includes('datetime="2026-12-30"'));
     assert.doesNotMatch(html,/Arbeitsentwurf|Offen vor Veröffentlichung|Before publication|Draft for review|\bTODO\b/);
     const decoded = html.replace(/&#(\d+);/g, (_,n)=>String.fromCodePoint(Number(n)));
     const email = decoded.match(/href="(mailto:[^"]+\?subject=[^"]+)"/);
     assert.equal(email,null);
     assert.doesNotMatch(decoded, /DealDuo (?:AVV|DPA) 1[.]0|Prepare email|E-Mail vorbereiten/);
     if(path.endsWith("datenschutz/") || path.endsWith("privacy/")) {
-      assert.match(decoded,/Vertragsnachweis|Record of acceptance/);
+      assert.match(decoded,/Vertragsunterlagen|Agreement records/);
     } else {
-      assert.match(decoded,/Zustimmen und starten|Accept and start/);
-      assert.match(decoded,/keinen Vertrag|does not form a contract/);
+      assert.doesNotMatch(decoded,/Zustimmen und starten|Accept and start/);
+      assert.match(decoded,/Installation oder Nutzung|installing or using DealDuo/);
+      assert.match(decoded,/zuvor zugänglich|available to you beforehand/);
       assert.equal(html.match(/<h2 [^>]+>(Anlage|Annex) [A-D]/g).length,4);
     }
   }

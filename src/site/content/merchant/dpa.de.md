@@ -1,6 +1,6 @@
 # Nutzungsbedingungen und Auftragsverarbeitung
 
-Hier findest du die Bedingungen für DealDuo und die Vereinbarung zur Auftragsverarbeitung (AVV) mit den Anlagen A bis D. Sie gelten für Free und Pro.
+Mit der Installation oder Nutzung von DealDuo akzeptierst du für deinen Shop diese Nutzungsbedingungen einschließlich der Vereinbarung zur Auftragsverarbeitung (AVV) mit den Anlagen A bis D.
 
 ## Nutzungsbedingungen für DealDuo
 
@@ -8,15 +8,19 @@ Hier findest du die Bedingungen für DealDuo und die Vereinbarung zur Auftragsve
 
 **Leistung.** Mit DealDuo kannst du Rabattaktionen in Shopify erstellen, verwalten und auswerten. Du legst die Regeln und Zielgruppen fest. Prüfe Rabatt, Versand und Laufzeit vor der Freigabe und sichere ausgegebene Codes. Du bist dafür verantwortlich, dass deine Mitarbeitenden die App nur im Rahmen ihrer Befugnisse nutzen.
 
-**Preis und Laufzeit.** Die Bestätigung dieser Bedingungen löst keine Zahlung aus. Free ist kostenlos. Pro setzt eine separate Freigabe des angezeigten Preises und Abrechnungszeitraums über Shopify voraus. Du kannst Pro in DealDuo kündigen. Nach Ablauf der bezahlten Zeit gelten die Grenzen von Free. Die Vorschau zeigt dir, welche Aktionen betroffen sind. Mit der Deinstallation beendest du die Nutzung dieses Shops. Bereits entstandene Zahlungsansprüche und die Pflichten zur Rückgabe und Löschung bleiben bestehen.
+**Preis und Laufzeit.** Free ist kostenlos. Pro setzt eine separate Freigabe des angezeigten Preises und Abrechnungszeitraums über Shopify voraus. Du kannst Pro in DealDuo kündigen. Nach Ablauf der bezahlten Zeit gelten die Grenzen von Free. Die Vorschau zeigt dir, welche Aktionen betroffen sind. Mit der Deinstallation beendest du die Nutzung dieses Shops. Bereits entstandene Zahlungsansprüche und die Pflichten zur Rückgabe und Löschung bleiben bestehen.
 
-## Elektronischer Abschluss für deinen Shop
+**Verantwortung für die App.** Wir allein bieten DealDuo an und sind für Entwicklung, Bereitstellung, Vermarktung, Vertrieb und Support verantwortlich. Wir tragen die Verantwortung für Ansprüche aus dem Zugang zu DealDuo und seiner Nutzung, einschließlich unseres Zugriffs auf Händlerdaten sowie deren Verwendung, Weitergabe und Speicherung. Shopify haftet nicht für Fehler der App oder Schäden aus ihrer Installation oder Nutzung. Soweit Shopify nicht ausdrücklich etwas anderes angibt, bietet Shopify keine Hilfe bei der Installation oder Nutzung von DealDuo.
 
-Der Anbieter bietet diese Bedingungen einschließlich der folgenden AVV und der Anlagen A bis D für den angezeigten Shop an. Öffne beim ersten Start in Shopify die Dokumente und speichere bei Bedarf eine Kopie über die Druckfunktion deines Browsers. Die deutsche Fassung ist maßgeblich.
+## Vertragsschluss für deinen Shop
 
-Nur die für den Händler vertretungsberechtigte Person mit dem Shopify-Inhaberkonto darf die Erklärung abgeben. Sie bestätigt ihre Berechtigung und die Zustimmung zu diesen Bedingungen einschließlich AVV durch das Auswahlfeld und den anschließenden Klick auf „Zustimmen und starten“. Die Vereinbarung kommt zustande, wenn die Erklärung beim Anbieter eingeht. Die App zeigt den gespeicherten Stand an. Installation, bloßes Öffnen oder eine ausdrücklich als Test gekennzeichnete Bestätigung schließen keinen Vertrag. Eine E-Mail ist dafür nicht erforderlich.
+Unser Angebot richtet sich an den Händler, der den jeweiligen Shopify-Shop betreibt. Lies diese Bedingungen und die AVV vor der Installation oder Nutzung. Du kannst die gesamte Fassung über die Druckfunktion deines Browsers als PDF speichern. Maßgeblich ist die deutsche Fassung.
 
-Die Bestätigung gilt für diesen Shop und diese Fassung. Andere berechtigte Teammitglieder können die App danach nutzen. Mit einer neuen Vertragsfassung oder nach einer Neuinstallation ist eine erneute Bestätigung erforderlich. Ohne Bestätigung bleiben Rabattverwaltung und Auswertung gesperrt. Du kannst die App verlassen oder über Shopify deinstallieren. Ist eine Agentur selbst Auftragsverarbeiter, kläre die erforderliche gesonderte Vereinbarung vor dem Einsatz mit uns.
+Wenn du DealDuo für den Händler installierst oder nutzt, erklärst du als vertretungsberechtigte Person im Namen des Händlers die Annahme der bereitgestellten Bedingungen einschließlich AVV. Der Vertrag kommt bei der Installation oder mit der ersten bewussten Nutzung zustande, sofern dir die Bedingungen zuvor zugänglich waren. Eine gesonderte Bestätigung in der App entfällt. Ein automatischer Seitenaufruf allein ist keine Annahme.
+
+Installiere oder nutze DealDuo nur, wenn du den Händler vertreten darfst und mit den Bedingungen einverstanden bist. Andernfalls brich die Installation ab oder beende die Nutzung und entferne die App über Shopify. Als Agentur, die selbst als Auftragsverarbeiter handelt, kläre die erforderliche gesonderte Vereinbarung vorab mit uns.
+
+Diese Bedingungen gelten für den jeweiligen Shop. Eine bereits geschlossene Vereinbarung bleibt bestehen, bis eine neue Fassung wirksam vereinbart wird. Bei einer Neuinstallation ist die dann vorab bereitgestellte Fassung maßgeblich.
 
 ## Vereinbarung zur Auftragsverarbeitung nach Art. 28 DSGVO
 
@@ -68,7 +72,7 @@ Der Auftragnehmer stellt dem Auftraggeber alle für den Nachweis der Einhaltung 
 
 ## Anlage A · Weisungsrahmen
 
-**Zweck und Umfang.** Für den in der App bestätigten Shop richtet der Auftragnehmer nach Auswahl des Händlers Einzelrabatte und Serien ein, verwaltet Bedingungen und Einlösungen, wertet Bestellungen aus und unterstützt bei Fehlern und Datenschutzanfragen. Das gilt für die jeweils aktivierten Funktionen, bei Eingaben und Bestellvorgängen sowie regelmäßig für Statistik und Tarifabgleich.
+**Zweck und Umfang.** Für den jeweiligen Shop richtet der Auftragnehmer nach Auswahl des Händlers Einzelrabatte und Serien ein, verwaltet Bedingungen und Einlösungen, wertet Bestellungen aus und unterstützt bei Fehlern und Datenschutzanfragen. Das gilt für die jeweils aktivierten Funktionen, bei Eingaben und Bestellvorgängen sowie regelmäßig für Statistik und Tarifabgleich.
 
 **Vorgänge.** Daten werden abgerufen, durchsucht, angezeigt, zugeordnet, berechnet, an Shopify übertragen, gespeichert, exportiert, berichtigt, eingeschränkt und gelöscht.
 
@@ -82,6 +86,7 @@ Der Auftragnehmer stellt dem Auftraggeber alle für den Nachweis der Einhaltung 
 - Verfügbarkeit und Löschläufe überwachen. Wiederherstellung und Zugriffsschutz regelmäßig sowie nach wesentlichen Änderungen prüfen. Der Auftragnehmer dokumentiert die Ergebnisse und verfolgt die Beseitigung von Mängeln. Bei Vorfällen Zugriffe begrenzen, Betroffene und Auswirkungen ermitteln und nach Ziffer 6 informieren.
 - Einzelne Bestellungen für Berichte nur während der Auswertung verarbeiten. Statistik auf zwei Zählerstände und bis zu 90 Tageswerte begrenzen. Tarifentwürfe nach 28 Tagen seit dem letzten Speichern, Prüfprotokolle zum Wechsel nach einem Tag und Wiederaufnahmedaten spätestens nach 90 Tagen entfernen. Zugriffsprotokolle nach spätestens 29 Tagen bereinigen.
 - Verschlüsselte Fallinhalte bei Abschluss, spätestens nach 28 Tagen, bei nachgelagerter Shop-Löschmeldung nach 26 Tagen entfernen. Supportkopien nach Wegfall des Zwecks löschen. Für alle Auftragsdaten einschließlich Kopien gilt vorbehaltlich Ziffer 7 die frühere Löschpflicht, spätestens 30 Tage nach Deinstallation, Zweckfortfall oder verbindlicher Löschaufforderung, je nachdem, was zuerst eintritt. Sicherungen gegen regulären Zugriff sperren und Löschungen vor Wiederverwendung nachziehen.
+- Temporäre CSV-Dateien großer Serien verschlüsselt ablegen und die Bereinigung nach 24 Stunden einplanen.
 
 ## Anlage C · Dienstleister und Übermittlungen
 

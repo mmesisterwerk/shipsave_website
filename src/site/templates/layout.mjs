@@ -1,4 +1,4 @@
-import { merchantLinks } from "./merchant.mjs";
+import { installTerms, merchantLinks } from "./merchant.mjs";
 import { libraryNav } from "../content/library-nav.mjs";
 import { e, jsonLd } from "./html.mjs";
 import { install } from "./launch.mjs";
@@ -249,6 +249,7 @@ ${body}
       <form method="dialog"><button class="dismiss" aria-label="${e(t.close)}">×</button></form>
       <img src="/assets/icons/logo-96.png" width="50" height="50" alt="">
       <h2 id="install-title">${e(t.previewInstall)}</h2><p>${e(t.launch)}</p>
+      ${installTerms(lang.code)}
       <a data-try class="button button-primary" href="${lang.paths.home}#check">${e(t.demo)}</a>
     </dialog>`}
     <script src="/assets/main.js?v=${assetVersions["main.js"]}" defer></script>
