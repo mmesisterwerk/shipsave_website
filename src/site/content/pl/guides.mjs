@@ -1,10 +1,10 @@
 export const guideIndex = {
   "meta": {
-    "title": "Poradniki o rabatach i dostawie w Shopify",
-    "description": "Dowiedz się, jak łączyć rabat z darmową dostawą i sprawdzać reguły przy finalizacji zakupu."
+    "title": "Poradniki Shopify o seriach kodów i dostawie",
+    "description": "Sprawdź, kiedy wystarczy jeden kod, jak tworzyć serie kodów rabatowych, zapisać je w CSV do newslettera i przetestować darmową dostawę."
   },
-  "title": "Rabaty i dostawa w Shopify",
-  "lead": "Zaplanuj promocję, opisz ofertę i przetestuj zamówienie.",
+  "title": "Pojedyncze kody i serie kodów rabatowych w Shopify",
+  "lead": "Sprawdź, kiedy wystarczy jeden kod, jak tworzyć serie kodów rabatowych, zapisać je w CSV do newslettera i przetestować darmową dostawę.",
   "cta": {
     "title": "Sprawdź przykładowe zamówienie",
     "text": "Porównaj działanie kodu przy dostawie standardowej i ekspresowej."

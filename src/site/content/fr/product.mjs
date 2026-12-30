@@ -1,6 +1,5 @@
 export default {
   "navDemo": "Démo",
-  "lead": "Avec DealDuo, offrez 10 % ou 10 € de réduction et la livraison standard. L’express peut rester payant.",
   "install": "Installer gratuitement",
   "previewInstall": "Installation et démo",
   "demo": "Essayer la démo",
@@ -59,6 +58,8 @@ export default {
   "switchA": "Pro reste actif jusqu’à la fin de la période payée. Un seul code individuel compatible avec Free peut ensuite être actif à la fois. Les autres offres et séries sont suspendues. Leurs codes ne fonctionnent plus, même ceux déjà envoyés. L’export CSV des séries existantes reste accessible.",
   "accessQ": "Quelles autorisations faut-il accorder à DealDuo ?",
   "accessA": "À l’installation, Shopify demande les mêmes autorisations pour les deux forfaits, dont la lecture des données des clients et des commandes. Avec Free, les codes sont ouverts à tous. Pro permet de les réserver à des clients, des segments ou des marchés.",
+  "batchQ": "Quand créer une série de codes promo ?",
+  "batchA": "Un code commun suffit pour une vente publique. Si chaque personne doit recevoir un code unique, créez une série avec Pro. Pour 300 cartes, générez 300 codes à usage unique et importez le fichier CSV dans votre modèle d’impression.",
   "seriesQ": "Combien de fois un code de série est-il valable ?",
   "seriesA": "Chaque code est à usage unique. Avec deux codes distincts, un client peut passer deux commandes.",
   "trust1": "8 langues",

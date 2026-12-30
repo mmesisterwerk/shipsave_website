@@ -117,7 +117,7 @@ export function renderHome(ctx) {
       <div class="hero-copy">
         <h1 id="hero-title" class="eyebrow">${e(lang.appTitle)}</h1>
         <p class="hero-headline">${inline(h.hero.title)}</p>
-        <p class="lead">${e(t.lead)}</p>
+        <p class="lead">${e(lang.appDescription)}</p>
         <div class="hero-actions">${install(ctx, "button-primary button-lg")}<a class="button button-ghost button-lg" href="#check">${e(t.demo)}</a></div>
         <p class="hero-status">${e(siteConfig.appStoreUrl ? t.live : ui.footerStatus)}</p>
       </div>
@@ -128,7 +128,7 @@ export function renderHome(ctx) {
   <section id="${ui.anchors.benefits}" class="section section-benefits"><div class="container">
     ${ui.anchors.benefits === "benefits" ? "" : '<span id="benefits"></span>'}
     <div class="section-head"><h2>${e(t.features)}</h2></div>
-    <ul class="feature-list">${h.features.map((s, i) => `<li>${icons[["code", "layers", "users", "gear", "clock", "copy"][i]]}<span>${e(s)}</span></li>`).join("")}</ul>
+    <ul class="feature-list">${h.features.map((s, i) => `<li>${icons[["code", "layers", "users", "gear", "clock", "copy"][i]]}${s === t.tracking ? `<a href="${paths.guides + guide("bulk").slug}/"><span>${e(s)}</span></a>` : `<span>${e(s)}</span>`}</li>`).join("")}</ul>
     <div class="gallery">${["editor", "series"].map((k) => `<a href="/assets/app/${lang.code}-${k}.webp" data-zoom><img src="/assets/app/${lang.code}-${k}.webp" srcset="/assets/thumbs/${lang.code}-${k}-660.webp 660w, /assets/app/${lang.code}-${k}.webp 1200w" sizes="(max-width: 740px) 95vw, 540px" loading="lazy" width="1200" height="835" alt="${e(t[k])}"><span>${e(t[k])} ${icons.search}</span></a>`).join("")}</div>
     <dialog id="zoom"><form method="dialog"><button class="dismiss" aria-label="${e(t.close)}">×</button></form><img alt=""></dialog>
     <div class="comparison"><h3>${e(t.compare)}</h3><p>${e(t.one)}</p>

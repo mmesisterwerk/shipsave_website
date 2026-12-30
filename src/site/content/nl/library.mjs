@@ -1,5 +1,5 @@
-export const appDescription = "DealDuo is een Shopify-app in ontwikkeling. Met één code kun je straks een percentage of vast bedrag korting op de bestelling combineren met gratis verzending voor geselecteerde verzendmethoden. De gratis rekentool werkt nu al zonder installatie.";
-export const appTitle = "Shopify-app voor korting en gratis verzending met één code";
+export const appDescription = "Combineer korting en gratis verzending in één code. Maak met DealDuo Pro een reeks unieke Shopify-kortingscodes en exporteer ze als CSV.";
+export const appTitle = "Shopify-kortingscodes in bulk en gratis verzending";
 export const updates = [
   {
     "key": "code",

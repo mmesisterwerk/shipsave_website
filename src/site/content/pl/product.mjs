@@ -1,5 +1,4 @@
 export default {
-  "lead": "Z DealDuo zaoferujesz 10% lub 10 zł rabatu i darmową dostawę. Wysyłka ekspresowa może pozostać płatna.",
   "install": "Zainstaluj za darmo",
   "previewInstall": "Instalacja i demo",
   "demo": "Wypróbuj demo",
@@ -58,6 +57,8 @@ export default {
   "switchA": "Pro działa do końca opłaconego okresu. Potem w danej chwili może być aktywny jeden pojedynczy kod zgodny z planem Free. Pozostałe promocje i serie zostaną wstrzymane. Ich kody przestaną działać, nawet jeśli zostały już wysłane. Nadal możesz eksportować istniejące serie do CSV.",
   "accessQ": "Jakich uprawnień wymaga DealDuo?",
   "accessA": "Podczas instalacji Shopify prosi o te same uprawnienia w obu planach, w tym o odczyt danych klientów i zamówień. W planie Free kody są dostępne dla wszystkich klientów. W Pro możesz ograniczyć promocję do wybranych klientów, segmentów lub rynków.",
+  "batchQ": "Kiedy warto utworzyć serię kodów rabatowych?",
+  "batchA": "W publicznej promocji wystarczy jeden wspólny kod. Jeśli każda osoba ma dostać własny kod, utwórz serię w Pro. Na 300 kartek wygeneruj 300 jednorazowych kodów i wczytaj plik CSV do szablonu wydruku.",
   "seriesQ": "Ile razy można użyć kodu z serii?",
   "seriesA": "Każdy kod działa raz. Klient z dwoma różnymi kodami może ich użyć w dwóch zamówieniach.",
   "trust1": "8 języków",

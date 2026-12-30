@@ -1,10 +1,10 @@
 export const guideIndex = {
   "meta": {
-    "title": "Gidsen over korting en verzending in Shopify",
-    "description": "Combineer gratis verzending met bestelkorting en controleer je verzendregels bij het afrekenen."
+    "title": "Shopify-gidsen voor kortingscodes in bulk en verzending",
+    "description": "Lees wanneer één code volstaat, hoe je kortingscodes in bulk maakt, een CSV voor je nieuwsbrief exporteert en gratis verzending test."
   },
-  "title": "Korting en verzending in Shopify",
-  "lead": "Plan je actie, schrijf je aanbod en test een bestelling.",
+  "title": "Losse kortingscodes en reeksen in Shopify",
+  "lead": "Lees wanneer één code volstaat, hoe je kortingscodes in bulk maakt, een CSV voor je nieuwsbrief exporteert en gratis verzending test.",
   "cta": {
     "title": "Probeer een voorbeeldbestelling",
     "text": "Bekijk wat je code doet bij standaard- en spoedverzending."

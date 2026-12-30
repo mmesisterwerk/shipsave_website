@@ -1,5 +1,4 @@
 export default {
-  "lead": "Offer 10% or $10 off with free shipping. DealDuo lets you keep express delivery at full price.",
   "install": "Install for free",
   "previewInstall": "Installation & demo",
   "demo": "Try the demo",
@@ -58,6 +57,8 @@ export default {
   "switchA": "Pro runs until the end of your paid period. You can then have one eligible single code active at a time. Other offers and batches pause. Their codes stop working, including codes you’ve already sent out. You can still export existing batches as CSV files.",
   "accessQ": "Which permissions does DealDuo need?",
   "accessA": "Shopify requests the same permissions for both plans at installation, including read access to customers and orders. Free codes are open to all customers. Pro lets you restrict an offer to specific customers, segments or markets.",
+  "batchQ": "When should I create discount codes in bulk?",
+  "batchA": "One shared code works for a public sale. If each recipient needs a unique code, create a batch in Pro. For 300 package inserts, generate 300 single-use codes and import the CSV into your print template.",
   "seriesQ": "How often can a code in a series be used?",
   "seriesA": "Each code works once. A customer with two different codes can use them on two orders.",
   "trust1": "8 languages",

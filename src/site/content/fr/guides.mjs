@@ -1,10 +1,10 @@
 export const guideIndex = {
   "meta": {
-    "title": "Guides des réductions et de la livraison sur Shopify",
-    "description": "Découvrez comment cumuler réduction et livraison offerte et vérifier vos règles au moment du paiement."
+    "title": "Guides Shopify sur les codes en série et la livraison",
+    "description": "Découvrez comment créer des codes promo en série, les exporter au format CSV pour une newsletter et tester la livraison offerte sur Shopify."
   },
-  "title": "Réductions et livraison sur Shopify",
-  "lead": "Préparez votre promotion, rédigez l’offre et testez une commande.",
+  "title": "Codes promo individuels et en série sur Shopify",
+  "lead": "Découvrez comment créer des codes promo en série, les exporter au format CSV pour une newsletter et tester la livraison offerte sur Shopify.",
   "cta": {
     "title": "Simulez une commande",
     "text": "Comparez l’effet du code sur la livraison standard et la livraison express."

@@ -99,12 +99,17 @@ for (const lang of manifest.languages) test(lang+" visible FAQ and application m
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
   const faq = graph.find(n=>n["@type"]==="FAQPage");
   const app = graph.find(n=>n["@type"]==="SoftwareApplication");
+  assert.ok(html.includes('<meta name="description" content="' + e(app.description) + '">'));
+  assert.ok(app.description.includes("CSV"));
+  assert.ok(faq.mainEntity.some(q => q.acceptedAnswer.text.includes("300") && q.acceptedAnswer.text.includes("CSV")));
+  const seriesLink = html.split('<ul class="feature-list">')[1].split('</ul>')[0].match(/href="([^"]+)"/)[1];
+  assert.ok(pages.get(seriesLink).includes("/guides/bulk.webp"));
   assert.equal(faq.about["@id"],app["@id"]);
   assert.equal(faq["@id"],origin+path+"#faq");
   assert.equal(faq.inLanguage.split("-")[0],lang);
-  assert.equal(faq.mainEntity.length,live?7:8);
-  assert.equal(new Set(faq.mainEntity.map(q=>q.name)).size,live?7:8);
-  assert.equal((html.match(/<details class="faq-item"/g)||[]).length,live?7:8);
+  assert.equal(faq.mainEntity.length,live?8:9);
+  assert.equal(new Set(faq.mainEntity.map(q=>q.name)).size,live?8:9);
+  assert.equal((html.match(/<details class="faq-item"/g)||[]).length,live?8:9);
   for (const q of faq.mainEntity) {
     const id = new URL(q["@id"]).hash.slice(1);
     const block=html.split('id="'+id+'"')[1]?.split('</details>')[0];

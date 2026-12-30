@@ -1,10 +1,10 @@
 export const guideIndex = {
   "meta": {
-    "title": "Guide agli sconti e alle spedizioni su Shopify",
-    "description": "Scopri come abbinare la spedizione gratuita a uno sconto sull’ordine e verificare le regole al checkout."
+    "title": "Guide Shopify ai codici in serie e alle spedizioni",
+    "description": "Scopri quando usare un codice comune, come creare codici in serie, esportarli in CSV per la newsletter e verificare la spedizione gratuita."
   },
-  "title": "Sconti e spedizioni su Shopify",
-  "lead": "Pianifica la promozione, scrivi l’offerta e simula un ordine.",
+  "title": "Codici sconto singoli e in serie su Shopify",
+  "lead": "Scopri quando usare un codice comune, come creare codici in serie, esportarli in CSV per la newsletter e verificare la spedizione gratuita.",
   "cta": {
     "title": "Simula un ordine",
     "text": "Confronta l’effetto del codice sulla spedizione standard e su quella express."

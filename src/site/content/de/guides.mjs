@@ -1,6 +1,6 @@
 export const guideIndex = {
-  meta:{title:"Shopify-Ratgeber zu Rabatt und Versand",description:"So kombinierst du Gratisversand mit einem Bestellrabatt und prüfst, ob deine Versandregeln im Shopify-Checkout greifen."},
-  title:"Rabatte und Versand in Shopify",lead:"Von der ersten Idee für deinen Aktionscode bis zur Testbestellung.",
+  meta:{title:"Shopify-Ratgeber für Rabattserien und Versand",description:"Wann reicht ein gemeinsamer Rabattcode? So erstellst du individuelle Codes für Newsletter und Paketbeilagen, exportierst sie als CSV und prüfst den Gratisversand."},
+  title:"Einzelcodes, Rabattserien und Versand in Shopify",lead:"Wann reicht ein gemeinsamer Rabattcode? So erstellst du individuelle Codes für Newsletter und Paketbeilagen, exportierst sie als CSV und prüfst den Gratisversand.",
   cta:{title:"Teste eine Beispielbestellung",text:"Vergleiche, wie sich dein Code auf Standard und Express auswirkt."}
 };
 export const guides = [

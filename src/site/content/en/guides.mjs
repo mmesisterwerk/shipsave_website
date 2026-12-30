@@ -1,6 +1,6 @@
 export const guideIndex = {
-  meta:{title:"Shopify discount and shipping guides",description:"Learn how to pair free shipping with an order discount and check shipping rules in your Shopify checkout."},
-  title:"Shopify discounts and shipping",lead:"Plan a promotion, write the offer and test a sample order.",
+  meta:{title:"Shopify guides for bulk codes and free shipping",description:"Learn when to share a single code, how to create unique discount codes in bulk, export a CSV for your newsletter and test free shipping."},
+  title:"Shopify discount codes, bulk codes and shipping",lead:"Learn when to share a single code, how to create unique discount codes in bulk, export a CSV for your newsletter and test free shipping.",
   cta:{title:"Try a sample order",text:"Compare the effect of your code on standard and express delivery."}
 };
 export const guides = [

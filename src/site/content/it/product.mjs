@@ -1,5 +1,4 @@
 export default {
-  "lead": "Con DealDuo offri il 10% o 10 € di sconto e la spedizione gratuita. Puoi escludere la consegna espressa.",
   "install": "Installa gratis",
   "previewInstall": "Installazione e demo",
   "demo": "Prova la demo",
@@ -58,6 +57,8 @@ export default {
   "switchA": "Pro resta attivo fino alla fine del periodo pagato. In seguito puoi mantenere attivo un solo codice singolo compatibile con Free alla volta. Le altre promozioni e serie vengono sospese. I relativi codici non funzionano più, anche se li hai già inviati. Puoi ancora esportare le serie esistenti in CSV.",
   "accessQ": "Quali autorizzazioni richiede DealDuo?",
   "accessA": "All’installazione Shopify richiede le stesse autorizzazioni per entrambi i piani, compresa la lettura dei dati dei clienti e degli ordini. Con Free i codici sono disponibili per tutti i clienti. Con Pro puoi limitarli a clienti, segmenti o mercati specifici.",
+  "batchQ": "Quando conviene creare codici sconto in serie?",
+  "batchA": "Per una promozione pubblica basta un codice comune. Se ogni persona deve ricevere un codice diverso, crea una serie con Pro. Per 300 cartoline genera 300 codici monouso e importa il CSV nel modello di stampa.",
   "seriesQ": "Quante volte si può usare un codice di una serie?",
   "seriesA": "Ogni codice vale una volta. Con due codici diversi, lo stesso cliente può effettuare due ordini.",
   "trust1": "8 lingue",

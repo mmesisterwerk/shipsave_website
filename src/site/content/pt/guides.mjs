@@ -1,10 +1,10 @@
 export const guideIndex = {
   "meta": {
-    "title": "Guias sobre descontos e envios na Shopify",
-    "description": "Saiba como combinar um desconto na encomenda com portes grátis e confirmar as regras de envio na página de pagamento."
+    "title": "Guias Shopify sobre códigos em série e portes",
+    "description": "Saiba quando partilhar um código, como gerar códigos em série, exportá-los em CSV para a newsletter e testar os portes grátis."
   },
-  "title": "Descontos e envios na Shopify",
-  "lead": "Planeie a promoção, escreva a oferta e teste uma encomenda.",
+  "title": "Códigos de desconto individuais e em série na Shopify",
+  "lead": "Saiba quando partilhar um código, como gerar códigos em série, exportá-los em CSV para a newsletter e testar os portes grátis.",
   "cta": {
     "title": "Simule uma encomenda",
     "text": "Compare o efeito do código no envio normal e no expresso."

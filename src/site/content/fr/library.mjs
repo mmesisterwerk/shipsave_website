@@ -1,5 +1,5 @@
-export const appDescription = "DealDuo est une application Shopify en cours de développement. Un seul code permettra de cumuler une réduction en pourcentage ou d’un montant fixe sur la commande et la livraison offerte pour les modes choisis. Le simulateur gratuit est déjà accessible sans installation.";
-export const appTitle = "Application Shopify pour cumuler remise et livraison offerte";
+export const appDescription = "Associez réduction et livraison offerte avec un seul code. Avec DealDuo Pro, créez des codes Shopify à usage unique en série et exportez-les au format CSV.";
+export const appTitle = "Codes promo en série et livraison offerte sur Shopify";
 export const updates = [
   {
     "key": "code",

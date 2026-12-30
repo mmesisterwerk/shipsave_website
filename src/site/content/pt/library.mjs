@@ -1,5 +1,5 @@
-export const appTitle = "Aplicação Shopify para juntar desconto e portes grátis num só código";
-export const appDescription = "A DealDuo é uma aplicação para a Shopify em desenvolvimento. Com um só código, poderá oferecer um desconto percentual ou de valor fixo na encomenda e portes grátis nos métodos de envio selecionados. Já pode usar o simulador gratuito sem instalar nada.";
+export const appTitle = "Códigos de desconto em série e portes grátis na Shopify";
+export const appDescription = "Combine desconto e portes grátis num só código. Com o DealDuo Pro, crie códigos Shopify de utilização única em série e exporte-os em CSV.";
 export const updates = [
   {
     "key": "code",

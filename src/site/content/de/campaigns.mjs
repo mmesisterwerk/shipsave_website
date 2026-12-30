@@ -177,10 +177,10 @@ export default {
     }
   },
   "bulk": {
-    "title": "Shopify Bulk Codes – bis zu 1.000 Rabattcodes erstellen",
-    "metaTitle": "Shopify Bulk Codes – 1.000 Rabattcodes erstellen",
-    "description": "So erstellst du individuelle Shopify-Rabattcodes in Serie, prüfst die Menge und exportierst die Codes per CSV für Newsletter oder Paketbeilagen.",
-    "intro": "Du brauchst für 1.000 Pakete jeweils einen anderen Rabattcode. Alle sollen 10 % auf den nächsten Einkauf und kostenlosen Standardversand geben. Mit **Shopify Bulk Codes**, also in Serie erstellten Rabattcodes, legst du die Regeln einmal fest. Jede Karte trägt einen eigenen Code, der sich genau einmal einlösen lässt.",
+    "title": "Rabattserien in Shopify erstellen und als CSV exportieren",
+    "metaTitle": "Shopify-Rabattserien mit bis zu 1.000 Codes",
+    "description": "Erstelle eine Rabattserie in Shopify, prüfe die Einmalcodes und exportiere sie als CSV für Newsletter oder Paketbeilagen. Mit Beispiel für 1.000 Karten.",
+    "intro": "Du brauchst für 1.000 Pakete jeweils einen anderen Rabattcode. Alle sollen 10 % auf den nächsten Einkauf und kostenlosen Standardversand geben. Mit einer **Rabattserie** legst du die Regeln einmal für alle 1.000 Codes fest. Solche in einem Durchgang erstellten Codes heißen auch Shopify Bulk Codes. Jede Karte trägt einen eigenen Code, der sich genau einmal einlösen lässt.",
     "sections": [
       {
         "id": "choice",

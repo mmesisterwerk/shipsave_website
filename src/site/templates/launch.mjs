@@ -22,12 +22,12 @@ export function prepare(lang, product, guides, config) {
     { q: t.seriesQ, a: t.seriesA },
     h.faq.items[1],
     ...h.faq.technical.items.slice(0, 2),
+    { q: t.batchQ, a: t.batchA },
   ];
   return {
     ...lang,
     product,
     guides: [...lang.guides, ...guides],
-    appDescription: t.lead,
     paths: { ...paths, help: paths.home + t.helpPath + "/", updates: paths.home + t.newsPath + "/" },
     ui: {
       ...ui,
@@ -41,7 +41,7 @@ export function prepare(lang, product, guides, config) {
     },
     home: {
       ...h,
-      meta: { ...h.meta, description: lang.appTitle + ". " + t.lead },
+      meta: { ...h.meta, description: lang.appDescription },
       faq: { ...h.faq, items: faq },
       features: [t.offers, t.products, t.targets, t.rates, t.deadlines, t.tracking],
     },

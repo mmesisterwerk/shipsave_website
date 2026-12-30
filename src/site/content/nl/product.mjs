@@ -1,5 +1,4 @@
 export default {
-  "lead": "Geef met DealDuo 10% of € 10 korting én gratis verzending. Voor spoedbezorging kun je kosten rekenen.",
   "install": "Gratis installeren",
   "previewInstall": "Installatie en demo",
   "demo": "Demo proberen",
@@ -58,6 +57,8 @@ export default {
   "switchA": "Pro blijft actief tot het einde van de betaalde periode. Daarna kun je één losse code tegelijk actief houden die binnen Free past. De overige acties en reeksen worden gepauzeerd. Die codes werken dan niet meer, ook als je ze al hebt verstuurd. Je kunt bestaande reeksen nog steeds als CSV exporteren.",
   "accessQ": "Welke rechten heeft DealDuo nodig?",
   "accessA": "Bij de installatie vraagt Shopify voor beide abonnementen dezelfde rechten, waaronder leestoegang tot klanten en bestellingen. Bij Free gelden codes voor alle klanten. Met Pro kun je een actie beperken tot bepaalde klanten, segmenten of markten.",
+  "batchQ": "Wanneer maak ik kortingscodes in bulk?",
+  "batchA": "Voor een openbare actie volstaat één gedeelde code. Wil je iedere ontvanger een eigen code geven? Maak dan met Pro een reeks aan. Genereer voor 300 kaartjes 300 eenmalige codes en importeer de CSV in je afdruksjabloon.",
   "seriesQ": "Hoe vaak werkt een code uit een reeks?",
   "seriesA": "Elke code werkt één keer. Een klant met twee verschillende codes kan ze bij twee bestellingen gebruiken.",
   "trust1": "8 talen",

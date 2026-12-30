@@ -1,10 +1,10 @@
 export const guideIndex = {
   "meta": {
-    "title": "Guías sobre descuentos y envíos en Shopify",
-    "description": "Aprende a combinar descuentos y envío gratis y a comprobar las reglas en la pantalla de pago."
+    "title": "Guías de Shopify para códigos en lote y envíos",
+    "description": "Aprende a crear códigos únicos por lotes, exportarlos en CSV para tu boletín y comprobar el envío gratis en Shopify."
   },
-  "title": "Descuentos y envíos en Shopify",
-  "lead": "Planifica la promoción, redacta la oferta y haz un pedido de prueba.",
+  "title": "Códigos de descuento individuales y por lotes en Shopify",
+  "lead": "Aprende a crear códigos únicos por lotes, exportarlos en CSV para tu boletín y comprobar el envío gratis en Shopify.",
   "cta": {
     "title": "Simula un pedido",
     "text": "Compara el efecto del código en el envío estándar y el urgente."
